@@ -1,0 +1,6 @@
+apiVersion: v2
+name: xymud
+description: XYMUD (小雨西游) server image placeholder chart
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

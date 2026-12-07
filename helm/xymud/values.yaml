@@ -1,0 +1,5 @@
+# CI 会自动写入 image.repository / image.tag。
+# xymud 实际部署使用 docker compose，本 chart 仅用于复用现有 CI 流水线。
+image:
+  repository: harness.cloudops.eu.org/esxi-project/docker-esxi-harness/mud/xymud
+  tag: v0.0.1

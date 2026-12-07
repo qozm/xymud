@@ -4,3 +4,7 @@
 .vscode
 log
 backup
+# 运行时玩家数据，不打进镜像；entrypoint 会自动创建目录
+data/user
+data/login
+data/board

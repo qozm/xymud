@@ -1,0 +1,4 @@
+XYMUD 镜像：{{ .Values.image.repository }}:{{ .Values.image.tag }}
+
+此 chart 仅用于复用现有 CI 流水线（ci() 会强制打包 Helm chart）。
+xymud 服务实际通过 docker compose 部署，不消费此 chart。
