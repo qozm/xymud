@@ -1,34 +1,11 @@
 # 小雨西游（xymud）UTF-8 版运行镜像
-# 两阶段构建：先编译 FluffOS v2019 驱动，运行层内置完整 MUDLIB
-FROM ubuntu:22.04 AS builder
-
-ARG FLUFFOS_TAG=v2019.20220507
-
-ENV DEBIAN_FRONTEND=noninteractive
-
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
-        ca-certificates git cmake make g++ bison \
-        libssl-dev libicu-dev libjemalloc-dev zlib1g-dev \
-        libpcre3-dev libmariadb-dev libmariadb-dev-compat \
-    && rm -rf /var/lib/apt/lists/*
-
-RUN git config --global http.postBuffer 1048576000 \
-    && for i in 1 2 3 4 5; do \
-         git clone --depth 1 --branch ${FLUFFOS_TAG} \
-           https://github.com/fluffos/fluffos.git /src/fluffos \
-         && break; \
-         rm -rf /src/fluffos; \
-         sleep 5; \
-       done \
-    && test -f /src/fluffos/CMakeLists.txt
-
-RUN cmake -S /src/fluffos -B /src/fluffos/build \
-        -DCMAKE_BUILD_TYPE=Release \
-        -DMARCH_NATIVE=OFF \
-        -DCMAKE_INSTALL_PREFIX=/usr/local \
-    && cmake --build /src/fluffos/build -j"$(nproc)" \
-    && cmake --install /src/fluffos/build
+# FluffOS v2019 驱动预编译镜像（源码：harness-2 esxi-project/fluffos master，
+# commit d8c40ee = v2019.20220507；构建于 172.16.254.101，2026-12-07）。
+# CI 不再从 GitHub 现场克隆+编译，避免 DPI 掐流导致单次数十分钟重试。
+# 依赖修复：fork 的 ffi 包需 pkg-config+libffi-dev，pcre 包实际找的是 PCRE2
+# （原 Dockerfile 的 libpcre3-dev 是错的，即便 clone 成功 cmake 也会失败）。
+ARG FLUFFOS_DRIVER_IMAGE=harness.cloudops.eu.org/esxi-project/docker-esxi-harness/ci-images/fluffos-driver:v2019.20220507
+FROM ${FLUFFOS_DRIVER_IMAGE} AS builder
 
 FROM ubuntu:22.04
 
@@ -40,6 +17,7 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         ca-certificates tzdata \
         libstdc++6 libicu70 libssl3 libjemalloc2 zlib1g libmariadb3 \
+        libpcre2-8-0 libffi8 \
     && rm -rf /var/lib/apt/lists/* \
     && ln -snf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
 
