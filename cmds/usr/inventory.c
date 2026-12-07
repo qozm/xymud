@@ -11,8 +11,7 @@ string inventory_desc(object ob)
 
 varargs int main( object me, string arg)
 {
-        object  ob, *inv, *tmp;
-        int i, j, found;
+        object  ob, *inv;
 
         if( wizardp(me) ) 
         {

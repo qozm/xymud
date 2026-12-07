@@ -51,7 +51,7 @@ string query_name()
 int exert_function(object me, string arg)
 {
 	string action, target, file,msg;
-	object target_ob,ob;
+	object target_ob;
 
 	if( sscanf(arg,"%s %s",action,target)==2 ) 
     	{

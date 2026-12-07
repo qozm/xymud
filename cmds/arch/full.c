@@ -4,9 +4,8 @@
 inherit F_CLEAN_UP;
 int main(object ob,string arg)
 {
-        object me,obj;
+        object me;
         int force, mana;
-        int jin, qi, neili, fali, shiwu, yinshui;
      if (!arg)  me = ob;
      else
       {
@@ -30,9 +29,9 @@ int main(object ob,string arg)
        me->set("sen",me->query("max_sen"));
        me->set("force",force*2);
        me->set("mana",mana*2);
-       me->set("food",me->max_water_capacity());
-       me->set("water",me->max_food_capacity());
-       ob->clear_condition();
+       me->set("food",me->max_food_capacity());
+       me->set("water",me->max_water_capacity());
+       me->clear_condition();
 //       ob->reincarnate();
 message_vision(HIM+"$N恢复成功了!!"+NOR"\n", me);
      return 1;
