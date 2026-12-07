@@ -641,6 +641,8 @@ void food_heal_up()
 	t = 10;
 	p = ob->query_skill("bigu",1)/100;
 	t = t+p;
+	// 食物/饮水消耗速度放慢 1000 倍
+	t *= 1000;
 	if( time()<ob->query_temp("last_food_heal_up")+t )
 		return;
 	ob->set_temp("last_food_heal_up",time());

@@ -102,8 +102,15 @@ void arrive()
 
 void close_passage()
 {
-    object room;
+    object room, *obs;
     if( room = find_object(__DIR__"mufa") ) {
+        // 靠岸后仍留在筏上的玩家，直接送上岸，避免没有出口永久卡住
+        obs = all_inventory(room);
+        foreach(object ob in obs)
+            if( userp(ob) ) {
+                tell_object(ob, "木筏靠岸，你被请上了岸。\n");
+                ob->move(__DIR__"eastseashore");
+            }
         room->delete("exits/out");
         message("vision","一个浪头打来，木筏向海上漂去。\n", room);
 room->set("zuo_trigger", 0);
