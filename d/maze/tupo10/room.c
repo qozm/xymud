@@ -16,7 +16,6 @@ void create()
 void alternative_die(object who)
 {
 	int i,lost;
-        object target;
         if( !who )
                 return;
 	//无进入标识                
