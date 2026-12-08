@@ -91,4 +91,4 @@ void kill_ob(object ob)
   }
 	destruct(me);
 }
-
+

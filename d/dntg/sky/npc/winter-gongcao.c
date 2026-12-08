@@ -43,4 +43,4 @@ void create()
         carry_object(0,"spear",1)->wield();
         carry_object(0,"armor",1)->wear();
 }
-
+

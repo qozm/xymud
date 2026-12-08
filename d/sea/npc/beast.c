@@ -176,4 +176,3 @@ owner_ob->query("spi")*3+random(30));
 	}
 	::die();
 }
-

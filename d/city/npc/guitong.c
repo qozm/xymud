@@ -76,4 +76,3 @@ int do_kill(string arg)
   }
   return 0;
 }
-

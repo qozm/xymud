@@ -35,4 +35,4 @@ void create()
 	carry_object(0,"shoes",random(5))->wear();
 	add_money("silver", 10);
 }
-
+

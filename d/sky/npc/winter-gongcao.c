@@ -52,4 +52,3 @@ void create()
         carry_object("/d/obj/weapon/spear/biyuqiang")->wield();
         carry_object("/d/obj/armor/yinjia")->wear();
 }
-

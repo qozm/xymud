@@ -40,4 +40,4 @@ carry_object("/d/obj/cloth/xianpao")->wear();
 carry_object("/d/dntg/sky/obj/leilingfu");
 
 }
-
+

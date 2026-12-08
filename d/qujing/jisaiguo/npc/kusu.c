@@ -53,4 +53,3 @@ string clean_tower()
 	env->open_down();
 	return"真是好人呐。\n";
 }
-

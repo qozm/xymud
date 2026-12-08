@@ -73,4 +73,3 @@ string send_me(object me)
 	return ("老夫脚正痒痒。。。\n");
 }
 
-

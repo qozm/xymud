@@ -30,4 +30,4 @@ void create()
   carry_object("/d/obj/weapon/spear/tieqiang")->wield();
 }
 
-
+

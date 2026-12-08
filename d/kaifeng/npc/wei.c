@@ -87,4 +87,3 @@ void kill_ob (object ob)
   me->remove_all_killer();
   all_inventory(environment(me))->remove_killer(me);
 }
-

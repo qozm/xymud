@@ -58,4 +58,3 @@ int move_player()
   return 1;
 }
 
-

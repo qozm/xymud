@@ -270,4 +270,3 @@ int do_divorce(string arg)
 
 	return 1;
 }
-

@@ -40,4 +40,3 @@ setup();
         carry_object("/d/obj/weapon/stick/zhaohun")->wield();
 }
 
-

@@ -26,4 +26,4 @@ void announce_success(object who)
   who->save();
 }
 
-
+

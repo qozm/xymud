@@ -184,4 +184,3 @@ int accept_money (object who, int v)
 }
 
 
-

@@ -62,4 +62,3 @@ int do_let(string arg)
 	this_player()->add("pending/haha", -1);
 	return 1;
 }
-

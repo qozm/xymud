@@ -64,4 +64,4 @@ void greeting(object ob)
   } 
   command("hi "+ob->query("id"));
 }
-
+

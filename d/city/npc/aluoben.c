@@ -86,4 +86,3 @@ int accept_money(object who, int v)
         return 1;
 }
 
-

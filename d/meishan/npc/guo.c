@@ -87,4 +87,3 @@ void consider()
         }
 }
 
-

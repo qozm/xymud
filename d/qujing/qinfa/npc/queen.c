@@ -46,4 +46,3 @@ void check_hair ()
   message_vision ("$N一阵眩晕，差点摔倒在地！\n",me);
   me->set_temp("has_said",1);
 }
-
