@@ -12,6 +12,9 @@ seteuid(getuid());
 // 判定该技能能否被学习或练习的函数，缺省为1
 int valid_learn(object me) { return 1; }
 
+// 判定该技能能否当作某种基础技能使用，缺省为否
+int valid_enable(string usage) { return 0; }
+
 int valid_effect(object me, object weapon, string action_name, int skill) 
 { 
 return 1;

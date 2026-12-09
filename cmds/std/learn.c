@@ -129,6 +129,8 @@ int main(object me, string arg)
 	else	skills[skill ] = my_skill;
 	if( learned && mapp(learned) && !undefinedp(learned[skill]) )
 		map_delete(learned,skill);
+	if( my_skill == 1 )
+		me->auto_enable_skill(skill);
 	me->save(1);
 	me->receive_damage("sen", sen_cost );
 	if( userp(ob) )

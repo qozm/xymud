@@ -22,6 +22,8 @@ void set_skill(string skill, int val)
         	learned = ([ skill: 0]);
 	else if( undefinedp(learned[skill]) )
         	(int)learned[skill] = 0;
+	if( val == 1 )
+		auto_enable_skill(skill);
 }
 
 int delete_skill(string skill)
@@ -61,6 +63,60 @@ string query_skill_mapped(string skill)
 	if( mapp(skill_map) && !undefinedp(skill_map[skill]) )
         	return skill_map[skill];
 	return 0;
+}
+
+// 特殊技能学到 1 级时，自动激发它支持的基础技能（只补空缺，不覆盖已有设定）
+void auto_enable_skill(string skill)
+{
+	string *usages;
+	object sk;
+	int i, mapped;
+
+	if( !userp(this_object()) || !stringp(skill) ) return;
+	if( !mapp(skills) || undefinedp(skills[skill]) || skills[skill] < 1 ) return;
+
+	sk = find_object(SKILL_D(skill));
+	if( !sk ) sk = load_object(SKILL_D(skill));
+	if( !objectp(sk) || !function_exists("valid_enable", sk) ) return;
+
+	usages = ({
+		"unarmed", "sword", "blade", "dagger", "stick", "staff",
+		"throwing", "whip", "spear", "axe", "mace", "fork", "rake",
+		"archery", "hammer", "force", "parry", "dodge", "spells",
+		"literate", "art",
+	});
+
+	mapped = 0;
+	for( i = 0; i < sizeof(usages); i++ )
+	{
+		if( undefinedp(skills[usages[i]]) || skills[usages[i]] < 1 ) continue;
+		if( !sk->valid_enable(usages[i]) ) continue;
+		if( query_skill_mapped(usages[i]) ) continue;
+
+		map_skill(usages[i], skill);
+		if( query_skill_mapped(usages[i]) != skill ) continue;
+		mapped = 1;
+
+		if( usages[i] == "force" )
+		{
+			set("force", 0);
+			set("force_factor", 0);
+			receive_damage("kee", 0);
+			set("max_force", query_max_force());
+		}
+		else if( usages[i] == "spells" )
+		{
+			set("mana", 0);
+			set("mana_factor", 0);
+			receive_damage("sen", 0);
+			set("max_mana", query_max_mana());
+		}
+	}
+	if( mapped )
+	{
+		delete_temp("perf_quick");
+		this_object()->reset_action();
+	}
 }
 
 varargs int query_max_mana()
@@ -258,6 +314,8 @@ varargs void improve_skill(string skill, int amount, int weak_mode)
         	learned[skill] = 0;
         	tell_object(this_object(), HIC "【系统】你的「"HIY + to_chinese(skill) + HIC"」进步了！\n" NOR);
         	SKILL_D(skill)->skill_improved(this_object());
+        	if( skills[skill] == 1 )
+        		auto_enable_skill(skill);
         }
 }
 

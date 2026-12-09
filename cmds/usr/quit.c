@@ -18,8 +18,7 @@ void create()
 // mon 7/5/98
 int main(object me, string arg, int force_quit)
 {
-        int i;
-        object *inv, link_ob;
+        object link_ob;
 
         if(!force_quit) 
         {
