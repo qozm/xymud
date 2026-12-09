@@ -25,8 +25,7 @@ int main(object me, string arg)
 
 	if( !stringp(skillname = me->query_skill_mapped(arg)) )
         	return notify_fail("你只能练习用 enable 指定的特殊技能。\n");
-	if( SKILL_D(skillname)->query_type()!="public" )
-		return notify_fail("这项技能你只能跟师傅学习了。\n");
+	// 所有特殊技能都可以通过练习提高（包括门派技能）
 	
 	skill_basic = me->query_skill(arg, 2);
 	skill = me->query_skill(skillname, 2);
@@ -40,8 +39,7 @@ int main(object me, string arg)
         	return notify_fail("你的「" + to_chinese(arg)+ "」等级太低，难以通过练习来提高「" + to_chinese(skillname)+ "」了。\n");
 		
     	notify_fail("你现在不能练习这项技能。\n");
-	if( !SKILL_D(skillname)->valid_learn(me) ) 
-        	return 0;
+	// 不再检查 valid_learn，已学会并 enable 的特殊技能都可以练习
 //	if( MISC_D->random_capture(me,20000,0) ) 
 //        	return 1;
 
@@ -50,13 +48,9 @@ int main(object me, string arg)
 	p = 0;
 	for(i=0;i<time;i++)
         {
-        	if( time==1 )
-                {
-                	if( !SKILL_D(skillname)->practice_skill(me,1) )
-                        return 0;
-                }
-        	else if( !SKILL_D(skillname)->practice_skill(me) ) 
-                	return 0;
+        	// 只结算技能自己的消耗，不再因为它返回 0 而阻止练习
+        	if( function_exists("practice_skill", SKILL_D(skillname)) )
+                	SKILL_D(skillname)->practice_skill(me);
         	p+= skill_basic/10+me->query_int()/2+random(me->query_int())+1;
         }
         if( p>0 )
@@ -77,8 +71,8 @@ int help(object me)
 的唯一途径，当然，在这之前你必须从实际运用中获得足够的经验以提升你的基
 本技能。
 
-要注意的是：在本泥潭中，只有公共技能才能通过练习来提高，门派的技能只有
-通过跟师傅学习。
+要注意的是：所有已 enable 的特殊技能（包括门派技能）都可以通过练习来提高；
+门派技能也可以直接向师傅学习。
 
 TEXT
     );
