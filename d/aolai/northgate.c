@@ -28,7 +28,6 @@ LONG);
 
 int valid_leave(object me, string dir)
 {
-	object ling;
 	if( !userp(me) )
 		return 0;
     	if( dir == "south" ) 

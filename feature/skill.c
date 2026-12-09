@@ -123,6 +123,74 @@ void auto_enable_skill(string skill)
 	}
 }
 
+// 登录时自动补齐：把所有已学会、但对应基础技能还没激发的特殊技能补挂上。
+// 每个基础技能只选等级最高的一个特殊技能，且不覆盖玩家已有的激发设定。
+void auto_enable_learned_skills()
+{
+	string *names, *usages;
+	string name, best;
+	object sk;
+	int i, j, best_lv, mapped;
+
+	if( !userp(this_object()) || !mapp(skills) ) return;
+
+	usages = ({
+		"unarmed", "sword", "blade", "dagger", "stick", "staff",
+		"throwing", "whip", "spear", "axe", "mace", "fork", "rake",
+		"archery", "hammer", "force", "parry", "dodge", "spells",
+		"literate", "art",
+	});
+	names = keys(skills);
+	mapped = 0;
+
+	for( j = 0; j < sizeof(usages); j++ )
+	{
+		if( query_skill_mapped(usages[j]) ) continue;
+		if( undefinedp(skills[usages[j]]) || skills[usages[j]] < 1 ) continue;
+
+		best = 0;
+		best_lv = 0;
+		for( i = 0; i < sizeof(names); i++ )
+		{
+			name = names[i];
+			if( name == usages[j] ) continue;
+			if( undefinedp(skills[name]) || skills[name] < 1 ) continue;
+			sk = find_object(SKILL_D(name));
+			if( !sk ) sk = load_object(SKILL_D(name));
+			if( !objectp(sk) || !function_exists("valid_enable", sk) ) continue;
+			if( !sk->valid_enable(usages[j]) ) continue;
+			if( skills[name] > best_lv )
+			{
+				best = name;
+				best_lv = skills[name];
+			}
+		}
+		if( !stringp(best) ) continue;
+
+		map_skill(usages[j], best);
+		if( query_skill_mapped(usages[j]) != best ) continue;
+		mapped = 1;
+
+		if( usages[j] == "force" )
+		{
+			set("max_force", query_max_force());
+			if( query("force") > query("max_force") )
+				set("force", query("max_force"));
+		}
+		else if( usages[j] == "spells" )
+		{
+			set("max_mana", query_max_mana());
+			if( query("mana") > query("max_mana") )
+				set("mana", query("max_mana"));
+		}
+	}
+	if( mapped )
+	{
+		delete_temp("perf_quick");
+		this_object()->reset_action();
+	}
+}
+
 varargs int query_max_mana()
 {
 	int s;

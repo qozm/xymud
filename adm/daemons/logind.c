@@ -805,6 +805,7 @@ varargs void enter_world(object ob, object user, int silent)
 	exec(user, ob);
 	write("\n目前权限：" + wizhood(user) + "\n");
 	user->setup();
+	user->auto_enable_learned_skills();
 	user->set("last_save", time());
 	user->set_temp("login_data/time", time());
 	user->set_temp("login_data/exp", (int)user->query("combat_exp"));
