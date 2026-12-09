@@ -71,7 +71,6 @@ void create()
 
 int test_hispai(object ob)
 {
-    object me=this_object();
     ob=this_player();
     if( (! ob->query_temp("get_yaopai") ) && ob->query("family/master_name")=="神鹰使者")   
       {

@@ -5,7 +5,7 @@
 
 int cast(object me, object target)
 {
-        int i,flag=0;
+        int i;
         object *inv;
         
         if( me->query_level()<35 )

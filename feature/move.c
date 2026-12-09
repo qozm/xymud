@@ -244,7 +244,7 @@ object ride ()
 {
 	int i;
   	object me = this_object();
-  	string *data,ridemsg = "";
+  	string *data;
   	mapping prop;
   	object ridee;
 

@@ -37,7 +37,6 @@ int do_bid(string arg)
 {
 int amount;
 string money;
-object who=this_player();
 notify_fail("Usage: bid <amount> <gold|silver>\n");
 if(!arg) return 0;
 if(sscanf(arg,"%d %s", amount, money)!=2) return 0;

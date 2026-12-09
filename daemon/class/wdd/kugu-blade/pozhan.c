@@ -8,7 +8,7 @@ int perform(object me, object target)
 {
 	object weapon;
 	string msg,succ_msg;
-	int delay, myblade,damage;
+	int delay, myblade;
 	int succ;
 
 	if( me->query_level()<10 )

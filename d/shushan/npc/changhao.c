@@ -100,7 +100,7 @@ mixed chu_jia()
 {
 	int i;
 	mapping nn;
-	string name,arg,daohao;
+	string name, arg;
 	object me = this_player();
 	
 	if( me->query("class") 

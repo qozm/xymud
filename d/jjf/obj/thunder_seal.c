@@ -23,7 +23,6 @@ setup();
 
 int ji_ob(object victim)
 {
-object seal=this_object();
 object me=this_player();
 object where=environment(me);
 int success_adj, damage_adj;

@@ -133,9 +133,8 @@ void tell_object(object who,string arg)
 
 void reward_ob(object who)
 {
-	object gift,weapon;    
-	mapping skill;
-	string *skills,temp,*ar;
+	object gift;
+	string *ar;
 	int i,pp;
 
 	this_object()->powerup(1);	
@@ -265,7 +264,7 @@ void heart_beat()
 
 void kill_ob(object who)
 {
-	int lvl,max_skill,i,wx,kee,sen,force,mana;
+	int lvl, max_skill, i, wx, kee, sen, force;
 	mapping skill;
 	string *skills;
 	object ob;

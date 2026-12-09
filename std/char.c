@@ -61,7 +61,7 @@ void heart_beat()
 	int wimpy_ratio, cnd_flag, t;
     	int period,i;
 	mapping my;
-    	object ob, room, me,*inv;
+    	object ob, room, me;
 	if (!objectp(room=environment()))
 		return;
 
@@ -197,7 +197,6 @@ int command_function (string arg)
 
 int visible(object ob)
 {
-	int lvl;
 
 	if(wizardp(this_object()))
 		return 1;

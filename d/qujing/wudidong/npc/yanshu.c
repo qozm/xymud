@@ -48,8 +48,8 @@ int do_sell(string arg)
 {
 	object me=this_player(),ob;
   	int baoziexp, pot, sell_delay;
-  	int myscore, ratio, base_reward, reward, pot_reward;
-  	object cook=this_object(), baozi;
+  	int ratio, base_reward, reward, pot_reward;
+  	object cook=this_object();
   	int no_pk;
   
   	if( !arg ) 
@@ -157,7 +157,7 @@ int check_ratio(object me, object ob)
 
 int check_base_reward(object baozi, int ratio)
 { 
-    	int base_reward,baoziexp,adjust=ratio/10;
+    	int base_reward, baoziexp;
 
 	if( !baozi )
 		return 0;
@@ -259,7 +259,7 @@ int do_tellme(string arg)
 {
     	object me=this_player(), seller, baozi;
     	string butcher, meat, msg;
-    	int ratio, baoziexp, sellerexp, base_reward, pot_reward, reward;
+    	int ratio, base_reward, reward;
 
     	if( !wizardp(me)) 
     		return 0;

@@ -20,8 +20,7 @@ int valid_cast(object me)
 }	
 
 int cast(object me, object target)
-{       
-        object soldier;
+{
 
 	if( !valid_cast(me) || me->is_fighting() )
 		return 0;

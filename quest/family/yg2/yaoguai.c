@@ -114,7 +114,7 @@ int random_place()
 //me=NPC ob=owner lv=job_level
 int copy_status(object me,object ob, int lv)
 {
-	int i, lvl,k,level,v,dx,max_skill;
+	int i, lvl, level, v, dx, max_skill;
 	int base = 10;
 	mapping skill;
 	string *skills;
@@ -154,7 +154,7 @@ string _invocation(object who, int level)
 {       
 	object me = this_object(), env;
 	string where,long; 
-	int exp, i, p,lvl;
+	int i, lvl;
     
 	set("owner", who->query("id"));
 	set("owner_ob", who);
@@ -221,8 +221,6 @@ void die()
 {
         object owner_ob;
         object me=this_object();
-        string str;
-	object silver;
         int lvl,max_kee, max_sen, ratio, exp_r, pot_r,dx_r;
 
         owner_ob = query("owner_ob");
@@ -276,7 +274,6 @@ void die()
 
 varargs int receive_wound(string type, int damage, object who)
 {
-	string owner=query("owner");
 	int v;
         if( who && who!=this_object() )
         {
@@ -313,7 +310,6 @@ varargs int receive_wound(string type, int damage, object who)
 
 varargs int receive_damage(string type, int damage, object who)
 {
-	string owner = query("owner");
 	int v;
         if( who && who!=this_object() )
         {

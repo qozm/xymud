@@ -74,7 +74,7 @@ string long()
 {
    mapping *notes;
    int i, last_time_read;
-   string msg, myid;
+   string msg;
 
    notes = query("notes");
    msg=sprintf("版主：%-10s              %-20s                        \n",
@@ -167,7 +167,7 @@ int do_re(string arg)
     int i;
     mapping note;
         object me;
-    string arg1,mm,*mms;
+    string mm, *mms;
     mapping *notes;
     notes=query("notes");
 
@@ -226,7 +226,6 @@ int do_appoint(string arg)
 
 int do_demit()
 {
-        object me = this_player();
 
     if( (string)SECURITY_D->get_status(this_player(1)) != "(admin)"
          && (string)SECURITY_D->get_status(this_player(1)) !="(arch)"
@@ -242,9 +241,9 @@ int do_demit()
     
 int do_read(string arg)
 {
-    int num,i;
+    int num;
     mapping *notes, last_read_time;
-    string myid,msg,mm,*mms;
+    string myid;
 
     last_read_time = this_player()->query("board_last_read");
     myid = query("board_id");

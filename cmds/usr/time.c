@@ -5,7 +5,7 @@ inherit F_CLEAN_UP;
 
 int time_exp(object ob)
 {
-	int tt,t,t2;	
+	int tt, t;	
 	if( !ob )
 		return 0;
 	tt = ob->query_temp("login_data/time");
@@ -37,7 +37,7 @@ int main(object me, string arg)
 {
 	string str;
 	object ob;      
-	int t,time,tt;     
+	int t, tt;     
 	if ( !arg )
         	ob = me;
 	else    {

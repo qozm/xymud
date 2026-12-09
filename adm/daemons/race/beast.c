@@ -34,7 +34,7 @@ void create()
 
 void setup_beast(object ob)
 {
-	mapping my,max;
+	mapping my;
 	int  qi, shen;
 	
 	my = ob->query_entire_dbase();

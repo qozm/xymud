@@ -15,8 +15,7 @@ int valid_perform(object me)
 }	
 
 int perform(object me, object target)
-{       
-        object soldier;
+{
 
 	if( !valid_perform(me) || me->is_fighting() )
 		return 0;

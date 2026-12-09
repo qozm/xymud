@@ -33,8 +33,7 @@ void create()
 
 void die()
 {
-	object me,who,longjin,rope;
-    	string whoid;
+	object rope;
 	string rp="/d/obj/fabao/kunxian-suo.c";
     	if( rp->in_mud() )
 		rope = new(rp->query("replace_file"));

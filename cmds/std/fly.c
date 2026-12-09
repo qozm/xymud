@@ -147,7 +147,7 @@ int main(object me, string arg)
 {
         string loc;
         int mana_cost,p;
-        object fabao,ridee, map;
+        object fabao, ridee;
         string ridemsg;
         string family;
         string msg = "_";

@@ -214,7 +214,7 @@ int job_reward_player(object who,string data,int reward,string type)
 void check_job_gift()
 {
 	int mo,we,da,pp;
-	int up_time,x,y,i;
+	int i;
 	string *jobs,jr,day;
 	mixed *local;
 
@@ -499,7 +499,6 @@ string checkSkill(object who,string arg)
 {
 	int i;
 	string *str,sk,exert,*file;
-	object newSk;
 	mapping skill = who->query_skills();
 
 	if( !skill || !mapp(skill) )
@@ -878,7 +877,7 @@ varargs void random_emote(object npc,string target,mixed chat)
 
 int get_player(object who)
 {
-	int i,flag = 0;
+	int i;
 	object *inv = all_inventory(who);
 	for(i=0;i<sizeof(inv);i++)
       	{
@@ -990,7 +989,7 @@ return 0;
 
 varargs object random_npc(object obj)
 {
-object *inv,npc,where = random_place();
+object *inv, where = random_place();
 int i;
 while( !where || sizeof(all_inventory(where))<1 )
         where = random_place();
@@ -1012,7 +1011,7 @@ return random_npc(obj);
 string random_msg(string arg)
 {
         int i,k,j;
-        string str,arg1;
+        string str;
         if( !arg || !stringp(arg) )
                 return "";
         arg = COLOR_D->clean_color(arg);

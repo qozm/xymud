@@ -84,7 +84,7 @@ int do_shen(string arg)
 {
 	object me,ob;
 	string s;
-   int my_exp,my_dx,my_level,my_balance,temp,price,afford;
+   int my_exp, my_dx, my_level, my_balance, temp, price;
    me = this_player();
         
    if( !arg )

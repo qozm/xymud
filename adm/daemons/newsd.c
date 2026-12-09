@@ -144,10 +144,6 @@ void show_news(object me, int raw)
 void done_post(object me, mapping note, int n, string text)
 {
         int i;
-      //  int t;
-        int pl;
-        string sign;
-        string pure;
         mapping *notes;
 
 /*
@@ -210,9 +206,8 @@ void done_post(object me, mapping note, int n, string text)
 // post a news
 void do_post(object me, string arg)
 {
-        int n,i;
+        int n;
         mapping note;
-        string sign;
 
         if (! wizardp(me) || ! interactive(me))
         {

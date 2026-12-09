@@ -78,7 +78,6 @@ int cast(object me, object target)
 
 void baxian(object me, object target,int num)
 {
-	int i;
 	object bx;
 	string msg;
 

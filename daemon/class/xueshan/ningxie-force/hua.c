@@ -2,7 +2,6 @@
 
 int exert(object me, object target, int amount)
 {
-        int force, lvl;
         
         if( !target )
         	target = me;

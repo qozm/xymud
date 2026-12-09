@@ -3,7 +3,6 @@ inherit BOSS;
 
 int chat()
 { 
-	mixed bz; 
 	object weapon2,you_weapon,target,weapon,me=this_object(); 
 	if( !environment() 
 	 || !living(this_object()) 

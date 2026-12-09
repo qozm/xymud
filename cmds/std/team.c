@@ -17,7 +17,7 @@ int team_name(object who,string arg)
 {
 	object *t;
 	int i;
-	string name,n;
+	string name;
 	if( !pointerp(t = who->query_team()) )
 		return notify_fail("你没有组队。\n");
 	if( who!=who->query_leader() )

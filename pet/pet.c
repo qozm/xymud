@@ -107,9 +107,7 @@ int restore()
         return 0;
 }
 void die()
-{       
-        int i;
-        object owner, *enemy;
+{
         int gin,kee,sen,exp;
         
         exp = (int) query("combat_exp");
@@ -158,7 +156,7 @@ int do_mount(string arg)
 int do_kill(string arg)
 {       
         object me,who;
-        string name,verb,what,obj;
+        string verb, what, obj;
         if (!arg) return 0;
         verb=query_verb();
         me=this_player();
@@ -300,7 +298,6 @@ int do_shape(string arg)
           who = this_object();
           if(who->query("owner")==me->query("id"))
            {       mapping my;
-        string shape;
         int at_pt,pa_pt,do_pt;
         my = query_entire_dbase();
         if((int)query("tonicity")>(int)query("sloth"))

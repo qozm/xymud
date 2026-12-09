@@ -129,7 +129,6 @@ string *daya= ({
 
 int valid_learn(object me)
 {
-    object ob;
     if( (int)me->query("max_force") < 500 )
         return notify_fail("你的内力不够，没有办法修习此剑法。\n");
     return 1;
@@ -137,7 +136,6 @@ int valid_learn(object me)
 
 int practice_skill( object me )
 {
-        string msg;
 		object target;
         if( (int)me->query("kee") < 25
         ||      (int)me->query("force") < 5 )

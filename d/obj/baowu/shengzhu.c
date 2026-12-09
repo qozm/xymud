@@ -40,7 +40,6 @@ set("no_steal",1);
 
 int init()
 {
-        object who = this_player();
         {
         if ( interactive(environment()) && 
         environment()->query("combat_exp") < 800000 )
@@ -85,7 +84,6 @@ call_out("shengzhuconditions",1,me,zhu);
 
 int do_remove (string arg)
 {
-  object me = this_player();
   object zhu = this_object();
   string name = zhu->query("name");
   string msg;

@@ -18,8 +18,7 @@ varargs void fan(object me,object target,object weapon,int damage)
 {
 	object *armor,ob;
 	mapping temp;
-	string msg;
-	int p,succ;
+	int succ;
 	
         if( !me ) 
                 return;

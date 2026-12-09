@@ -8,7 +8,6 @@ void remove_effect(object me, int p);
  
 int perform(object me, object target)
 {
-	object weapon;
 	int p;
         
         if(me->query("family/family_name")!="火云洞")

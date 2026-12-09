@@ -48,7 +48,6 @@ void init()
 void do_finish(object me)
 {
 	int i;
-	string *args;
 	mapping my,data;
 	if( !me )
 		return;
@@ -174,7 +173,7 @@ void get_input(string arg, object me)
 
 void show_gift(object who)
 {
-	string str,*args;
+	string str;
 	int i;
 	mapping my;
 	if( !who )

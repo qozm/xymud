@@ -7,7 +7,7 @@ int perform(object me, object target)
 {
 	string msg,succ_msg;
     	int damage;
-    	object weapon,tweapon;
+    	object weapon;
 	
 	if( me->query_level()<30 )
 		return notify_fail("你的人物等级不够。\n");    

@@ -145,8 +145,6 @@ void kill_ob(object who)
 int random_action()
 {
         object weapon,env = environment();
-        object *obs;
-        int i;
 
         if( !env )
                 return 0;
@@ -195,8 +193,8 @@ int random_action()
 
 void die()
 {
-        object ym,box,killer,me = this_object();
-        string str, msg;
+        object ym, killer, me = this_object();
+        string str;
         int reward;
 
         me->clear_condition();

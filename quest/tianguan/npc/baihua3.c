@@ -49,7 +49,6 @@ set("skillmark/brightjade-force","yes");
 
 void setup()
 {
-	int i;
 	::setup();      
 	set("combat_exp",120000000);
 	set("daoxing",120000000);

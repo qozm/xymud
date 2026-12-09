@@ -14,7 +14,6 @@ void freeze_ob(object);
 
 int cast(object me, object target)
 {
-	string msg;
 	int time;
 
 	if( me->query_level()<15 )

@@ -299,7 +299,6 @@ int valid_enable(string usage) { return usage=="unarmed" || usage=="parry"; }
 
 int valid_learn(object me)
 {
-    mapping fam  = me->query("family");
 //    if (fam["family_name"] != "武当派" || fam["generation"] != 2)
 //         return notify_fail("太极拳只能从张三丰处学到。\n");
     if (me->query_temp("weapon") || me->query_temp("secondary_weapon"))
@@ -333,8 +332,7 @@ void skill_improved(object me)
 }
 mapping query_action(object me, object weapon)
 {
-    int i, j, level;
-    object target; 
+    int i, j, level; 
     level = (int) me->query_skill("taiji-quan",1);
 
     if (random(me->query_con()) > 30  &&  level > 120 && me->query("force") > 500){   

@@ -792,9 +792,9 @@ varargs int query_message_type(object who,object victim)
 int attack_percent(object me,object victim,mixed attack_type)
 {
 	int ap,dp,pp,bjp=0;
-	object weapon,weapon2;
+	object weapon;
 	mapping my_action,his_action;
-	string bskill,attack_skill,def_skill,bskill2,attack_skill2;
+	string bskill, attack_skill, def_skill;
 
 	if( !attack_type || !intp(attack_type) )
         	attack_type = TYPE_COMBAT;
@@ -1040,10 +1040,9 @@ varargs int do_attack(object me, object victim, object weapon, mixed attack_type
 	mapping my, your, action, victim_action;
     	string *limbs, result,temp,clr;
     	string attack_skill, force_skill, dodge_skill, parry_skill;
-    	int pp,mod_val,defense_factor,vfp,afp,force_adj,damage, damage_bonus,fbp,my_p,his_p;
+    	int pp, mod_val, force_adj, damage, damage_bonus, fbp;
     	mixed foo;
     	int wounded = 0;
-    	int bjp = 0;
     	int i;
 
 	baoji = 0;
@@ -1652,7 +1651,6 @@ varargs int do_attack(object me, object victim, object weapon, mixed attack_type
 
 void fight(object me, object victim)
 {
-	object ob;
 
     	if( !living(me) || !victim )
         	return;
@@ -1813,7 +1811,7 @@ void winner_reward(object killer, object victim)
 
 void killer_reward(object killer, object victim)
 {
-    	int bls,i,gain,lose,msg_type;
+    	int bls, gain, lose, msg_type;
     	string vmark,killmsg,rkmsg,str,killerid;
     	object weapon,fainter;
     	mixed ap,dp;

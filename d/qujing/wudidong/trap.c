@@ -26,7 +26,7 @@ void init()
 }
 int do_disarm()
 {
-  object me=this_player(), room=this_object();
+  object me=this_player();
   int mykar,mydodge,factor;
   int damage, kee, maxkee;
   mykar=(int)me->query_kar();
@@ -68,8 +68,7 @@ return notify_fail(BLU "你成功地拆除了房间里的机关。\n" NOR, me);
 }
 int valid_leave(object me, string dir)
 {
-  object room=this_object();
-  int damage, kee, maxkee;
+  int kee, maxkee;
   maxkee=(int)me->query("max_kee");
   kee=(int)me->query("kee");
   if (dir =="north" && me->query_temp("has_paid") <= 0)	
@@ -85,7 +84,6 @@ int valid_leave(object me, string dir)
 }
 void playerdead(object me)
 {
-  int mypot, mylp, mynewpot;
 
   if (me->query_level()<40 && random(2))
   {

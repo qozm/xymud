@@ -5,7 +5,6 @@ string query_maze_file(){return "meishan";}
 
 int chat()
 { 
-	mixed bz; 
 	object target,weapon,me=this_object(); 
 	if( !environment() 
 	 || !living(this_object()) 

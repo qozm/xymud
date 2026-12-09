@@ -64,7 +64,6 @@ int valid_enable(string usage)
 
 mapping query_action(object me, object weapon)
 {
-     mapping* m_actions;
      return action[random(sizeof(action))];
 }
 

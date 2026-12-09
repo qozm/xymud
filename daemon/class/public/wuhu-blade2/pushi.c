@@ -4,7 +4,6 @@ inherit SSERVER;
 
 int perform(object me, object target)
 {
-        string msg,succ_msg;
         int damage;
         object weapon;
         

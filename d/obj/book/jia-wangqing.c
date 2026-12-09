@@ -35,7 +35,6 @@ void init()
 int do_read(string arg)
 {
         object me;
-        int sen_cost, gain;
 
         me=this_player();
 

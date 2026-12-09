@@ -130,7 +130,6 @@ int do_cross(string arg)
 
 void reset()
 {
-    object room;
 
     ::reset();
 }

@@ -108,8 +108,6 @@ int valid_effect(object me, object weapon, string name, int skill)
 
 int practice_skill(object me)
 {
-	int flvl=(int)me->query_skill("force");
-	int slvl=(int)me->query_skill("sword");
 
 	if( (int)me->query("kee") < 30
 	||	(int)me->query("force") < 3 )

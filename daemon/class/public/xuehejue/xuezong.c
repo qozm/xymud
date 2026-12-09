@@ -9,7 +9,7 @@ int perform(object me, object target)
 {
 	object weapon;
 	string msg;
-	int skill,extra,ap,dp,damage;
+	int skill, extra, damage;
   
   	if( me->query_skill("pingfeng",2)>=1 )
 		return notify_fail("你既然已经学了屏风四扇门，就不能三心二意。\n");

@@ -4,9 +4,8 @@ inherit F_CLEAN_UP;
 
 int update_condition(object me, int duration)
 {
-        int damage, p;
-        object target; 
-        string msg;
+        int damage;
+        object target;
       
         target = me->query_temp("xueying_hit/target");
         if( !target || !target->is_fighting(me) )

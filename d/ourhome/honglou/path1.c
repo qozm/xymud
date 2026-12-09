@@ -59,7 +59,6 @@ void close_door2()
 
 int do_close(string arg)
 {
-        object room;
 
         if (!query("exits/out"))
                 return notify_fail("角门已经是关着的了。\n");

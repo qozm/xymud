@@ -133,7 +133,7 @@ int recruit_apprentice(object ob)
 
 int prevent_learn(object me, string skill)
 {
-	int i,k;
+	int i;
 	string *skill1,*skill2;
 	skill1 = ({
 		"jingang-zhenshen","tianlong-chanchang",

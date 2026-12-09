@@ -7,8 +7,6 @@ int main(object me, string str)
 {
      int start=eval_cost();
      int end;
-        int force, mana;
-	object ob;
      seteuid(getuid());
      if(str) this_player()->force_me(str);
      end=eval_cost();

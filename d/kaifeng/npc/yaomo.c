@@ -146,7 +146,6 @@ void set_data()
 
 void do_kill(object obs)
 {
-        int exp;
         if(!obs || (!userp(obs) && !obs->is_rzr() ) )
                 return;
         kill_ob(obs);

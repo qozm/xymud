@@ -75,7 +75,6 @@ int heal_up()
 
 void leave()
 {
-        object stone;
 
         this_object()->add("time", 1);
         if( (int)this_object()->query("time") >= 3 ) {
@@ -89,9 +88,7 @@ void leave()
 
 void unconcious()
 {
-  object ob = query_temp("my_killer");
-  object me = this_object();
-  object temp_man; 
+  object me = this_object(); 
   /*
   if (ob && ob->query("dntg/bmw")=="fight")
   {

@@ -101,7 +101,7 @@ int wield()
 {
 	object owner, old_weapon;
 	mapping weapon_prop;
-	string *apply, type;
+	string *apply;
 	int flag;
 
 	if( !(owner = environment()) || !owner->is_character() ) return 0;

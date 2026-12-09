@@ -66,9 +66,7 @@ void setup()
 
 void tiaozhan_hit(object who)
 {
-	object *inv,weapon;
-	string msg,*msgs;
-	int d,i,k;
+	object weapon;
 	remove_call_out("tiaozhan_hit");
 	this_object()->stop_busy();	
 	if( !who || !environment() || !this_object()->is_fighting(who) )
@@ -108,9 +106,8 @@ void tell_object(object who,string arg)
 
 void reward_ob(object who)
 {
-	object gift,weapon;    
-	mapping skill;
-	string *skills,temp,*ar;
+	object gift;
+	string *ar;
 	int i,pp;
 	
 	remove_call_out("tiaozhan_hit");

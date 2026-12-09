@@ -78,8 +78,6 @@ int do_pawn(string arg)
 {
    	object ob, stamp_ob;
    	int value, value1 , sale;
-   	string obj_file;
-   	int  i;
 
    	if( this_player()->is_busy() )
      		return notify_fail("你现在正忙着呢。\n");
@@ -130,8 +128,7 @@ int do_sell(string arg)
 {
         object ob;
         int value, sale,sv;
-        string obj_file;
-        int i, oldnum;
+        int oldnum;
         string index;
 
         if( this_player()->is_busy() )
@@ -178,7 +175,7 @@ int do_sell(string arg)
 int do_retrieve(string arg)
 {
    	object ob;
-   	int value, afford;
+   	int value;
    	object pawn_ob;
 
    	if( this_player()->is_busy() )
@@ -425,7 +422,6 @@ int do_buy(string arg)
    	object obj_file, ob;
    	int value, oldnum, afford, order;
    	int i, j;
-   	object* inv;
    	string arg1, arg2;
 
    	if( this_player()->is_busy() )

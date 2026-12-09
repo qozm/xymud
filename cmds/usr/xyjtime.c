@@ -8,8 +8,7 @@ inherit F_CLEAN_UP;
 int main()
 {
 	string day,season,time;
-       	mapping date; 	  
-       	int hour;
+       	mapping date;
  	  
        	date=XYJTIME_D->check_time(time());
        	season=XYJTIME_D->check_season();

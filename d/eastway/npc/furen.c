@@ -1,6 +1,6 @@
 inherit NPC;
 void create()
-{	string name;
+{
         set_name("老妇人", ({"fu ren","furen"}));
         set("age", 48);
         set("gender", "女性");

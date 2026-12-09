@@ -67,7 +67,6 @@ string heal_me(object ob)
 
 void init()
 {
-        object ob;
 
         ::init();
         add_action("do_vendor_list", "list");

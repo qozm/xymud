@@ -93,7 +93,7 @@ private int slow_suicide(object me)
 {
 	object link_ob;
 	int stage;
-	string myid, couple;
+	string myid;
 	
 	if( !me )
 		return 0;	

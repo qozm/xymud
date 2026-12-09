@@ -36,7 +36,6 @@ int alternative_die(object who)
 {
 	string start;
 	int i,lost;
-        object target;
         if( !who )
                 return 1;
 	//无进入标识                
@@ -96,8 +95,6 @@ int alternative_die(object who)
 
 int valid_leave(object who,string dir)
 {
-	int i;
-	string *strs,file,arg;
 	object npc;
 	mapping exit;
 	if( wizardp(who) && who->query("env/test") )

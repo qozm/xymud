@@ -8,7 +8,7 @@ int perform(object me, object target)
 {
 	object weapon;
 	string msg ,spskill;
-	int skill,extra,ap,dp;
+	int skill, extra;
 
 	if( !target ) 
     		target = offensive_target(me);        

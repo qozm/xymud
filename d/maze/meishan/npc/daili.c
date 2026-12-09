@@ -5,7 +5,6 @@ inherit BOSS;
 
 int chat()
 { 
-	mixed bz; 
 	int damage;
 	object weapon2,target,weapon,me=this_object(); 
 	if( !environment() 

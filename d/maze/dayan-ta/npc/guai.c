@@ -4,7 +4,7 @@ inherit SUPER_NPC;
  
 void create()
 {
-	string *ns,name,id,*ids;
+	string *ns, name, *ids;
 	int i;
 	mapping nn;
 	
@@ -111,7 +111,7 @@ void die()
 
 void reward_ob(object who)
 {
-	object ob,xin,weapon;
+	object ob, xin;
 	int i;
 	mapping jg;
 	string str,file,*dir,data,name,*ks,answer,*ans;

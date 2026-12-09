@@ -19,8 +19,7 @@ int valid_cast(object me)
 }	
 
 int cast(object me, object target)
-{       
-	string str;
+{
 	int i;
 	
 	if( !valid_cast(me) )

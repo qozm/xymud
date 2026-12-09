@@ -129,7 +129,6 @@ string *daya= ({
 
 int practice_skill( object me )
 {
-        string msg;
 		object target;
         if( (int)me->query("kee") < 25
         ||      (int)me->query("force") < 50 )

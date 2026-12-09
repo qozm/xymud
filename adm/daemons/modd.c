@@ -81,8 +81,7 @@ void init_mod()
 mixed is_mod(mixed t)
 {
 	mapping this_mod;
-	string *list,*mlist,type,title;
-	int i;
+	string *list, type, title;
 	if( !mods || sizeof(mods)<1 )
 		return 0;
 	list = keys(mods);
@@ -308,7 +307,7 @@ mixed unequip_mod(object who,object obj)
 
 void equip_mod(object who,object obj)
 {
-	mapping old_mod,app;
+	mapping app;
 	int now_num,max_num,i,v,p;
 	object *have,*armors,*tmp;
 	string title,*prop,type;
@@ -461,7 +460,7 @@ int check_mod_type(object who,string title,string type)
 varargs mixed mod_statue(object who,mixed raw)
 {
 	string *strs,arg,str,name,*datas,data,title,tmp;
-	int i,k,l,now_num,max_num,v,p;
+	int i, k, now_num, max_num, v, p;
 	object *have;
 	mapping prop;
 	

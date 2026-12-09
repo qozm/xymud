@@ -4,8 +4,7 @@ inherit F_CLEAN_UP;
 
 int main(object me, string arg)
 {
-	string str,*astr;
-	int i;
+	string str;
 	seteuid(geteuid(me));
 	if (!arg||arg=="")
 	return notify_fail(TOPTEN_D->query_type());

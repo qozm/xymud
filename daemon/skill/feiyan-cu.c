@@ -90,7 +90,6 @@ return 0;
 
 mapping query_action(object me, object weapon)
 {
-int i;
 mapping* m_actions;
 m_actions=me->query("skill_feiyan-cu");
 if( !me->query_temp("HTH_perform")) 
@@ -114,7 +113,7 @@ return CLASS_D("12gong") + "/feiyan/" + func;
 
 mixed hit_ob(object me, object victim, int damage_bonus)
 {
-int i,armor,damage,time;
+int i;
 
 if ( random(3)==1 )  //已经提升且1/3几率
         {

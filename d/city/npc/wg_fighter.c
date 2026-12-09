@@ -155,7 +155,7 @@ varargs int receive_damage(string type, int damage, object who)
 {
 	object weapon;
         int lvl;
-        string skill,attack_skill;
+        string skill;
 
         if( !who || who==this_object() || !query("REWORDS") )
         {

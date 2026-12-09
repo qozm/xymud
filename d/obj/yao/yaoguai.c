@@ -31,7 +31,7 @@ void set_skills(int j, int level)
 
 void copy_status(object me,object ob, int lv)
 {
-        int j, lvl;
+        int lvl;
 
         int base=20;
 
@@ -129,9 +129,8 @@ string invocation(object who, int level,string loc)
 
 string _invocation(object who, int level,string loc)
 {       
-        object me=this_object(), env;
-        string *dirs; 
-        int dx, i, lvl;
+        object me=this_object(), env; 
+        int dx, lvl;
         int exp;
         string where, guainame,title;
         title="";
@@ -229,10 +228,8 @@ die();
 void die()
 {
         string owner;
-        string skill,str;
+        string str;
         object owner_ob;
-        object me=this_object();
-        string msg;
         int max_kee, max_sen, ratio, exp_r, pot_r;
 
         owner = query("owner");

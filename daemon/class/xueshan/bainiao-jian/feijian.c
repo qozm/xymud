@@ -35,7 +35,7 @@ int valid_perform(object me)
 
 int perform(object me, object target)
 {
-	int attack,pp;
+	int attack;
 	mapping feijian= ([
         	"damage": 380,
 	        "dodge" : -30,
@@ -45,8 +45,7 @@ int perform(object me, object target)
         	"action" :  "\n",
 	        "post_action" : (: postfeijian :)
 	]);
-	string str,msg;
-	object weapon = me->query_temp("weapon");
+	string msg;
 	if( !valid_perform(me) )
     		return 0;
 	if( !target ) target = offensive_target(me); 

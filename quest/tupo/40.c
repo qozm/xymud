@@ -3,9 +3,8 @@
 
 void get_input(string arg, object me)
 {
-	string file,old_color,fam,title,str;
-	object obj,npc;
-	int now,need,max,old_armor;
+	string fam;
+	object npc;
 
 	if( !me || !environment(me) || !objectp(npc=me->query_temp("pending/zhuji_ask")) )
 		return;
@@ -94,7 +93,7 @@ void get_input(string arg, object me)
 
 mixed ask_zhuji(object me,object npc)
 {
-	string fam,str;
+	string fam;
 	if( !interactive(me) )
 		return 0;
 	if( !stringp(fam=npc->query("family/family_name"))
@@ -125,7 +124,7 @@ mixed ask_zhuji(object me,object npc)
 mixed give_zhuji(object me,object npc,object ob)
 {
 	int wxs,wxlvl,succ;
-	string file,fam,str,wx,wx_type,msg;
+	string file, fam, wx, wx_type, msg;
 	
 	if( !interactive(me) )
 		return 0;

@@ -13,7 +13,7 @@ void create() {seteuid(getuid());}
 
 int main(object me, string arg)
 {
-	string target, msg, mud;
+	string target, msg;
 	object obj;
 	string *allow;
 

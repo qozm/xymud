@@ -100,7 +100,6 @@ int random_place()
 
 string invocation(object who)
 {
-	object me = this_object();
 	if( !who )  
 		return 0;
 	if( !random_place() )
@@ -133,7 +132,6 @@ void init()
 void grow()
 {
 	object me = this_object();
-  	string name = me->query("name");
   	string fam;
 
 	if( !environment() )

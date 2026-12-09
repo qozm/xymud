@@ -19,7 +19,6 @@ setup();
 
 void alternative_die (object me)
 {
-object ob;
 me->powerup();
 me->clear_condition();
 me->remove_all_killer();

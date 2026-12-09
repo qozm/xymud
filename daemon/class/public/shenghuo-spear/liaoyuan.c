@@ -5,7 +5,6 @@ inherit SSERVER;
 int perform(object me, object target)
 {
 	object weapon;
-        string msg;
       	int dodge,damage;
       	
       	if( me->query_level()<30 )

@@ -86,7 +86,6 @@ call_out( "effect3", 1, me, target, times );
 void effect3( object me, object target, int times )
 {
 int t,i;
-object here;
 int damage;
 
 remove_call_out("effect3");

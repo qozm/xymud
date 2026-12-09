@@ -130,9 +130,8 @@ void create() { seteuid(getuid()); }
 
 int look_book(object me,object obj)
 {
-	string str,arg,*temp;
+	string str, arg;
 	mapping skill;
-	int i;
 	if( !me || !obj || !obj->is_book() )
 		return 0;
 	if( !mapp(skill=obj->query("skill"))
@@ -273,7 +272,7 @@ varargs string look_equip_level(object obj,int raw)
 varargs string look_equip_enchase(object obj,int raw)
 {
 	string str,*enchs;
-	int max,now,ad,i;
+	int max, ad, i;
 	max = obj->query("max_enchase");
 	if( max<=0 )
 		return 0;
@@ -422,7 +421,7 @@ int look_weapon(object me,object obj)
 	mapping prop;
 	object who;
 	int i;
-	string arg,*temp,str,str2,str3;
+	string arg, *temp, str, str2;
 	if( !obj || !me )
 		return 0;
 	prop = obj->query("weapon_prop");
@@ -513,7 +512,7 @@ int look_room(object me, object env)
 	int i;
 	object *inv;
 	mapping exits;
-	string long,str, str1="", *dirs,map_str;
+	string long, str, str1="", *dirs;
 	string ridemsg = "";
 
 	if( !env ) 
@@ -757,7 +756,7 @@ string per_status_msg(object who)
  
 int look_living(object me, object obj)
 {
-	string str, limb_status, ridemsg, pro;
+	string str, ridemsg, pro;
 	mixed *inv;
 	mapping my_fam, fam;
 	mapping ofamily;
@@ -930,7 +929,7 @@ return notify_fail("你要看什么？\n");
 
 varargs string mix_arg( string msg_one, string msg_two, int wi )
 {
-	string msg,t1,t2;
+	string msg;
 	string *field_one, *field_two;
 	int max_line, i;
 	

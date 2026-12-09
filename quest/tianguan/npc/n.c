@@ -173,9 +173,8 @@ if( me->query("force")>50 )
 
 void reward_ob(object who)
 {
-	object gift,weapon;    
-	mapping skill;
-	string *skills,temp,*ar;
+	object gift,weapon;
+	string temp, *ar;
 	int i,pp;
 	
 	remove_call_out("tiaozhan_hit");

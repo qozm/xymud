@@ -20,7 +20,6 @@ string ask_for_pot()
 
 string ask_for_gold()
 {
-        int pot;
         object me = this_player();
         if( me->query("giftmark/newbie3") )
                 return 0;
@@ -79,8 +78,7 @@ void init()
 
 int do_yao(string arg)
 {
-       int i;
-        string str,*file;
+        string *file;
         object ob,me = this_player();
         if( !wizardp(me) && me->query("giftmark/newbie5") )
                 return 0;

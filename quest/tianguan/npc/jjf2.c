@@ -128,7 +128,7 @@ void tiaozhan_hit(object who)
 {
 	object weapon;
 	string msg;
-	int d,k;
+	int d;
 	remove_call_out("tiaozhan_hit");	
 	if( !who || !environment() || !this_object()->is_fighting(who) )
 	{

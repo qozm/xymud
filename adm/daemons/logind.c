@@ -44,9 +44,8 @@ int check_legal_password(object ob,string arg); // 验证密码可行性
 
 int howmany_user()
 {
-	int i,j,reg_cnt;
-	string *dir , *ppls, name;
-	mixed info;
+	int i, reg_cnt;
+	string *dir, *ppls;
 	seteuid(getuid());
 	reg_cnt=0;
 	dir=get_dir(DATA_DIR+"login/");
@@ -141,7 +140,7 @@ void logon(object ob)
 private void encoding(string arg, object ob)
 {
 	object *usr;
-	int i, ttl_cnt, wiz_cnt, ppl_cnt, login_cnt, max_online,avg_online;
+	int i, wiz_cnt, ppl_cnt, login_cnt, max_online, avg_online;
 	string ip_name, ip_number, online_num;
 	int ii;
 	mixed info;
@@ -726,7 +725,6 @@ object make_body(object ob)
 {
 	string err;
 	object user;
-	int n;
 
 	if(!ob || !ob->query("body")) 
 		return 0;
@@ -792,7 +790,7 @@ string dis_attr(int value)
 
 varargs void enter_world(object ob, object user, int silent)
 {
-	object cloth, room, mbx;
+	object mbx;
 	string startroom="";
 	string ip_from;
 	int num;
@@ -1013,7 +1011,6 @@ int check_legal_password(object ob,string pass)
 int i;
 int bigletter=0;
 int smlletter=0;
-int number=0;
 string id;
 i = strlen(pass);
 if( strlen(pass) <= 6)   

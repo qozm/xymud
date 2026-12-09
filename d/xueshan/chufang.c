@@ -121,7 +121,6 @@ int do_make_ice(string arg)
 {
         object me = this_object();
         object who = this_player();
-        int ii;
 
         if(who->query_skill_mapped("force")!="ningxie-force")
                 return notify_fail("只有用冰谷凝血功才能制水成冰。\n");

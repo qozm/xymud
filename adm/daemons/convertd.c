@@ -94,7 +94,6 @@ int do_line (int lcnt, string sbuffer)
 int  sc_inittab()
 {
     int total = 0;
-    int lcnt = 0;
 
     return(total);
 }
@@ -142,7 +141,7 @@ mixed *result = allocate (256);
 
 string sc_convert_fp(string sin, int mode, int do_mult)
 {
-    int i, j, k, c1, c2, n;
+    int i, j, c1, c2, n;
     int unconverted = 0;
     string sout = "";
 

@@ -55,7 +55,7 @@ destruct(me);
 int do_burn(string arg)
 {
 int i;  
-object *enemy,seal=this_object();
+object *enemy;
 object me=this_player();
 
 if(!arg || !id(arg) )

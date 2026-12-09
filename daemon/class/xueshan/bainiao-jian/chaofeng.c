@@ -26,8 +26,7 @@ int perform(object me, object target)
 {
 	object weapon;
 	string msg,anqi_type,b_unit,succ_msg;
-	int i,req,num_anqi,num_hit,max_hit,hitt,damage,op,opfa,remain,scc=0;
-	int wound=0;
+	int i, req, num_anqi, num_hit, max_hit, hitt, damage, remain;
 	
 	if( !valid_perform(me) )
 		return 0;

@@ -6,7 +6,6 @@ void init ()
 {
   object me = this_object();
   object who = this_player();
-  object where = environment();
   if (!me->query("my_owner") &&
       interactive (who))
   me->set("my_owner",who->query("id"));

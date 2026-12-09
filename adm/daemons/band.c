@@ -198,8 +198,6 @@ int is_strict_banned(string site)
 int intermud_allowed(string site) // site contains IP and port, 
                                  // separated by a " "
 {
-        int i;
-	string patten;
 	string *match;
 	
 	// intermud_sites must contain complete IP and port.
@@ -285,7 +283,6 @@ void print4()
 
 void add(string site)
 {
-	int i;
 	
 	Sites += ({site});
 	write_file(BANNED_SITES, Sites[sizeof(Sites)-1] + "\n", 0);
@@ -293,7 +290,6 @@ void add(string site)
 
 void add2(string site)
 {
-	int i;
 	
 	Sites2 += ({site});
 	write_file(CHAR_BANNED_SITES, Sites2[sizeof(Sites2)-1] + "\n", 0);
@@ -301,7 +297,6 @@ void add2(string site)
 
 void add3(string site)
 {
-        int i;
 
         Sites3 += ({site});
         write_file(STRICT_BANNED_SITES, Sites3[sizeof(Sites3)-1] + "\n", 0);
@@ -309,7 +304,6 @@ void add3(string site)
 
 void add4(string site)
 {
-        int i;
 
 	if(!site) return;
 	if(site=="") return;

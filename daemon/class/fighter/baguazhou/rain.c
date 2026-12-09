@@ -65,7 +65,7 @@ void rain(object me,object *tmp,object where)
 
 int cast(object me, object target)
 {       
-	int damage,i;
+	int i;
         object seal,where,*tmp,*team;
 	string msg;
 	

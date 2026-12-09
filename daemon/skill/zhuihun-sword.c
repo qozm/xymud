@@ -93,7 +93,6 @@ string query_skill_name(int level)
 
 mapping query_action(object me, object weapon)
 {
-        int i, level;
         string *msg1,*msg2;
         msg1 = ({
 		HIB"$N手中$w"+HIB"连连挥舞，声东击西，虚虚实实，幻人耳目，变化古怪之极，$n不禁心下骇然！"NOR,
@@ -145,8 +144,7 @@ if( flag )         write("你按着所学练了一遍追魂剑法。\n");
 }
 
 mixed yunwu(object me, object victim, object weapon, int damage)
-{
-    	string msg,str; 
+{ 
     	if(damage==RESULT_DODGE || damage==RESULT_PARRY) 
         	return 0;
     	if( !me || !victim || !me->is_fighting(victim) || !living(me) )

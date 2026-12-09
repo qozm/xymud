@@ -164,7 +164,7 @@ string _invocation(object who, int level)
 {       
 	object me = this_object(), env;
 	string where,title,*ts; 
-	int exp, i, p,lvl;
+	int lvl;
     
 	set("owner_id", who->query("id"));
 	set("owner", who);

@@ -105,9 +105,7 @@ int backup()
 
 void update_age()
 {
-	object me = this_object();
-        int age, newtime,life,die=0;
-	object env;
+        int newtime, life;
 
     	if(environment()&&environment()->query("no_time"))
     	{
@@ -149,12 +147,6 @@ void update_age()
 
 void setup()
 {
-	mapping	fabao_map;
-	string  *fabao_list, *id_list, *t_list;
-	string jiasha_id;
-	int		i;
-	object	newob;
-	string  fabao_id;
 
 	update_age();
 
@@ -244,7 +236,7 @@ void gift_lose()
 {
 	int i,lvl;
 	int gin,effgin,maxgin;
-	string *gifts,tmp;
+	string *gifts;
 	mapping old,prop = ([
 		"str" : "膂力",	"cor" : "胆识",
 		"int" : "悟性",	"spi" : "灵性",
@@ -582,7 +574,6 @@ varargs int reward_gift(int v)
 mixed add(string prop, mixed data)
 {
 	int max,lvl,n,old;
-	string para;
 	mapping check = ([
 		"combat_exp" 	: "武学经验",
 		"potential"	: "潜能",
@@ -708,7 +699,7 @@ mixed get_job(string type,mixed jobs)
 	mapping now_j;
 	string target_id,target_name,msg;
 	object target;
-	int succ,fail,level;
+	int succ, fail;
 	string *types = ({
 		"李靖任务","解密任务","门派任务","袁天罡任务","如来任务","送信任务","寻宝任务","分配任务","押镖任务","守城任务","杀手任务",
 	});
@@ -851,7 +842,7 @@ int query_job_level(string type)
 
 mixed finish_job(string type,int *prop)
 {
-	int succ,exp,pot,dx,gold,level;
+	int succ, exp, pot, dx, gold;
 	mapping now_j;
 	string *types = ({
 		"李靖任务","解密任务","门派任务","袁天罡任务","如来任务","送信任务","寻宝任务","分配任务","押镖任务","守城任务","杀手任务",

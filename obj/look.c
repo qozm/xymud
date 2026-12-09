@@ -198,7 +198,7 @@ int weblook_item(object me, object obj)
 
 int weblook_living(object me, object obj, string arg)
 {
-	string str, limb_status, pro;
+	string str, pro;
 	mixed *inv;
 	mapping my_fam, fam;
 
@@ -413,7 +413,7 @@ int mudlook_item(object me, object obj)
 }
 int mudlook_living(object me, object obj)
 {
-	string str, limb_status, pro;
+	string str, pro;
 	mixed *inv;
 	mapping my_fam, fam;
 

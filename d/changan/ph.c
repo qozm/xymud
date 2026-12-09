@@ -107,7 +107,7 @@ return 1;
 
 int enter_home(string arg)
 {     
-      string name,*files;
+      string *files;
       object env,*inv,room,me=this_player();
       string roomid;
       int i;

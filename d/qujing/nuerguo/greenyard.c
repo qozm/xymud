@@ -64,7 +64,6 @@ int do_zuan ()
 }
 int valid_leave (object me, string dir)
 {
-  object icedew;
   int i;
 
   me->set("startroom",base_name(environment(me)));

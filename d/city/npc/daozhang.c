@@ -133,7 +133,7 @@ object me = this_object();
 mapping poison;
 int total = who->query_temp("cure_payment");
 int value=v;
-int duration,i,num;
+int duration, i;
 /*
 //炼化
 if( ob->is_lianhua() )

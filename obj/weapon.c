@@ -142,9 +142,9 @@ void init()
 
 int do_move()
 {
-    	int i,t,tt;
+    	int t, tt;
     	object ridee,me=this_player(); 
-    	string room,tmp;
+    	string room;
 
     	if( query("weapon_level")<100 || !query("fly") )
         	return 0;
@@ -221,9 +221,9 @@ int is_zhaohuan(){ return 1; }
 int hit_ob(object me,object target)
 {
 	object weapon;
-    	int i,ap,dp,damage;
+    	int i;
     	mapping act;
-    	string tmp,str,*limbs,limb,damage_type,*tt;
+    	string tmp, str, *tt;
 
     	if( !me || !target || !me->is_fighting(target) )
         	return 0;
@@ -298,9 +298,8 @@ int apply_conditions(string cnd)
 
 int do_feng(string arg)
 {
-	object ding,ob = this_object();
+	object ob = this_object();
     	object me = this_player();
-    	string type,tmp;
 
     	if( !arg || !id(arg) )
         	return 0;

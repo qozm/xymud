@@ -102,8 +102,6 @@ void init ()
 int test_player()
 {
   mapping obj_msg;	
-  string name,id,where,long;	
-  string t_name,t_id,t_where,t_long;	
   string msg,file,*strs = ({
     "$N想想对$n说道：今天妾身正准备请人去找",
     "$N细想了一下对$n说道：魏大人托话，说是京城有人想要什么",
@@ -111,9 +109,8 @@ int test_player()
     "$N对$n点头说道：相公刚说了，让妾身征集什么",
     "$N对$n一点头说道：这里尚缺些",
     "$N想想对$n说道：可否帮相府寻得",
-  });  
-  int i;
-  object ob,*temp,*obj,who,me = this_object();
+  });
+  object ob, who, me = this_object();
   
   who = this_player();
   

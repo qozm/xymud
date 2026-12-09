@@ -109,8 +109,7 @@ void fight11()
 void fight10()
 {
 	int damage;
-	string str;
-	object me,npc;
+	object me;
 	me = query("owner");
 	if( !me )
 	{
@@ -172,8 +171,7 @@ void fight10()
 void fight9()
 {
 	int damage;
-	string str;
-	object me,npc;
+	object me;
 	me = query("owner");
 	if( !me )
 	{
@@ -230,7 +228,7 @@ void fight9()
 void fight8()
 {
 	string str;
-	object me,npc;
+	object me;
 	me = query("owner");
 	if( !me )
 	{
@@ -430,8 +428,7 @@ LONG;
 
 void fight2()
 {
-	string str;
-	object me,npc;
+	object npc;
 	npc = random_baxian();
 	if( !npc )
 		npc = tieguaili;
@@ -597,8 +594,7 @@ void finish2(object me)
 
 void finish()
 {
-	string str;
-	object me,npc;
+	object me;
 	remove_call_out("fight1");
 	remove_call_out("fight2");
 	remove_call_out("fight3");

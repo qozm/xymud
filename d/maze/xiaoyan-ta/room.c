@@ -73,7 +73,6 @@ void create()
 
 void alternative_die(object who)
 {
-	int i,lost;
         object target;
         string file;
         if( !who )

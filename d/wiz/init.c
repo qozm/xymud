@@ -35,7 +35,7 @@ void create()
 void enter_world(object who)
 {
 	object env;
-	string zz,start_room;
+	string start_room;
 	if( !who || !userp(who) )
 		return;
 	start_room = "/d/aolai/cuixiang";
@@ -249,9 +249,8 @@ string _show_gift(object me)
 void do_finish(object me)
 {
     	mapping gt;
-    	int i, left, ok;
+    	int i, left;
     	string *key;
-    	object env;
     
     	if(!me) return;
     	left=me->query_temp("gift_left");

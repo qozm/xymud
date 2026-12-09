@@ -596,7 +596,6 @@ int check_balance(int v)
 	
 int money_add(int v)
 {
-	string str,log;
 	int s,c,g,w,y,s2,c2,g2,w2,y2;
 	if( v==0 )
 		return 0;
@@ -736,7 +735,6 @@ int money_add(int v)
 
 int balance_add(int v)
 {
-	string str;
 	int s,c,g,w,y,s2,c2,g2,w2,y2;
 	if( v==0 )
 		return 0;

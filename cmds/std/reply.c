@@ -12,7 +12,7 @@ void create() {seteuid(getuid());}
 
 int main(object me, string arg)
 {
-	string target, mud;
+	string target;
 	object obj;
 
         if(!block_tell(me)) return 1;

@@ -29,10 +29,9 @@ set("no_fight",1);
 
 void clear_map()
 {
-mixed *file,*ff;
+mixed *file;
 object *inv,r;
-int i,j,m,k=0,kk=0;
-string str,temp;
+int i, j, k=0, kk=0;
 
 file = get_dir("/quest/演练战/*.c", -1 );
 if( !sizeof(file) )

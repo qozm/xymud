@@ -272,7 +272,6 @@ add_action("do_cast","ji");
 int do_cast(string arg)
 {
 string id;
-object me = this_player();
 if ( arg && sscanf(arg,"%s on %s",arg,id) )
         {
         if ( id(id) )

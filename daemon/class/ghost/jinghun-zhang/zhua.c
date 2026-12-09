@@ -4,9 +4,8 @@
 inherit SSERVER;
 
 int perform(object me, object target)
-{
-	string msg;     
-	int time,damage;
+{     
+	int damage;
 	
 	if( me->query_level()<10 )
 		return notify_fail("你的人物等级不够。\n");

@@ -48,7 +48,6 @@ this_object()->clean_up_enemy();
 void heart_beat()
 {
 object me = this_object();
-string str;
 ::heart_beat();
 
 if ( me->is_busy() )

@@ -59,7 +59,6 @@ void destruct_me(object where, object me)
 
 int do_burn(string arg)
 {
-	object seal=this_object();
 	object me=this_player();
 
 	if(!arg || (arg!="escape seal"

@@ -89,7 +89,6 @@ int do_knock2(string arg)
 
 int do_close(string arg)
 {
-        object room;
 
         if (!query("exits/enter"))
                 return notify_fail("角门已经是关着的了。\n");
@@ -105,7 +104,7 @@ int do_close(string arg)
 
 int do_push(string arg)
 {
-        object room, mbox;
+        object room;
 
         if (query("exits/enter"))
                 return notify_fail("角门已经是开着了。\n");

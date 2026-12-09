@@ -19,8 +19,7 @@ int valid_cast(object me)
 }	
 
 int cast(object me, object target)
-{       
-        object soldier;
+{
 
 	if( !valid_cast(me) )
 		return 0;

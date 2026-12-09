@@ -21,7 +21,6 @@ add_action("do_fish", "fish");
 int do_fish()
 {
 object me=this_player();
-string env;
 if( me->query("fish") )
         return notify_fail("你现在不正在钓吗？\n");
 if ( time() - me->query("last_fish") < 6 )

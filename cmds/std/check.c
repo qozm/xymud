@@ -7,7 +7,7 @@ inherit F_CLEAN_UP;
 int main(object me,string arg)
 {
 	object ob;
-	int mana_cost,sen_cost;
+	int mana_cost;
 	string msg,msg2;
 	if(!arg) 
 	{
@@ -69,7 +69,6 @@ int main(object me,string arg)
 
 int help(object me)
 {
-string desc_dx, desc_fali, desc_exp;
 
 write(@HELP
 指令格式 : check|cha [<某人>]

@@ -64,9 +64,7 @@ void create()
 
 void init()
 {
-    object me=this_object();
     object who=this_player();
-    int type;
     int t=query("stay_time");
 
     ::init();
@@ -100,10 +98,6 @@ void check_room()
 
 void copy_status(object me)
 {
-        object *inv;
-        mapping skill_status,map_status;
-        string *sname,*mname;
-        int i, eff_dx, nk_factor;
 			mapping name;
 	
 	name=NAME_D->random_name("yaoguai");

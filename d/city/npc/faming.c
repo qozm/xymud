@@ -116,7 +116,7 @@ int do_agree()
 
 mixed check_maze2()
 {
-	object fo,me = this_player();
+	object me = this_player();
 	if( !userp(me) )
 		return 0;
 	if( !wizardp(me) && !me->query("env/test") )

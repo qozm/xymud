@@ -20,7 +20,7 @@ void create()
 
 void alternative_die(object who)
 {
-        int i,lost;
+        int lost;
         object target;
         string file,msg;
         if( !who )
@@ -151,7 +151,6 @@ void create_guai(object who,int type)
 
 int valid_leave(object who,string dir)
 {
-        object guai;
         if( !userp(who) )
                 return ::valid_leave(who,dir);
         if( who->is_fighting() )

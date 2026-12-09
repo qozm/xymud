@@ -383,7 +383,6 @@ void remove_player(string nameid)
 
 void deduct_pot()
 {
-        object me = this_object();
         object room;
         string *nameids;
         int j;
@@ -447,9 +446,7 @@ int check_players ()
 
 void reset_init()
 {
-        object me = this_object();
         object room = environment();
-        mapping players;
 
         remove_call_out("reset_init");
         if( !room || base_name(room)!="/d/kaifeng/yuwang5" )
@@ -548,7 +545,7 @@ int max_skill(object who)
 void check_rzr(string file)
 {
         object *obj,npc;
-        int i,f = 0;
+        int i;
 
         if( !file )
                 return;
@@ -590,12 +587,10 @@ void check_rzr(string file)
 
 int do_init (string arg)
 {
-        object *obj;
         object me = this_object();
         object who = this_player();
         object room = environment(me);
-        int i, j, exp, low, high,lvl,k;
-        string *files,file;
+        int i, j, exp;
 
         if( !room || base_name(room)!="/d/kaifeng/yuwang5" )
                 return 0;
@@ -785,7 +780,7 @@ void report (string str)
 void finish (object who)
 {
         string str;
-        int ss,i = bonus;
+        int ss;
         announce (title+"第"+chinese_number(MAXROUND-round+1)+"场结束！嬴家："+(who?who->query("name"):"(无)")+"！\n");
   
         reset_eval_cost();
@@ -926,7 +921,7 @@ int valid_data()
 
 void reward_ob(object killer,string name)
 {
-        string str, msg;
+        string str;
         int reward;
         
         if( !killer ) 

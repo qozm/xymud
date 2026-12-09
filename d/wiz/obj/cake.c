@@ -88,8 +88,8 @@ MSG;
 
 int do_eat(string arg)
 {
-	object me, ob;
-  	int vkar,gain;
+	object me;
+  	int vkar;
    	me = this_player(); 
    	vkar=(int)me->query("kar");
    	

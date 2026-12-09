@@ -35,7 +35,7 @@ void init()
 
 int do_accept(string arg)
 {  
-   string myop,tempstr;
+   string tempstr;
    int j;
    object ob,me; 
    me=this_player();

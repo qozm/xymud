@@ -75,7 +75,7 @@ void weapon_name(object me,object weapon,string arg)
 {
 	mapping data;
 	int i,type=0;
-	string *msg,str,id,name,ndata,long,oldname;
+	string *msg, str, id, ndata, long, oldname;
 	if( !me )		return;
 	if( !weapon )
 	{

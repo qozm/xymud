@@ -60,7 +60,7 @@ int do_check()
 
 int do_withdraw(string arg)
 {
-        int amount, v, rv;
+        int amount;
         string what;
         object me;
 

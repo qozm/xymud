@@ -6,8 +6,7 @@ string *names = ({
 });
 
 void setname()
-{
-object ob,*obs; 
+{ 
 string name;    
 int i;
 i = sizeof(names);

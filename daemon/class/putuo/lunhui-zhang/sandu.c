@@ -4,7 +4,7 @@ inherit SSERVER;
 
 int perform(object me, object target)
 {
-	string msg,succ_msg;
+	string succ_msg;
 	int damage;
 
 	if( me->query("bellicosity")>300 )

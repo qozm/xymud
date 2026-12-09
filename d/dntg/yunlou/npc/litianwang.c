@@ -148,7 +148,6 @@ void unconcious ()
   
 void die()
 {
-        object ob;
         message_vision("\n$N哼了一声。\n", this_object());
 	powerup();
 	this_object()->clear_condition();

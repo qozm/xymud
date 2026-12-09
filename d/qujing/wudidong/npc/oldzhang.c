@@ -38,7 +38,6 @@ void create()
 
 int accept_object(object me, object ob)
 {
-	object skull;
   
   	if ((string)ob->query("id")!="li tou") 
   	{

@@ -5,8 +5,7 @@ void create() { seteuid(getuid()); }
 
 void check_user(object ob, int reconnect)
 {
-	int week,v1, v2,life;
-	string m;
+	int week, life;
 	mapping my;
 	mixed *local;
 	mapping colors;

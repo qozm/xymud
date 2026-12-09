@@ -25,7 +25,7 @@ int valid_perform(object me)
 
 int perform(object me, object target)
 {
-        string succ_msg,msg,str,type="";
+        string succ_msg, msg;
         int i,ch;
         int damage, s_num;
         

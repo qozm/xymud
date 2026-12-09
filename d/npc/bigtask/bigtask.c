@@ -25,7 +25,7 @@ void create()
 void bigtask_job(string type)
 {
 object newob ,m_where;
-string str,m_name,shortstr,msg;
+string m_name, shortstr;
 restore();
 switch(type)
         {
@@ -332,8 +332,7 @@ string thistime_type()
 
 void choose_bigtask()
 {
-        object *list, newob ,m_where;
-        string str,m_name,shortstr,msg,tt;
+        string msg, tt;
         message("shout",NOR WHT"【星月任务】分配任务开始初始化。\n"NOR,users());
         tt = thistime_type();
         switch(tt) 

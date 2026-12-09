@@ -12,7 +12,7 @@ string split(string str, int lineLength);
 
 int main(object me, string arg)
 {
-	string file, filePath, output;
+	string file, filePath;
 	int lineLength;
 	
 	if( (sscanf(arg, "%s %d", filePath, lineLength)) != 2 ) {

@@ -46,7 +46,7 @@ void finish_zuixing(object me)
 int do_kan(string arg)
 {
 	string data;
-	object me=this_player(), here=this_object(), ob;
+	object me=this_player(), ob;
   	int x,y,kar=me->query_kar();
  
   	if( (!arg || arg != "柱子") && (arg != "zhuzi" && arg!="pillar"))

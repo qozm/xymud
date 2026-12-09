@@ -58,7 +58,6 @@ varargs void luanpifeng(object me,object target,object weapon,int damage)
 int perform(object me, object target)
 {
         string msg;
-        int extra,i,lmt;
         object weapon;
 
 	if( me->query_level()<20 )
