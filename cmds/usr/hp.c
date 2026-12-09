@@ -7,7 +7,7 @@ int main(object me, string arg)
 {
 	object ob;
 	mapping my;
-	int pp,dao,x,i,f,w,p;
+	int pp,dao,f,w,p;
 	string str;
 	seteuid(getuid(me));
         

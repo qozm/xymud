@@ -7,8 +7,7 @@ void do_kill(object,object);
 int main(object me, string arg)
 {
 	object obj, guard_ob,target;
-        string *killer, callname;
-        int obj_level, me_level;
+        string callname;
         string *vics;
         mapping killvic;
 
