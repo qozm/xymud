@@ -8,6 +8,10 @@ mapping skill_map;
 mapping query_skills() { return skills; }
 mapping query_learned() { return learned; }
 
+void auto_enable_skill(string skill);
+varargs int query_max_force();
+varargs int query_max_mana();
+
 void set_skill(string skill, int val)
 {
 	if( !find_object(SKILL_D(skill))
@@ -101,14 +105,14 @@ void auto_enable_skill(string skill)
 		{
 			set("force", 0);
 			set("force_factor", 0);
-			receive_damage("kee", 0);
+			this_object()->receive_damage("kee", 0);
 			set("max_force", query_max_force());
 		}
 		else if( usages[i] == "spells" )
 		{
 			set("mana", 0);
 			set("mana_factor", 0);
-			receive_damage("sen", 0);
+			this_object()->receive_damage("sen", 0);
 			set("max_mana", query_max_mana());
 		}
 	}
