@@ -20,9 +20,10 @@ int perform(object me, object target)
 	msg = HIM"$N双掌一翻，掌心隐隐有紫电游走，沉声喝道："HIW"「五雷轰顶」"HIM"！\n"NOR;
 	message_vision(msg, me);
 
-	// 作弊用：大幅提高命中，保证五掌都能打中
-	me->add_temp("apply/attack", 9999);
-	me->set_temp("pfm_color", HIM);
+	// 作弊用：每掌固定 95% 命中，无视等级压制和闪避
+	me->set_temp("pfm_force_hit", 95);
+	// 关闭系统默认的动作/闪避描述，命中与落空改用本外功自己的配色
+	me->set_temp("pfm_msg", 1);
 
 	for( i = 0; i < 5; i++ )
 	{
@@ -50,13 +51,19 @@ int perform(object me, object target)
 
 		damage = COMBAT_D->do_attack(
 			me, target, 0, TYPE_PERFORM, msg,
-			HIM"$n被雷劲震得气血翻涌，脸色惨白！\n"NOR,
+			HIR"雷光炸裂，$n被雷劲震得气血翻腾，闷哼一声！\n"NOR,
 			({ "头部", "胸口", "小腹", "后心" })[random(4)],
 			500
 		);
 
 		if( damage <= 0 )
+		{
+			message_vision(
+				CYN"$n身形急闪，雷光擦着$p的身子掠过，堪堪避开了这一掌！\n"NOR,
+				me, target
+			);
 			continue;
+		}
 
 		// 每掌命中，削减 200 气血上限、200 精神上限
 		reduce = 200;
@@ -84,8 +91,8 @@ int perform(object me, object target)
 			target->start_busy(1);
 	}
 
-	me->delete_temp("pfm_color");
-	me->add_temp("apply/attack", -9999);
+	me->delete_temp("pfm_msg");
+	me->delete_temp("pfm_force_hit");
 	return 1;
 }
 
@@ -97,6 +104,7 @@ int help(object me)
         外功名称：五雷轰顶
         外功所属：穿云掌
         外功效果：连发五掌
+                  每掌 95% 概率命中，无视等级压制和闪避
                   每掌命中削减对手 200 气血上限、200 精神上限
                   每掌命中令对手 busy 1 秒
                   只打晕，不补刀

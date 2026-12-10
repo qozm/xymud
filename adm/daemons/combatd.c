@@ -798,6 +798,13 @@ int attack_percent(object me,object victim,mixed attack_type)
 
 	if( !attack_type || !intp(attack_type) )
         	attack_type = TYPE_COMBAT;
+	// 自用：外功可临时指定强制命中率（如五雷轰顶每掌 95% 命中）
+	if( intp(pp = me->query_temp("pfm_force_hit")) && pp > 0 )
+	{
+		if( random(100) < pp )
+			return 1;
+		return RESULT_DODGE;
+	}
 	if( attack_type==TYPE_CAST )
 	{
 		attack_skill = me->query_skill_mapped("spells");
