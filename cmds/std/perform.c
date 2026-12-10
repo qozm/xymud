@@ -102,8 +102,31 @@ int main(object me, string arg)
                         	me->improve_skill(martial, 1, 1);
                 	return 1;
                 }
+        	// 自用：兵器外功没有这招时，再尝试空手外功，
+        	// 这样握着兵器也能直接 perform wulei（五雷轰顶）
+        	else if( martial != "unarmed"
+        	      && stringp(skill = me->query_skill_mapped("unarmed"))
+        	      && SKILL_D(skill)->perform_action(me, arg) )
+                {
+                	if( random(120) < (int)me->query_skill(skill) )
+                        	me->improve_skill(skill, 1, 1);
+                	return 1;
+                }
         	return 0;
         }
+	// 兵器类型没有 enable 对应外功时，也尝试空手外功（如 perform wulei）
+	if( martial != "unarmed"
+	  && stringp(skill = me->query_skill_mapped("unarmed")) )
+	{
+		notify_fail("你所使用的外功中没有这种功能。\n");
+		if( SKILL_D(skill)->perform_action(me, arg) )
+		{
+			if( random(120) < (int)me->query_skill(skill) )
+				me->improve_skill(skill, 1, 1);
+			return 1;
+		}
+		return 0;
+	}
 	return notify_fail("你请先用 enable 指令选择你要使用的外功。\n");
 }
 
