@@ -68,6 +68,14 @@ int main(object me, string arg)
         } 
 	if( wizardp(me) && me->query("env/test") )
         	write("tmp = "+tmp+" martial = "+martial+"\n");         
+	// 自用：五雷轰顶无视 enable 和兵器限制，直接调用穿云掌的外功文件
+	if( tmp == "wulei" && SKILL_D("chuanyun-zhang")->perform_action(me, arg) )
+	{
+		if( me->query_skill("chuanyun-zhang") > 0
+		 && random(120) < (int)me->query_skill("chuanyun-zhang") )
+			me->improve_skill("chuanyun-zhang", 1, 1);
+		return 1;
+	}
 	if( me->query("new_pfm/"+tmp) && me->query("new_pfm/"+tmp)==martial 
   	&& ("/cmds/usr/zzperform.c")->check_pfm(me) )
         {
