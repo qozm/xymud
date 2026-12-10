@@ -1476,6 +1476,17 @@ string random_msg(string arg)
 	return arg;
 }	
 
+// 自用：把被 random_msg 打码的真实目标私聊给接任务的玩家，
+// 方便机器人直接记录要找/要杀的准确名称和 id。
+void notify_true_target(string name, string id)
+{
+	object who = this_player();
+
+	if( !who || !name )
+		return;
+	tell_object(who, HIC "【解谜真目标】" + name + "(" + (id || "") + ")" NOR "\n");
+}
+
 varargs mapping query_obj_msg(object ob,int no_env)
 {
 	mapping msg;
@@ -1505,6 +1516,7 @@ varargs mapping query_obj_msg(object ob,int no_env)
 			"where_name": where,
 			"where_long": wlong,
 		]);
+		notify_true_target(name2, id2);
 		return msg;			
 	}	
 		
@@ -1572,6 +1584,7 @@ varargs mapping query_obj_msg(object ob,int no_env)
 		"where_name": where,
 		"where_long": wlong,
 	]);
+	notify_true_target(name2, id2);
 	return msg;
 }
 
