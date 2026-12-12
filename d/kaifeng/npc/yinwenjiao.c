@@ -137,6 +137,7 @@ int test_player()
   		rewarding (who);
   		return 1;
   	}
+        notify_pending_target("give");
         message_vision(who->query("quest/pending/give/msg"),me,who);
   	return 1;
   }

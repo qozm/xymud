@@ -133,6 +133,7 @@ int test_player()
 
   if( who->query("quest/pending/food"))
   {
+  	notify_pending_target("food");
   	message_vision(who->query("quest/pending/food/msg"),me,who);
   	return 1;
   }

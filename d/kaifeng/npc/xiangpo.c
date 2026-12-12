@@ -119,6 +119,7 @@ int test_player()
 
   if( who->query("quest/pending/armor"))
   {
+  	notify_pending_target("armor");
   	message_vision(who->query("quest/pending/armor/msg"),me,who);
   	return 1;
   }

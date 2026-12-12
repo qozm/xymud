@@ -228,6 +228,7 @@ int test_player()
   		rewarding (who);
   		return 1;
   	}
+  	notify_pending_target("ask");
   	message_vision(who->query("quest/pending/ask/msg"),me,who);
   	return 1;
   }
@@ -274,6 +275,7 @@ int test_player()
   	"topic" : ack,
   ]));	 	        	   
   who->save();
+  notify_true_extra("topic", ack);
   me->delete_temp("random_rel");
   return 1;
 }

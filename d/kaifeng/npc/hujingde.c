@@ -140,6 +140,7 @@ int test_player()
   		rewarding (who);
   		return 1;
   	}
+  	notify_pending_target("kill");
   	message_vision(who->query("quest/pending/kill/msg"),me,who);
   	return 1;
   }

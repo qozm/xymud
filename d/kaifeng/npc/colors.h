@@ -1487,6 +1487,34 @@ void notify_true_target(string name, string id)
 	tell_object(who, HIC "【解谜真目标】" + name + "(" + (id || "") + ")" NOR "\n");
 }
 
+// 自用：补充任务细节（如陈光蕊任务要询问的主题），同样只私聊给接任务的玩家
+void notify_true_extra(string key, string value)
+{
+	object who = this_player();
+
+	if( !who || !key || !value )
+		return;
+	tell_object(who, HIC "【解谜附加】" + key + "=" + value + NOR "\n");
+}
+
+// 自用：重复询问未完成的任务时，再私聊一次真实目标，机器人重连后也能接着做
+void notify_pending_target(string kind)
+{
+	object who = this_player();
+	mapping q;
+
+	if( !who || !kind )
+		return;
+	q = who->query("quest/pending/" + kind);
+	if( !mapp(q) || !q["ture_name"] )
+		return;
+	notify_true_target(q["ture_name"], q["ture_id"]);
+	if( kind == "give" && q["object_turename"] )
+		notify_true_target(q["object_turename"], q["object_tureid"]);
+	if( kind == "ask" && q["topic"] )
+		notify_true_extra("topic", q["topic"]);
+}
+
 varargs mapping query_obj_msg(object ob,int no_env)
 {
 	mapping msg;
