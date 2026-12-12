@@ -6,6 +6,7 @@ int main(object me, string arg)
 {
 	string skillname;
 	int skill, skill_basic ,time ,i,p;
+	object skill_ob;
 
 	seteuid(getuid());
 
@@ -49,8 +50,11 @@ int main(object me, string arg)
 	for(i=0;i<time;i++)
         {
         	// 只结算技能自己的消耗，不再因为它返回 0 而阻止练习
-        	if( function_exists("practice_skill", SKILL_D(skillname)) )
-                	SKILL_D(skillname)->practice_skill(me);
+        	// function_exists 的第二个参数必须是 object，传字符串路径会触发
+        	// “Bad argument 2 to efun function_exists()”，导致整个指令编译失败
+        	skill_ob = load_object(SKILL_D(skillname));
+        	if( objectp(skill_ob) && function_exists("practice_skill", skill_ob) )
+                	skill_ob->practice_skill(me);
         	p+= skill_basic/10+me->query_int()/2+random(me->query_int())+1;
         }
         if( p>0 )
