@@ -960,6 +960,9 @@ string on_hit(object who,object attacker,int damage,int wounded,string receive_t
 	string tmp,result = "$N受到";
 	if( !who || !attacker || !who->is_fighting(attacker) )
 		return 0;
+	// 外功可临时免除对手的伤害反弹（如「五雷轰顶」连打五掌，避免被高内力对手震死）
+	if( attacker->query_temp("pfm_no_re_damage") )
+		return 0;
 	if( who->query("mana")<100
 	 || !living(who)
 	 || !living(attacker) )

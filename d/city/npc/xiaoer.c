@@ -32,6 +32,7 @@ void create()
                 "huasheng": "/d/ourhome/obj/huasheng",
                 //"zhinan": "/d/obj/misc/xiaqi-zhinan",
        		"dan": "/d/qujing/tianzhu/obj/dan",
+                "qianlidan": "/d/obj/drug/qianlidan",
                 //"zhengsu":"/d/qujing/chechi/obj/zhengsu",
                 "huicheng":"/d/city/obj/huicheng",
                 //"tianshi fu":"/d/city/obj/tianshifu",

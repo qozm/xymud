@@ -24,6 +24,8 @@ int perform(object me, object target)
 	me->set_temp("pfm_force_hit", 95);
 	// 关闭系统默认的动作/闪避描述，命中与落空改用本外功自己的配色
 	me->set_temp("pfm_msg", 1);
+	// 本次外功期间免除对手的伤害反弹，避免五掌连击被高内力对手震死
+	me->set_temp("pfm_no_re_damage", 1);
 
 	for( i = 0; i < 5; i++ )
 	{
@@ -93,6 +95,7 @@ int perform(object me, object target)
 
 	me->delete_temp("pfm_msg");
 	me->delete_temp("pfm_force_hit");
+	me->delete_temp("pfm_no_re_damage");
 	return 1;
 }
 
@@ -107,6 +110,7 @@ int help(object me)
                   每掌 95% 概率命中，无视等级压制和闪避
                   每掌命中削减对手 200 气血上限、200 精神上限
                   每掌命中令对手 busy 1 秒
+                  施展期间不受对手伤害反弹
                   只打晕，不补刀
         外功条件：
                   无（自用调试外功）
