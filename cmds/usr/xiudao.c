@@ -89,6 +89,9 @@ void finish(object me, int pot_gain)
 	if( succ==1 )		
 	{
 		me->delete_temp("maze");
+		// 清掉上一次突破失败残留的信笺/丹方 temp，避免新副本沿用旧配方。
+		me->delete_temp("tupo20/xin");
+		me->delete_temp("tupo20/yao");
 		if( MAZE_D->enter_maze(me, "tupo20-1") )
 		{
         		me->set_temp("maze/tupo20-1",1);

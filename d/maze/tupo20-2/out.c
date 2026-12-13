@@ -74,11 +74,16 @@ void finish(object me,int fail)
 	if( !me || !present(me,this_object()) 
 	 || (!wizardp(me) && me->query_level()!=19) )
 		return;
-	if( random(me->query_kar())<5 )
+	// 加续期轮数硬上限（5轮），避免运气值高时无限续期导致炼丹永不结束。
+	// 续期概率改成 30%（random(10)<3），大概率停止续期进入成败判断。
+	int rounds = me->query_temp("tupo20/lian_rounds") || 0;
+	if( rounds < 5 && random(10)<3 )
 	{
+		me->set_temp("tupo20/lian_rounds", rounds+1);
 		call_out("finish",2+random(3),me,fail);
 		return;
 	}
+	me->delete_temp("tupo20/lian_rounds");
 	message_vision("\n成了！\n",me);
 	me->start_busy(5);
 	message_vision("$N急不可耐上前掀开炉盖。\n",me);
