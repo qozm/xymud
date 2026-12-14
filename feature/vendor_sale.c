@@ -129,17 +129,32 @@ int do_vendor_list(string arg)
 	return 1;	
 }
 
+void owner_tick()
+{
+    	if(!this_object()) return;
+    	if(!close_time) close_time=time()+PERIOD;
+    	// 任期到点自动结算换店主；常驻 NPC 也要能自己走完这步
+    	if(close_time<=time()) new_owner();
+    	call_out("owner_tick", 60);
+}
+
 void init()
 {
-//	::init();
-/*	
-    	if(close_time<time()+60) new_owner();
-    	if(!userp(this_player())) return;
-*/    	
-//        add_action("do_bid","bid");
-//	add_action("do_deposit","deposit");
-//    	add_action("do_setprice", "set_price");
-//    	add_action("do_status","status");
+    	if(!close_time) 
+    	{
+		close_time=time()+PERIOD;
+		save();
+    	}
+    	if(close_time<=time()) new_owner();
+    	if(!query_temp("vendor_owner_tick"))
+    	{
+		set_temp("vendor_owner_tick",1);
+		call_out("owner_tick",60);
+    	}
+	add_action("do_bid","bid");
+	add_action("do_deposit","deposit");
+	add_action("do_setprice", "set_price");
+	add_action("do_status","status");
 	add_action("do_vendor_list", "list");
 }
 

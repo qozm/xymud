@@ -51,7 +51,6 @@ int block_cmd(string args)
     // if (verb == "bian") return 1; // by mon 7/15
     if (verb == "xiudao") return 1;
     if (verb == "exert") return 1;
-    if (verb == "bid") return 1;
       if (verb == "get") return 1;
     return 0;
 }

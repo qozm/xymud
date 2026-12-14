@@ -28,5 +28,6 @@ int accept_fight(object me)
 }
 void init()
 {
+        ::init();
         add_action("do_vendor_list", "list");
 }

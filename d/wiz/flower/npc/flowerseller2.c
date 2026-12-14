@@ -221,7 +221,6 @@ message("chat",HIC+"〖"+HIM+"新年快乐"+HIC"〗"+HIG"礼物使者：祝"HIM+
 }
 int do_bid(string arg)
 {
-       object who = this_player();
-       message_vision("$N想买店，看看是小枚儿开的，就没敢盘。\n",who);
-       return 1;
+       // 开店功能已启用：走 vendor_sale 的标准竞价流程
+       return ::do_bid(arg);
 }

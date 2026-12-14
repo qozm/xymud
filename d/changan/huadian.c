@@ -30,7 +30,6 @@ void init()
         add_action("do_throw","throw");
         add_action("do_perform","perform");
         add_action("do_exert","exert");
-        add_action("do_bid","bid");
 }
 void die()
 {
@@ -88,12 +87,6 @@ int do_throw(string arg)
         object who = this_player();
         message_vision("$N掏出暗器，看了看武功高强的小枚儿，信心不足，又把暗器收了起来。\n",who);
         return 1;
-}
-int do_bid(string arg)
-{
-       object who = this_player();
-       message_vision("$N想买店，看看是小枚儿开的，就没敢盘。\n",who);
-      return 1;
 }
 
 int valid_leave(object me, string dir)
