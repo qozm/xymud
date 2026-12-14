@@ -28,8 +28,38 @@ void create()
         carry_object(0,"shoes",random(2))->wear();
         
 }
+// 江州取经结算：与 liuhong.c 相同，补齐击杀标记并在双杀后 +1 取经进度。
+void jz_finish (object who)
+{
+	int i;
+
+	if (!who) return;
+	if (who->query("obstacle/jz") == "done") return;
+	if (who->query("combat_exp") < 10000) return;
+	if (! who->query_temp("obstacle/jz_liuhong_killed")) return;
+	if (! who->query_temp("obstacle/jz_libiao_killed")) return;
+
+	i = random(700);
+	who->add("obstacle/number",1);
+	who->set("obstacle/jz","done");
+	who->add("daoxing",i+3000);
+	if (environment(who))
+		message("vision", "\n"+who->query("name")+"杀死刘洪等人，救出光蕊。\n", environment(who));
+	tell_object(who,"你赢得了"+chinese_number(3)+"年"+
+	            chinese_number(i/4)+"天"+
+	            chinese_number((i-(i/4)*4)*3)+"时辰的道行！\n");
+	who->save();
+}
+
 void die ()
 {
+	object who = query_temp("my_killer");
+
+	if (who)
+	{
+		who->set_temp("obstacle/jz_libiao_killed",1);
+		jz_finish(who);
+	}
 	if( environment() )
 	{
 		EMOTE_D->do_emote(this_object(), "pei",0,CYN,0,0,0);
