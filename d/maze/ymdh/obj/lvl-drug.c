@@ -20,7 +20,7 @@ void create()
                 set("unit", "些");
                 set("base_unit", "粒");
                 set("long", "一粒香气扑鼻的药丸。\n");
-                set("value", 100);
+                set("value", 3000);
                 set("no_sell","仙丹有价无市啊。\n");
 		set("drug_type", "良药");
         }

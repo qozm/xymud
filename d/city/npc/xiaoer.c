@@ -36,6 +36,12 @@ void create()
                 "jingyandan": "/d/obj/drug/jingyandan",
                 //"zhengsu":"/d/qujing/chechi/obj/zhengsu",
                 "huicheng":"/d/city/obj/huicheng",
+                // 49/59/69/79/89 级瓶颈用的升级仙丹，直接卖免得只能等妖魔大会掉
+                "guyuan dan":"/d/maze/ymdh/obj/lvl-50",
+                "poyuan dan":"/d/maze/ymdh/obj/lvl-60",
+                "poxin dan":"/d/maze/ymdh/obj/lvl-70",
+                "jiejin dan":"/d/maze/ymdh/obj/lvl-80",
+                "jieying dan":"/d/maze/ymdh/obj/lvl-90",
                 //"tianshi fu":"/d/city/obj/tianshifu",
                 //"xigua":"/d/ensign/xigua",
         ]) );
