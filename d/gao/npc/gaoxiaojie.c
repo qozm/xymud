@@ -20,12 +20,10 @@ void create()
 	setup();
 //       add_money("gold", 1);
         carry_object("/d/gao/obj/pink_cloth")->wear();
-/*
 set("inquiry", ([
 "离开" : (: leave_here :),
 "leave" : (: leave_here :),
 ]) );
-*/
 }
 
 int leave_here()

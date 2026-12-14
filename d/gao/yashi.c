@@ -52,7 +52,7 @@ int do_zuoyao()
 	if (me->query_temp("obstacle/zhutou")==1)
         return 1;
 
-        if ( me && me->query_temp("obstacle/gao_asked")==1 && me->name()=="高小姐" )
+        if ( me && me->query_temp("obstacle/gao_asked")==1 )
 	{
 		message_vision("$N看到：窗口刮起一团黑风，一个黑影从窗口钻了进来\n",me);
 		ob=new("/d/gao/npc/zhu");

@@ -20,7 +20,7 @@ void create()
 set("inquiry", ([
 "name": "老夫姓高，乃是家中的主人．\n",
 "here": "高老庄是也．\n",
-//"妖怪": (: zhuyao :),
+"妖怪": (: zhuyao :),
 ]) );
 
 	setup();
