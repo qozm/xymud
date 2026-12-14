@@ -184,7 +184,8 @@ object *all_interactive()
 
 void message_system(string message)
 {
-	message("system", HIW "\n【系统提示】" + message + "\n" NOR,all_interactive(), 0);
+	// 同上：message() 第 4 个参数不能是 int 0
+	message("system", HIW "\n【系统提示】" + message + "\n" NOR, all_interactive(), ({}));
 }
 
 void tell_object(object ob, string str)
@@ -201,7 +202,11 @@ varargs void tell_room(mixed ob, string str, object *exclude)
 	if( ob)
 	{
 		str = sort_string(str,76,0);
-		message("tell_room", str, ob, exclude);
+		// FluffOS 新版 message() 的第 4 个参数只接受 object/array，
+		// 省略 exclude 时 varargs 会传入 int 0，抛 "Bad argument 4 to EFUN message()"，
+		// 导致 tell_room 中断、调用它的函数后续代码全部不执行
+		// （20 级突破副本 finish() 就是被这里打断，炼丹永远出不了结果）。
+		message("tell_room", str, ob, exclude || ({}));
 	  	// broadcasting to remote rooms, snowcat feb 8 1998
 	  	if(ob->query("broadcast"))
 	  		ob->broadcast(str);
