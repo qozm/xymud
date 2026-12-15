@@ -39,17 +39,24 @@ int do_eat(string arg)
 
 	message_vision(HIG "$N捏起一颗回血丹送进嘴里，丹药入口即化。\n" NOR, me);
 
-	// 气血：eff_kee 是治好内伤后的上限，一起拉满
+	// 气血：eff_kee 是治好内伤后的上限，一起拉满。
+	// 只补不削——打坐/加力之后当前值可能已经超过上限，直接覆盖反而会扣血。
 	maxkee = me->query_maxkee();
-	me->set("eff_kee", maxkee);
-	me->set("kee", maxkee);
+	if (me->query("eff_kee") < maxkee)
+		me->set("eff_kee", maxkee);
+	if (me->query("kee") < maxkee)
+		me->set("kee", maxkee);
 	// 精神同理
 	maxsen = me->query_maxsen();
-	me->set("eff_sen", maxsen);
-	me->set("sen", maxsen);
-	// 内力、法力直接充盈
-	me->set("force", me->query_maxforce());
-	me->set("mana", me->query_maxmana());
+	if (me->query("eff_sen") < maxsen)
+		me->set("eff_sen", maxsen);
+	if (me->query("sen") < maxsen)
+		me->set("sen", maxsen);
+	// 内力、法力：当前值常常高于上限（内力 4270/2830 这种），只补不削
+	if (me->query("force") < me->query_maxforce())
+		me->set("force", me->query_maxforce());
+	if (me->query("mana") < me->query_maxmana())
+		me->set("mana", me->query_maxmana());
 	// 食物、饮水补到养身丹的水平
 	me->set("food", me->max_food_capacity() * 3);
 	me->set("water", me->max_water_capacity() * 3);
