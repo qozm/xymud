@@ -14,7 +14,7 @@ void create()
                 set("value", 50);
                 // 容器默认最多塞 5 件（cmds/std/put.c 缺省值），布袋放宽到 20 件，
                 // 方便大量买丹药/杂物后随身携带，不用占身上的格数。
-                set("max_items", 20);
+                set("max_items", 60);
         }
 }
 
