@@ -72,7 +72,8 @@ string fly_place(object me,string arg)
 		case "changan"	: return "/d/city/center";
 		case "luoyang"	: return "/d/luoyang/center";
 		case "sky"	: 
-			if( me->query_level()<80 )
+			// 天宫对低等级弟子也开放：6 级即可腾云上南天门
+			if( me->query_level()<6 )
 				return "";
 			return "/d/dntg/sky/nantian";
 		case "wuzhuang"	: return "/d/qujing/wuzhuang/gate";
@@ -230,7 +231,7 @@ int main(object me, string arg)
 		me->add("mana",-50);
 		return 1;	
 	}
-	else if( me->query_level()<80 && !wizardp(me) )	 
+	else if( me->query_level()<6 && !wizardp(me) )	 
 		return notify_fail("你境界不够，还不能肉身飞行，还是依赖法宝吧。\n");
         //end
 	family = me->query("family/family_name");
