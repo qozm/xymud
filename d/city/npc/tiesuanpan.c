@@ -1,6 +1,8 @@
 inherit NPC;
 #include <ansi.h>
 
+#define VAULT_D         "/adm/daemons/vaultd"
+
 void create()
 {
 	set_name("铁算盘", ({"tie suanpan", "tie", "zhanggui"}));
@@ -20,4 +22,29 @@ void create()
 	set("max_kee",100000);
 	set("max_sen",100000);
 	powerup(0,1);
+}
+
+void init()
+{
+	add_action("do_cun", "cun");
+	add_action("do_qv", "qv");
+	add_action("do_baoxian", "baoxian");
+}
+
+// 存入保险箱：每件每天 2 文，从钱庄存款里扣
+int do_cun(string arg)
+{
+	return VAULT_D->deposit_item(this_player(), arg);
+}
+
+// 从保险箱取出
+int do_qv(string arg)
+{
+	return VAULT_D->withdraw_item(this_player(), arg);
+}
+
+// 查看保险箱账本
+int do_baoxian(string arg)
+{
+	return VAULT_D->list_items(this_player());
 }

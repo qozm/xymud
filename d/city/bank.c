@@ -22,6 +22,9 @@ LONG);
 account         查帐。
 deposit         存款。
 withdraw        取款。
+baoxian         保险箱账本（寄存物品每件每天 2 文，从存款里扣）。
+cun <物品>      把身上的物品存进保险箱。
+qv <编号>       把保险箱里的物品取出来，取出后不再计费。
 
 TEXT
         ]) );
