@@ -1,5 +1,5 @@
 // 回血丹：南城客栈出售，20 文一颗。
-// 入口即化，气血、精神瞬间回满，内力、法力补满后再额外灌 2000 点「充盈」（可超上限），
+// 入口即化，气血、精神瞬间回满，内力、法力补到「两倍上限 - 100」（系统硬上限就是两倍），
 // 内伤一并治好，食物饮水补到养身丹的水平。不会过期变质，可以装进布袋随身携带。
 
 #include <ansi.h>
@@ -52,16 +52,17 @@ int do_eat(string arg)
 		me->set("eff_sen", maxsen);
 	if (me->query("sen") < maxsen)
 		me->set("sen", maxsen);
-	// 内力、法力：先补满，再额外灌 2000 点「充盈」，允许高于上限
-	// （系统对内力/法力的硬上限是两倍，见 adm/daemons/updated.c）
+	// 内力、法力：系统的硬上限就是 query_maxforce()*2 / query_maxmana()*2
+	// （updated.c 登录校正、exercise/meditate、法宝 fabao.c 都按两倍封顶），
+	// 所以吃到「2 倍上限 - 100」，留一点余量，别正好顶到上限被压回去
 	maxforce = me->query_maxforce();
 	maxmana = me->query_maxmana();
-	extra = maxforce + 2000;
-	if (extra > maxforce * 2) extra = maxforce * 2;
+	extra = maxforce * 2 - 100;
+	if (extra < maxforce) extra = maxforce;   // 上限太小时至少补满
 	if (me->query("force") < extra)
 		me->set("force", extra);
-	extra = maxmana + 2000;
-	if (extra > maxmana * 2) extra = maxmana * 2;
+	extra = maxmana * 2 - 100;
+	if (extra < maxmana) extra = maxmana;
 	if (me->query("mana") < extra)
 		me->set("mana", extra);
 	// 食物、饮水补到养身丹的水平
