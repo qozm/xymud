@@ -23,3 +23,9 @@ void create()
 }
 
 int is_container() { return 1; }
+
+// 兼容老版 cmds/std/get.c：那边写的是 old_env->no_get(this_player())，
+// 而 no_get() 这个函数全服没有定义，取袋子里的东西会运行时报错、静默失败。
+// 这里补一个恒返回 0 的同名函数，老代码也能正常从储物袋里取东西。
+// （新版 get.c 已改成 query("no_get")，这个函数不影响它。）
+int no_get() { return 0; }
