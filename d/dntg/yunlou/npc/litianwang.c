@@ -89,7 +89,7 @@ int work_me()
 	string where,msg,name,id,title;
 	object ghost;
 	mixed foo;
-	if( this_player()->query_level()<80 )
+	if( this_player()->query_level()<30 )
 	{
 		tell_object(this_player(),HIC"李靖说道："+RANK_D->query_respect(this_player())+"勇气可嘉，不过现在去，老夫总以为是送死的赶脚。"NOR"\n");	
 		return 1;
