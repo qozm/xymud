@@ -41,7 +41,7 @@ void setname()
 	set_skill("parry", 350+random(50));
 	set_skill("sword", 350+random(50));
 	set_skill("zixia-shengong", 350+random(50));
-	set_skill("sevensteps", 350+random(50));
+	set_skill("zuixian-wangyue", 350+random(50));
 	set_skill("hunyuan-zhang", 350+random(50));
 	set_skill("literate", 350+random(50));
 	set_skill("unarmed", 350+random(50));
@@ -49,7 +49,7 @@ void setname()
 	set_skill("yujianshu", 350+random(50));
 	set_skill("taoism",350+random(50));
 	map_skill("spells", "taoism");
-	map_skill("dodge", "sevensteps");
+	map_skill("dodge", "zuixian-wangyue");
 	map_skill("force", "zixia-shengong");
 	map_skill("parry", "mindsword");
 	map_skill("sword", "mindsword");

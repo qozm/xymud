@@ -21,13 +21,13 @@ void set_skills(int max_value, int level)
 	set_skill("taoism", guai_value+20+random(16));
 	set_skill("hunyuan-zhang", guai_value+random(16));
 	set_skill("zixia-shengong", guai_value+random(16));
-	set_skill("sevensteps", guai_value+random(16));
+	set_skill("zuixian-wangyue", guai_value+random(16));
 	map_skill("spells", "taoism");
 	map_skill("unarmed", "hunyuan-zhang");
 	map_skill("force", "zixia-shengong");
 	map_skill("sword", "mindsword");
 	map_skill("parry", "mindsword");
-	map_skill("dodge", "sevensteps");
+	map_skill("dodge", "zuixian-wangyue");
 	set("force_factor", query_skill("force")/2);
 	set("mana_factor", query_skill("spells",1));
         create_family("蜀山派",2 , "弟子");

@@ -6,7 +6,7 @@ mapping fam = ([
                 "skill"  : ([
                         "force"   : ({"zixia-shengong",}),
                         "spells"  : ({"taoism",}),
-                        "dodge"   : ({"sevensteps",}),
+                        "dodge"   : ({"zuixian-wangyue",}),
                         "parry"   : ({"mindsword","yinyue-sword","canxin-jian"}),
                         "sword"   : ({"mindsword","yinyue-sword","canxin-jian"}),
                         "whip"    : ({"yirubian",}),

@@ -41,7 +41,7 @@ void setskills()
         set_skill("mindsword",600);
         set_skill("parry",600);
         set_skill("pingfeng",600);
-        set_skill("sevensteps",600);
+        set_skill("zuixian-wangyue",600);
         set_skill("spells",600);
         set_skill("sword",600);
         set_skill("taoism",600);

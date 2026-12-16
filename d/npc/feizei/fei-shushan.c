@@ -21,7 +21,7 @@ void set_skills()
         me->set_skill("yujianshu", j+random(15));
 	me->set_skill("mindsword", j+random(15));        
         me->set_skill("spells",j+random(15));
-        me->set_skill("sevensteps",j+random(15));
+        me->set_skill("zuixian-wangyue",j+random(15));
         me->set_skill("taoism", j+random(15));
         me->set_skill("unarmed", j+random(15));        
         me->set_skill("hunyuan-zhang", j+random(15));
@@ -31,7 +31,7 @@ void set_skills()
         me->map_skill("sword", "mindsword");        
         me->map_skill("parry", "mindsword");
         me->map_skill("spells", "taoism");
-        me->map_skill("dodge", "sevensteps");
+        me->map_skill("dodge", "zuixian-wangyue");
         me->map_skill("unarmed", "hunyuan-zhang");
 
 	set("chat_chance_combat", 80);
