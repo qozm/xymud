@@ -142,7 +142,7 @@ int do_get(object me, object obj, object old_env)
         else 
         {
                 if( obj->query("no_get") ) return 0;
-                else if( old_env->no_get(this_player()) )  return 0;
+                else if( old_env->query("no_get") )  return 0;
         }
         if (obj->query_temp("mark/sleep_in_bed") && userp(obj))
                 return notify_fail("你这样会吵醒人家的。\n");

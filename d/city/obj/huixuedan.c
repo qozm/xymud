@@ -1,6 +1,6 @@
 // 回血丹：南城客栈出售，20 文一颗。
-// 入口即化，气血、精神、内力、法力瞬间回满，内伤一并治好，食物饮水补到养身丹的水平。
-// 不会过期变质，可以装进布袋随身携带。
+// 入口即化，气血、精神瞬间回满，内力、法力补满后再额外灌 2000 点「充盈」（可超上限），
+// 内伤一并治好，食物饮水补到养身丹的水平。不会过期变质，可以装进布袋随身携带。
 
 #include <ansi.h>
 
@@ -32,7 +32,7 @@ void init()
 int do_eat(string arg)
 {
 	object me = this_player();
-	int maxkee, maxsen;
+	int maxkee, maxsen, maxforce, maxmana, extra;
 
 	if (!id(arg))
 		return 0;
@@ -52,16 +52,23 @@ int do_eat(string arg)
 		me->set("eff_sen", maxsen);
 	if (me->query("sen") < maxsen)
 		me->set("sen", maxsen);
-	// 内力、法力：当前值常常高于上限（内力 4270/2830 这种），只补不削
-	if (me->query("force") < me->query_maxforce())
-		me->set("force", me->query_maxforce());
-	if (me->query("mana") < me->query_maxmana())
-		me->set("mana", me->query_maxmana());
+	// 内力、法力：先补满，再额外灌 2000 点「充盈」，允许高于上限
+	// （系统对内力/法力的硬上限是两倍，见 adm/daemons/updated.c）
+	maxforce = me->query_maxforce();
+	maxmana = me->query_maxmana();
+	extra = maxforce + 2000;
+	if (extra > maxforce * 2) extra = maxforce * 2;
+	if (me->query("force") < extra)
+		me->set("force", extra);
+	extra = maxmana + 2000;
+	if (extra > maxmana * 2) extra = maxmana * 2;
+	if (me->query("mana") < extra)
+		me->set("mana", extra);
 	// 食物、饮水补到养身丹的水平
 	me->set("food", me->max_food_capacity() * 3);
 	me->set("water", me->max_water_capacity() * 3);
 
-	tell_object(me, HIG "一股热流自丹田游走全身，气血、精神、内力、法力尽复！\n" NOR);
+	tell_object(me, HIG "一股热流自丹田游走全身，气血、精神尽复，内力法力充盈欲溢！\n" NOR);
 	destruct(this_object());
 	return 1;
 }
