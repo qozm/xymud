@@ -45,13 +45,26 @@ void init()
 
 int block_cmd(string args)
 {
-	string verb;
+	string verb, from;
+	int pos;
+	object cont;
+
 	verb = query_verb();
 
     // if (verb == "bian") return 1; // by mon 7/15
     if (verb == "xiudao") return 1;
-    if (verb == "exert") return 1;
-      if (verb == "get") return 1;
+	// exert 放行：受伤/内力不足时要能在客栈运功疗伤
+	// 客栈里照旧不许从地上、别人身上拿东西；但「get xxx from <自己身上的容器>」
+	// （储物袋、布袋）要放行，否则会被这里直接吞掉，客户端一个字都看不到
+	if (verb == "get")
+	{
+		if (!stringp(args)) return 1;
+		pos = strsrch(args, " from ");
+		if (pos < 0) return 1;
+		from = args[pos + 6..];
+		cont = present(from, this_player());
+		return cont ? 0 : 1;
+	}
     return 0;
 }
 
