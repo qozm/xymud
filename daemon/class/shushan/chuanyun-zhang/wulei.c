@@ -9,7 +9,7 @@ inherit SSERVER;
 int perform(object me, object target)
 {
 	string msg;
-	int i, damage, reduce, kee_max, sen_max;
+	int i, damage, reduce, kee_max, sen_max, old_kee, old_sen;
 
 	if( !target ) target = offensive_target(me);
 	if( !target || !target->is_character()
@@ -70,8 +70,10 @@ int perform(object me, object target)
 
 		// 第一掌打掉一半气血/精神上限，第二掌再打掉「剩下的一半」上限，
 		// 第三到五掌每掌削 600 气血上限和 600 精神上限
-		kee_max = target->query("max_kee");
-		sen_max = target->query("max_sen");
+		old_kee = target->query("max_kee");
+		old_sen = target->query("max_sen");
+		kee_max = old_kee;
+		sen_max = old_sen;
 		if( i < 2 )
 		{
 			reduce = kee_max / 2;
@@ -101,6 +103,12 @@ int perform(object me, object target)
 		// 每掌让对手 busy 一秒，无法还手
 		if( target->query("kee") > 0 )
 			target->start_busy(1);
+
+		// 给施展者结算：直伤多少、上限削了多少、还剩多少
+		tell_object(me, HIW"【五雷轰顶】第" + chinese_number(i + 1) + "掌命中："
+			+ HIR"直伤 " + damage + " 点气血"
+			+ HIW"，气血上限 -" + (old_kee - kee_max) + "（余 " + kee_max + "）"
+			+ HIW"，精神上限 -" + (old_sen - sen_max) + "（余 " + sen_max + "）\n"NOR);
 	}
 
 	me->delete_temp("pfm_msg");
