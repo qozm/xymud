@@ -1,6 +1,7 @@
 // 五雷轰顶：蜀山穿云掌的自用外功
 // 无等级/门派/内力/冷却限制，连发五掌；
-// 每掌命中后削减对手 200 气血上限、200 精神上限，并 busy 1 秒。
+// 第一掌打掉一半气血/精神上限，第二掌再打掉剩余一半，
+// 第三至五掌每掌削 600 气血/精神上限，每掌并 busy 对手 1 秒。
 #include <ansi.h>
 #include <combat.h>
 inherit SSERVER;
@@ -8,7 +9,7 @@ inherit SSERVER;
 int perform(object me, object target)
 {
 	string msg;
-	int i, damage, reduce;
+	int i, damage, reduce, kee_max, sen_max;
 
 	if( !target ) target = offensive_target(me);
 	if( !target || !target->is_character()
@@ -67,17 +68,26 @@ int perform(object me, object target)
 			continue;
 		}
 
-		// 每掌命中，削减 200 气血上限、200 精神上限
-		reduce = 200;
-		if( target->query("max_kee") > reduce )
-			target->add("max_kee", -reduce);
+		// 第一掌打掉一半气血/精神上限，第二掌再打掉「剩下的一半」上限，
+		// 第三到五掌每掌削 600 气血上限和 600 精神上限
+		kee_max = target->query("max_kee");
+		sen_max = target->query("max_sen");
+		if( i < 2 )
+		{
+			reduce = kee_max / 2;
+			kee_max -= reduce;
+			reduce = sen_max / 2;
+			sen_max -= reduce;
+		}
 		else
-			target->set("max_kee", 1);
-
-		if( target->query("max_sen") > reduce )
-			target->add("max_sen", -reduce);
-		else
-			target->set("max_sen", 1);
+		{
+			kee_max -= 600;
+			sen_max -= 600;
+		}
+		if( kee_max < 1 ) kee_max = 1;
+		if( sen_max < 1 ) sen_max = 1;
+		target->set("max_kee", kee_max);
+		target->set("max_sen", sen_max);
 
 		if( target->query("kee") > target->query("max_kee") )
 			target->set("kee", target->query("max_kee"));
@@ -108,7 +118,9 @@ int help(object me)
         外功所属：穿云掌
         外功效果：连发五掌
                   每掌 95% 概率命中，无视等级压制和闪避
-                  每掌命中削减对手 200 气血上限、200 精神上限
+                  第一掌打掉对手一半气血、精神上限
+                  第二掌再打掉剩余一半的气血、精神上限
+                  第三至五掌每掌削 600 气血上限、600 精神上限
                   每掌命中令对手 busy 1 秒
                   施展期间不受对手伤害反弹
                   只打晕，不补刀
