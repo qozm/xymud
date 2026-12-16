@@ -31,6 +31,9 @@ nomask void add_encumbrance(int w)
 	if( encumb < 0 )
         	log_file("move.bug", file_name(this_object())+this_object()->query("id")+" encumbrance underflow. env:"+file_name(environment())+" w:"+w+"\n");
 	if( encumb > max_encumb ) this_object()->over_encumbrance();
+	// no_weight 的容器（储物袋）：里面的东西只记在自己账上，不往上压负重
+	if( this_object()->query("no_weight") )
+		return;
 	if( environment() ) environment()->add_encumbrance(w);
 }
 
@@ -53,7 +56,13 @@ nomask void set_weight(int w)
 	weight = w;
 }
 
-nomask int weight() { return weight + encumb; }
+nomask int weight()
+{
+	// no_weight 的容器（储物袋）：连里面的东西一起算作没有重量
+	if( this_object()->query("no_weight") )
+		return 0;
+	return weight + encumb;
+}
 
 string ride_suffix (object me)
 {

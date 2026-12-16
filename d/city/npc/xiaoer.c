@@ -36,6 +36,8 @@ void create()
                 "jingyandan": "/d/obj/drug/jingyandan",
                 // 回血丹：20 文一颗，气血/精神/内力/法力一口回满并治好内伤，可装布袋
                 "huixuedan": "/d/city/obj/huixuedan",
+                // 储物袋：能装 100 件杂物且不占负重，解决随身格子不够用
+                "chuwudai": "/d/city/obj/chuwudai",
                 //"zhengsu":"/d/qujing/chechi/obj/zhengsu",
                 "huicheng":"/d/city/obj/huicheng",
                 // 49/59/69/79/89 级瓶颈用的升级仙丹，直接卖免得只能等妖魔大会掉
