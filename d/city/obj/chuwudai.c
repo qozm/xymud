@@ -14,6 +14,9 @@ inherit ITEM;
 
 nosave int restoring;
 
+// 原型声明：本驱动编译不扫后文，set() 里先调用了后定义的 restore_contents()
+void restore_contents();
+
 void create()
 {
         set_name("储物袋", ({ "chuwudai", "storage bag" }) );
