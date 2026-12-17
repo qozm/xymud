@@ -28,11 +28,13 @@ LONG);
 	//set("item_desc", ([" *** " : " *** \n", ]));
 	//for look something.
 
-	set("exits", 
+	set("exits",
 	([ //sizeof() == 4
 		"north" : __DIR__"wzgmaze5",
 		"northeast" : __DIR__"wzgmaze2",
 		"northwest" : __DIR__"wzgmaze8",
+		// 回头路：迷宫不再是单程陷阱，原路退回荷塘边（要往北岸仍需走满八卦）
+		"south" : __DIR__"southpool",
 	]));
 	
 	set("objects", 

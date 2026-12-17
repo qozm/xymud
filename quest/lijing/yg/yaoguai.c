@@ -72,6 +72,8 @@ int random_move()
 	mapping exits;
 	string home, *ks, *ok, f;
 	mixed dest;
+	object nroom;
+	mapping nexit;
 	int i;
 
 	// 安全区里本来打不起来（do_attack 会直接罢手），别让假战斗状态困住妖怪
@@ -90,6 +92,21 @@ int random_move()
 		else if( stringp(dest) )
 			f = dest;
 		else	continue;
+		// 前方房间自己没有出口（如人参果园那种封闭园子）：进去就被困死，
+		// 千里眼再也算不出来，永远找不到，不进
+		nroom = 0;
+		if( objectp(dest) )
+			nroom = dest;
+		else if( stringp(dest) )
+			nroom = find_object(dest);
+		if( !objectp(nroom) && stringp(dest) )
+			nroom = load_object(dest);
+		if( objectp(nroom) )
+		{
+			nexit = nroom->query("exits");
+			if( !mapp(nexit) || !sizeof(nexit) )
+				continue;
+		}
 		if( strsrch(f, home+"/")==0 )
 			ok += ({ ks[i] });
 	}
