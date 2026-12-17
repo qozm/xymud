@@ -159,7 +159,7 @@ void init_skill(int exp,int skillmax,int max_kee,int max_force,int max_sen,int m
            set_skill("xiaoyaoyou",skillmax-random(skillmax/10));
            set_skill("ningxie-force",skillmax-random(skillmax/10));     
            set_skill("unarmed",skillmax-random(skillmax/10));    
-           set_skill("yingzhaogong",skillmax-random(skillmax/10));
+           set_skill("yingzhao-gong",skillmax-random(skillmax/10));
 
            map_skill("spells", "dengxian-dafa");
            map_skill("sword", "bainiao-jian");
@@ -167,7 +167,7 @@ void init_skill(int exp,int skillmax,int max_kee,int max_force,int max_sen,int m
            map_skill("parry", "bainiao-jian");
            map_skill("dodge", "xiaoyaoyou");
            map_skill("force","ningxie-force");  
-           map_skill("unarmed","yingzhaogong");
+           map_skill("unarmed","yingzhao-gong");
            
            weap=new("/d/obj/weapon/sword/changjian.c");
            weap->move(this_object());

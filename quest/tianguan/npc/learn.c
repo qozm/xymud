@@ -156,13 +156,13 @@ mapping fam = ([
                 ]),                
         "蜀山派" : ([
                 "skill"  : ([
-                        "force"   : ({"zixia-shengong",}),
-                        "spells"  : ({"taoism",}),
+                        "force"   : ({"xianfeng-yunti",}),
+                        "spells"  : ({"tianshi-fufa",}),
                         "dodge"   : ({"zuixian-wangyue",}),
                         "parry"   : ({"mindsword","yinyue-sword","canxin-jian"}),
                         "sword"   : ({"mindsword","yinyue-sword","canxin-jian"}),
                         "whip"    : ({"yirubian",}),
-                        "unarmed" : ({"hunyuan-zhang",}),
+                        "unarmed" : ({"chuanyun-zhang",}),
                         "literate": ({0,}),
                         ]),
                 "title" : "剑客",

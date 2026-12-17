@@ -40,20 +40,20 @@ void setname()
 	set_skill("dodge", 350+random(50));
 	set_skill("parry", 350+random(50));
 	set_skill("sword", 350+random(50));
-	set_skill("zixia-shengong", 350+random(50));
+	set_skill("xianfeng-yunti", 350+random(50));
 	set_skill("zuixian-wangyue", 350+random(50));
-	set_skill("hunyuan-zhang", 350+random(50));
+	set_skill("chuanyun-zhang", 350+random(50));
 	set_skill("literate", 350+random(50));
 	set_skill("unarmed", 350+random(50));
 	set_skill("mindsword", 350+random(50));
 	set_skill("yujianshu", 350+random(50));
-	set_skill("taoism",350+random(50));
-	map_skill("spells", "taoism");
+	set_skill("tianshi-fufa",350+random(50));
+	map_skill("spells", "tianshi-fufa");
 	map_skill("dodge", "zuixian-wangyue");
-	map_skill("force", "zixia-shengong");
+	map_skill("force", "xianfeng-yunti");
 	map_skill("parry", "mindsword");
 	map_skill("sword", "mindsword");
-	map_skill("unarmed", "hunyuan-zhang");
+	map_skill("unarmed", "chuanyun-zhang");
 }
 
 void setup()

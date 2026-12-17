@@ -3,9 +3,9 @@ inherit __DIR__"rzr.c";
 
 void valid_map_skill()
 {
-        map_skill("unarmed","hunyuan-zhang");
-        map_skill("force","zixia-shengong");
-        map_skill("spells","taoism");
+        map_skill("unarmed","chuanyun-zhang");
+        map_skill("force","xianfeng-yunti");
+        map_skill("spells","tianshi-fufa");
         map_skill("sword","mindsword");
         map_skill("parry","mindsword");
         map_skill("dodge","wangqing-jue");
@@ -36,7 +36,7 @@ void setskills()
         set_skill("canxin-jian",1000);
         set_skill("dodge",1000);
         set_skill("force",1000);
-        set_skill("hunyuan-zhang",1000);
+        set_skill("chuanyun-zhang",1000);
         set_skill("literate",1000);
         set_skill("mindsword",1000);
         set_skill("parry",1000);
@@ -44,11 +44,11 @@ void setskills()
         set_skill("zuixian-wangyue",1000);
         set_skill("spells",1000);
         set_skill("sword",1000);
-        set_skill("taoism",1000);
+        set_skill("tianshi-fufa",1000);
         set_skill("unarmed",1000);
         set_skill("wangqing-jue",1000);
         set_skill("yujianshu",1000);
-        set_skill("zixia-shengong",1000);
+        set_skill("xianfeng-yunti",1000);
         
         set("max_kee",30000);
         set("max_sen",30000);

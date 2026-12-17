@@ -17,20 +17,20 @@ LONG);
 	set_skill("dodge", 700);
 	set_skill("parry", 700);
 	set_skill("sword", 700);
-	set_skill("zixia-shengong", 700);
+	set_skill("xianfeng-yunti", 700);
 	set_skill("zuixian-wangyue", 700);
-	set_skill("hunyuan-zhang", 700);
+	set_skill("chuanyun-zhang", 700);
 	set_skill("literate", 700);
 	set_skill("unarmed", 700);
 	set_skill("mindsword", 700);
 	set_skill("yujianshu", 700);
-	set_skill("taoism",700);
-	map_skill("spells", "taoism");
+	set_skill("tianshi-fufa",700);
+	map_skill("spells", "tianshi-fufa");
 	map_skill("dodge", "zuixian-wangyue");
-	map_skill("force", "zixia-shengong");
+	map_skill("force", "xianfeng-yunti");
 	map_skill("parry", "mindsword");
 	map_skill("sword", "mindsword");
-	map_skill("unarmed", "hunyuan-zhang");
+	map_skill("unarmed", "chuanyun-zhang");
 }
 
 void setup()

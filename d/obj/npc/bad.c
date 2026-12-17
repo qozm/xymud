@@ -172,14 +172,14 @@ void init_skill(int exp,int daoxing,int skillmax,int max_kee,int max_force,int m
          
   	   set_skill("ningxie-force",skillmax+random(skillmax/20));     
            set_skill("unarmed",skillmax+random(skillmax/20));    
-           set_skill("yingzhaogong",skillmax+random(skillmax/20));
+           set_skill("yingzhao-gong",skillmax+random(skillmax/20));
 
            map_skill("spells", "dengxian-dafa");
            map_skill("sword", "bainiao-jian");
            map_skill("parry", "bainiao-jian");
            map_skill("dodge", "xiaoyaoyou");
            map_skill("force","ningxie-force");  
-           map_skill("unarmed","yingzhaogong");
+           map_skill("unarmed","yingzhao-gong");
            
            weap=new("/d/obj/weapon/sword/changjian.c");
            weap->move(this_object());
@@ -251,14 +251,14 @@ void init_skill(int exp,int daoxing,int skillmax,int max_kee,int max_force,int m
            set_skill("qianjun-bang",skillmax+random(skillmax/20));
            set_skill("dodge",skillmax+random(skillmax/20));
            set_skill("unarmed",skillmax+random(skillmax/20));
-           set_skill("houquan",skillmax+random(skillmax/20));
+           set_skill("feilong-shou",skillmax+random(skillmax/20));
            set_skill("balei",skillmax+random(skillmax/20));
            set_skill("throwing",skillmax+random(skillmax/20));
            set_skill("huntian-qigong",skillmax+random(skillmax/20));
            set_skill("yaofa", skillmax+random(skillmax/20));
            map_skill("dodge", "baieli");
            map_skill("force","huntian-qigong");
-           map_skill("unarmed","houquan");
+           map_skill("unarmed","feilong-shou");
            map_skill("stick","qianjun-bang");           
            weap=new("/d/lingtai/obj/bang.c");
            weap->move(this_object());

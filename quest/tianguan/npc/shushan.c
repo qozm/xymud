@@ -19,20 +19,20 @@ LONG);
 	set_skill("dodge", 400);
 	set_skill("parry", 400);
 	set_skill("sword", 400);
-	set_skill("zixia-shengong", 400);
+	set_skill("xianfeng-yunti", 400);
 	set_skill("zuixian-wangyue", 400);
-	set_skill("hunyuan-zhang", 400);
+	set_skill("chuanyun-zhang", 400);
 	set_skill("literate", 400);
 	set_skill("unarmed", 400);
 	set_skill("mindsword", 400);
 	set_skill("yujianshu", 400);
-	set_skill("taoism",400);
-	map_skill("spells", "taoism");
+	set_skill("tianshi-fufa",400);
+	map_skill("spells", "tianshi-fufa");
 	map_skill("dodge", "zuixian-wangyue");
-	map_skill("force", "zixia-shengong");
+	map_skill("force", "xianfeng-yunti");
 	map_skill("parry", "mindsword");
 	map_skill("sword", "mindsword");
-	map_skill("unarmed", "hunyuan-zhang");
+	map_skill("unarmed", "chuanyun-zhang");
 }
 
 int is_boss(){return 1;}

@@ -20,14 +20,14 @@ void set_skills(int j)
         	(: perform_action,"sword", "taohua" :),
         }));
         set_skill("zuixian-wangyue",j*10);
-        set_skill("taoism",j*10);
-        set_skill("hunyuan-zhang",j*10);
-        set_skill("zixia-shengong",j*10);
+        set_skill("tianshi-fufa",j*10);
+        set_skill("chuanyun-zhang",j*10);
+        set_skill("xianfeng-yunti",j*10);
 
-        map_skill("force", "zixia-shengong");
-        map_skill("spells", "taoism");
+        map_skill("force", "xianfeng-yunti");
+        map_skill("spells", "tianshi-fufa");
         map_skill("dodge", "zuixian-wangyue");
-        map_skill("unarmed", "hunyuan-zhang");
+        map_skill("unarmed", "chuanyun-zhang");
 	carry_object(0,"armor",1)->wear();
 	carry_object(0,"cloth",1)->wear();
 	carry_object(0,"pifeng",1)->wear();
