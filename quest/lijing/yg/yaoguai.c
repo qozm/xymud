@@ -64,11 +64,37 @@ void create()
 	setup();
 }
 
+// 活动范围限制在出生目录内：任务提示只给区域名，妖怪跑出区域就永远找不到了
 int random_move()
 {
-	if( this_object()->is_fighting() )
+	object me=this_object();
+	object env=environment(me);
+	mapping exits;
+	string home, *ks, *ok, f;
+	mixed dest;
+	int i;
+
+	if( me->is_fighting() )
 		return 0;
-	return ::random_move();	
+	home = query("home_dir");
+	if( !home || !env || !mapp(exits=env->query("exits")) )
+		return ::random_move();
+	ks = keys(exits);
+	ok = ({});
+	for(i=0;i<sizeof(ks);i++)
+	{
+		dest = exits[ks[i]];
+		if( objectp(dest) )
+			f = file_name(dest);
+		else if( stringp(dest) )
+			f = dest;
+		else	continue;
+		if( strsrch(f, home+"/")==0 )
+			ok += ({ ks[i] });
+	}
+	if( !sizeof(ok) )
+		return 0;
+	return command("go " + ok[random(sizeof(ok))]);
 }
 
 void set_skills(int j){ }
@@ -87,6 +113,9 @@ int copy_status(object me,object ob, int lv)
 	if( v>1 )
 		level+= random(v);
 	me->set_level(level);
+	// create() 里先用初始 80 级算过一次 chat_chance，改成按实际等级重新设置
+	me->set("chat_chance", 1+me->query_level()/5);
+	me->set("chat_chance_combat", 2+me->query_level()/3);
 	max_skill = level*10;
 	max_skill = max_skill*4/5; 
 	max_skill = max_skill*lvl/base;
@@ -129,6 +158,7 @@ int random_place(object me, string* dirs)
                 	                continue;
                         	if( me && me->move(newob,1) ) 
 				{
+					me->set("home_dir", dirs[i]);
         	                        message_vision("$N走了过来。\n",me);
                 	                return 1;
                         	}
@@ -258,8 +288,9 @@ void check_room()
 {
 	object me=this_object();
 	object env=environment(me);
+	// 只在禁止战斗/魔法的房间里把妖怪赶走；之前少了括号导致只要活着就无条件随机移动
 	if( env && (env->query("no_fight") || env->query("no_magic")) 
-	 || living(me) )
+	 && living(me) && !me->is_fighting() )
         	random_move();
 }
 

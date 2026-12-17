@@ -31,7 +31,8 @@ void create()
      		if(sscanf(buf1[i],"%s %s",dir,name)==2) 
      		{
        			name=replace_string(name," ","");
-       			if(strlen(dir)>2 && strlen(name)>2) 
+       			// strlen() counts UTF-8 characters here; 2-character names like 月宫/龙宫/蜀山/梅山/灵山 must not be dropped
+			if(strlen(dir)>2 && strlen(name)>=2) 
        			{
          			maps+=([dir:name]);
        			}
