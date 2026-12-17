@@ -1,7 +1,8 @@
 // 五雷轰顶：蜀山穿云掌的自用外功
 // 无等级/门派/内力/冷却限制，连发五掌；
-// 第一掌打掉一半气血/精神上限，第二掌再打掉剩余一半，
-// 第三至五掌每掌削 600 气血/精神上限，每掌并 busy 对手 1 秒。
+// 第一掌 100% 命中打掉一半气血/精神上限，第二掌 98% 命中再打掉剩余一半，
+// 第三四掌 95% 命中各打掉「剩余气血」的一半，第五掌 95% 命中直接打掉 5000 点气血，
+// 每掌命中并 busy 对手 1 秒。
 #include <ansi.h>
 #include <combat.h>
 inherit SSERVER;
@@ -21,8 +22,7 @@ int perform(object me, object target)
 	msg = HIM"$N双掌一翻，掌心隐隐有紫电游走，沉声喝道："HIW"「五雷轰顶」"HIM"！\n"NOR;
 	message_vision(msg, me);
 
-	// 作弊用：每掌固定 95% 命中，无视等级压制和闪避
-	me->set_temp("pfm_force_hit", 95);
+	// 作弊用：命中率无视等级压制和闪避（各掌不同，循环里按掌设置）
 	// 关闭系统默认的动作/闪避描述，命中与落空改用本外功自己的配色
 	me->set_temp("pfm_msg", 1);
 	// 本次外功期间免除对手的伤害反弹，避免五掌连击被高内力对手震死
@@ -52,6 +52,9 @@ int perform(object me, object target)
 			break;
 		}
 
+		// 第一掌 100% 命中，第二掌 98%，第三到五掌 95%
+		me->set_temp("pfm_force_hit", (i == 0) ? 100 : (i == 1) ? 98 : 95);
+
 		damage = COMBAT_D->do_attack(
 			me, target, 0, TYPE_PERFORM, msg,
 			HIR"雷光炸裂，$n被雷劲震得气血翻腾，闷哼一声！\n"NOR,
@@ -68,47 +71,60 @@ int perform(object me, object target)
 			continue;
 		}
 
-		// 第一掌打掉一半气血/精神上限，第二掌再打掉「剩下的一半」上限，
-		// 第三到五掌每掌削 600 气血上限和 600 精神上限
+		// 第一掌打掉一半气血/精神上限，第二掌再打掉「剩下的一半」上限；
+		// 第三、四掌各打掉剩余气血的一半，第五掌直接打掉 5000 点气血
 		old_kee = target->query("max_kee");
 		old_sen = target->query("max_sen");
-		kee_max = old_kee;
-		sen_max = old_sen;
 		if( i < 2 )
 		{
+			kee_max = old_kee;
+			sen_max = old_sen;
 			reduce = kee_max / 2;
 			kee_max -= reduce;
 			reduce = sen_max / 2;
 			sen_max -= reduce;
+			if( kee_max < 1 ) kee_max = 1;
+			if( sen_max < 1 ) sen_max = 1;
+			target->set("max_kee", kee_max);
+			target->set("max_sen", sen_max);
+
+			if( target->query("kee") > target->query("max_kee") )
+				target->set("kee", target->query("max_kee"));
+			if( target->query("sen") > target->query("max_sen") )
+				target->set("sen", target->query("max_sen"));
+			if( target->query("eff_kee") > target->query("max_kee") )
+				target->set("eff_kee", target->query("max_kee"));
+			if( target->query("eff_sen") > target->query("max_sen") )
+				target->set("eff_sen", target->query("max_sen"));
+
+			// 给施展者结算：直伤多少、上限削了多少、还剩多少
+			tell_object(me, HIW"【五雷轰顶】第" + chinese_number(i + 1) + "掌命中："
+				+ HIR"直伤 " + damage + " 点气血"
+				+ HIW"，气血上限 -" + (old_kee - kee_max) + "（余 " + kee_max + "）"
+				+ HIW"，精神上限 -" + (old_sen - sen_max) + "（余 " + sen_max + "）\n"NOR);
+		}
+		else if( i < 4 )
+		{
+			// 第三、四掌：各打掉剩余气血的一半
+			reduce = target->query("kee") / 2;
+			if( reduce > 0 )
+				target->receive_damage("kee", reduce, me);
+			tell_object(me, HIW"【五雷轰顶】第" + chinese_number(i + 1) + "掌命中："
+				+ HIR"直伤 " + damage + " + " + reduce + " 点气血"
+				+ HIW"（剩余 " + target->query("kee") + " / " + old_kee + "）\n"NOR);
 		}
 		else
 		{
-			kee_max -= 600;
-			sen_max -= 600;
+			// 第五掌：直接打掉 5000 点气血
+			target->receive_damage("kee", 5000, me);
+			tell_object(me, HIW"【五雷轰顶】第五掌命中："
+				+ HIR"直伤 " + damage + " + 5000 点气血"
+				+ HIW"（剩余 " + target->query("kee") + " / " + old_kee + "）\n"NOR);
 		}
-		if( kee_max < 1 ) kee_max = 1;
-		if( sen_max < 1 ) sen_max = 1;
-		target->set("max_kee", kee_max);
-		target->set("max_sen", sen_max);
-
-		if( target->query("kee") > target->query("max_kee") )
-			target->set("kee", target->query("max_kee"));
-		if( target->query("sen") > target->query("max_sen") )
-			target->set("sen", target->query("max_sen"));
-		if( target->query("eff_kee") > target->query("max_kee") )
-			target->set("eff_kee", target->query("max_kee"));
-		if( target->query("eff_sen") > target->query("max_sen") )
-			target->set("eff_sen", target->query("max_sen"));
 
 		// 每掌让对手 busy 一秒，无法还手
 		if( target->query("kee") > 0 )
 			target->start_busy(1);
-
-		// 给施展者结算：直伤多少、上限削了多少、还剩多少
-		tell_object(me, HIW"【五雷轰顶】第" + chinese_number(i + 1) + "掌命中："
-			+ HIR"直伤 " + damage + " 点气血"
-			+ HIW"，气血上限 -" + (old_kee - kee_max) + "（余 " + kee_max + "）"
-			+ HIW"，精神上限 -" + (old_sen - sen_max) + "（余 " + sen_max + "）\n"NOR);
 	}
 
 	me->delete_temp("pfm_msg");
@@ -125,10 +141,11 @@ int help(object me)
         外功名称：五雷轰顶
         外功所属：穿云掌
         外功效果：连发五掌
-                  每掌 95% 概率命中，无视等级压制和闪避
-                  第一掌打掉对手一半气血、精神上限
-                  第二掌再打掉剩余一半的气血、精神上限
-                  第三至五掌每掌削 600 气血上限、600 精神上限
+                  第一掌 100% 命中，打掉对手一半气血、精神上限
+                  第二掌 98% 命中，再打掉剩余一半的气血、精神上限
+                  第三掌 95% 命中，打掉剩余气血的一半
+                  第四掌 95% 命中，打掉剩余气血的一半
+                  第五掌 95% 命中，直接打掉 5000 点气血
                   每掌命中令对手 busy 1 秒
                   施展期间不受对手伤害反弹
                   只打晕，不补刀
