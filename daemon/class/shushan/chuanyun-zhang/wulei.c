@@ -35,34 +35,37 @@ int perform(object me, object target)
 		if( !target || target->is_corpse() || target->query("kee") <= 0 )
 			break;
 
+		// 每掌前后各空一行，五段在屏幕上分得清清楚楚
+		message_vision("\n", me);
+
 		switch(i)
 		{
 		case 0:
-			msg = HIG"\n"HIG"$N"HIG"袍袖一展，朗声念道："HIY"「大威天龙，万邪俯首！」\n"NOR
+			msg = HIG"$N"HIG"袍袖一展，朗声念道："HIY"「大威天龙，万邪俯首！」\n"NOR
 				+ HIG"------"HIY"大威天龙"HIG"------\n"NOR
 				+ HIG"$N"HIG"第一掌"HIY"「大威天龙」"HIG"，金光掌影挟着滚滚雷音拍向$n"HIG"的$l！\n"NOR;
 			hit_msg = HIY"雷光炸裂，"HIW"$n"HIY"被雷劲震得气血翻腾，闷哼一声！\n"NOR;
 			break;
 		case 1:
-			msg = HIC"\n"HIC"$N"HIC"掐诀中线，疾喝："HIW"「大雷法咒，逐影追风！」\n"NOR
+			msg = HIC"$N"HIC"掐诀中线，疾喝："HIW"「大雷法咒，逐影追风！」\n"NOR
 				+ HIC"------"HIW"大雷法咒"HIC"------\n"NOR
 				+ HIC"$N"HIC"第二掌"HIW"「大雷法咒」"HIC"，掌风如电，千百道细雷直取$n"HIC"的$l！\n"NOR;
 			hit_msg = HIW"电蛇缠体，"HIC"$n"HIC"浑身麻痹，骨节噼啪作响！\n"NOR;
 			break;
 		case 2:
-			msg = HIM"\n"HIM"$N"HIM"掌心翻转，紫雾升腾，诵道："HIC"「般若诸佛，雷音灌顶！」\n"NOR
+			msg = HIM"$N"HIM"掌心翻转，紫雾升腾，诵道："HIC"「般若诸佛，雷音灌顶！」\n"NOR
 				+ HIM"------"HIC"般若诸佛"HIM"------\n"NOR
 				+ HIM"$N"HIM"第三掌"HIC"「般若诸佛」"HIM"，一道紫雷自云中垂落，狠狠轰向$n"HIM"的$l！\n"NOR;
 			hit_msg = HIM"紫雷贯顶，"HIC"$n"HIM"头顶青烟直冒，摇摇欲坠！\n"NOR;
 			break;
 		case 3:
-			msg = HIR"\n"HIR"$N"HIR"双目精光爆射，厉声喝道："HIW"「般若巴嘛空，裂地惊天！」\n"NOR
+			msg = HIR"$N"HIR"双目精光爆射，厉声喝道："HIW"「般若巴嘛空，裂地惊天！」\n"NOR
 				+ HIR"------"HIM"般若巴嘛空"HIR"------\n"NOR
 				+ HIR"$N"HIR"第四掌"HIM"「般若巴嘛空」"HIR"，血色雷柱透体而入，直震$n"HIR"的$l！\n"NOR;
 			hit_msg = HIR"血雷透体，"HIM"$n"HIR"闷哼着连退数步，嘴角渗血！\n"NOR;
 			break;
 		default:
-			msg = HIY"\n"HIY"$N"HIY"双手合十，缓缓举过头顶，天地雷云尽数收拢于掌心，大喝一声："HIR"「菠萝菠萝蜜！」\n"NOR
+			msg = HIY"$N"HIY"双手合十，缓缓举过头顶，天地雷云尽数收拢于掌心，大喝一声："HIR"「菠萝菠萝蜜！」\n"NOR
 				+ HIY"------"HIR"菠萝菠萝蜜"HIY"------\n"NOR
 				+ HIY"$N"HIY"第五掌"HIR"「菠萝菠萝蜜」"HIY"，五道天雷齐落，齐齐轰在$n"HIY"的$l！\n"NOR;
 			hit_msg = HIR"天雷灭世，"HIY"$n"HIR"整个人被轰得倒飞出去，重重砸落！\n"NOR;
@@ -146,10 +149,13 @@ int perform(object me, object target)
 
 	// 收势：仿观音「慈光普渡」的低吟收功
 	if( target && !target->is_corpse() )
+	{
+		message_vision("\n", me);
 		message_vision(
-			HIW"\n$N"HIW"低吟一声「阿弥陀佛」，掌心紫雷渐息，"HIM"「五雷轰顶」"HIW"五式已毕。\n"NOR,
+			HIW"$N"HIW"低吟一声「阿弥陀佛」，掌心紫雷渐息，"HIM"「五雷轰顶」"HIW"五式已毕。\n"NOR,
 			me
 		);
+	}
 
 	me->delete_temp("pfm_msg");
 	me->delete_temp("pfm_force_hit");
