@@ -26,10 +26,13 @@ int main(object me, string target)
 	string *visited;
 	object *queue;
 	int *depths;
+	int *parents;
+	string *dir_used, *path_dirs;
 	mapping exits;
 	mixed dest;
 	string *dirs;
-	int front, i, steps;
+	string d, compass, first_dir, place;
+	int front, i, steps, k, sz, dx, dy;
 
 	env = environment(me);
 	if( !env ) return 0;
@@ -68,8 +71,12 @@ int main(object me, string target)
 	visited = ({ fd_room_path(env) });
 	queue = ({ env });
 	depths = ({ 0 });
+	parents = ({ -1 });
+	dir_used = ({ "" });
 	front = 0;
 	steps = -1;
+	first_dir = "";
+	compass = "";
 	while( front<sizeof(queue) && sizeof(queue)<FD_MAX_ROOMS )
 	{
 		reset_eval_cost();
@@ -77,6 +84,35 @@ int main(object me, string target)
 		if( fd_room_path(cur)==troom )
 		{
 			steps = depths[front];
+			// 沿 parent 链回溯出这一步步的方向：起始方向给「先往哪走」，
+			// 全程位移给东南西北的方位，机器人可以借此缩小候选房间。
+			path_dirs = ({});
+			k = front;
+			while( k>0 )
+			{
+				path_dirs += ({ dir_used[k] });
+				k = parents[k];
+			}
+			sz = sizeof(path_dirs);
+			if( sz ) first_dir = path_dirs[sz-1]; // 回溯是倒序，首步在末尾
+			dx = 0;
+			dy = 0;
+			for(i=0;i<sz;i++)
+			{
+				d = path_dirs[i];
+				if( strsrch(d,"south")!=-1 ) dy++;
+				if( strsrch(d,"north")!=-1 ) dy--;
+				if( strsrch(d,"east")!=-1 )  dx++;
+				if( strsrch(d,"west")!=-1 )  dx--;
+			}
+			if( dx>0 && dy>0 )      compass = "东南";
+			else if( dx>0 && dy<0 ) compass = "东北";
+			else if( dx<0 && dy>0 ) compass = "西南";
+			else if( dx<0 && dy<0 ) compass = "西北";
+			else if( dx>0 )         compass = "东";
+			else if( dx<0 )         compass = "西";
+			else if( dy>0 )         compass = "南";
+			else if( dy<0 )         compass = "北";
 			break;
 		}
 		if( depths[front]>=FD_MAX_DEPTH )
@@ -110,16 +146,22 @@ int main(object me, string target)
 			visited += ({ name });
 			queue += ({ next });
 			depths += ({ depths[front]+1 });
+			parents += ({ front });
+			dir_used += ({ dirs[i] });
 		}
 		front++;
 	}
 
 	name = (string)ob->name() + "(" + geteuid(ob) + ")";
+	place = MISC_D->find_place(where);
 	if( steps<0 )
 		tell_object(me, HIY"千里眼掐指一算："+name+HIY"太远了，算不出步数。\n"NOR);
+	else if( !compass )
+		tell_object(me, HIY"千里眼掐指一算："+name+HIY"距你 "+steps+" 步，位于"
+			+place+HIY"，就在身边。\n"NOR);
 	else
 		tell_object(me, HIY"千里眼掐指一算："+name+HIY"距你 "+steps+" 步，位于"
-			+MISC_D->find_place(where)+HIY"。\n"NOR);
+			+place+HIY"，在你"+compass+HIY"方（先往 "+first_dir+HIY"）。\n"NOR);
 	return 1;
 }
 
@@ -128,7 +170,8 @@ int help(object me)
 	write(@HELP
 指令格式 : finddist <某人>
 
-天眼通测距：告诉你目标距当前位置多少步（按房间出口计算）。
+天眼通测距：告诉你目标距当前位置多少步（按房间出口计算），
+以及大致方位（东南西北）和第一步该往哪个方向走，方便一步步逼近。
 40 级后开放，每次消耗 50 点法力，和 find 共用冷却。
 HELP
 	);
