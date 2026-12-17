@@ -76,6 +76,9 @@ void find_result(object me, object env, string target)
 	message_vision(HIY"只听嘿嘿几声奸笑，不知从哪里钻出来一个尖嘴猴腮的家伙，在$N"HIY"耳边低声说了几句话。\n" NOR, me);
 	ob = find_player(target);
 	if( !ob ) ob = find_living(target);
+	// set_living_name() 注册的是小写 id，而 find_living() 大小写敏感；
+	// 任务提示把 id 首字母大写了（如 Fuer hu），不做一次小写回退就永远找不到。
+	if( !ob && target!=lower_case(target) ) ob = find_living(lower_case(target));
 	if(!ob || (ob->query("env/invisibility") && wizardp(ob) )
 	 || ob->is_yinshen() ) 
 		return fail(me);
