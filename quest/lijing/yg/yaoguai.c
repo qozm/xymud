@@ -74,7 +74,8 @@ int random_move()
 	mixed dest;
 	int i;
 
-	if( me->is_fighting() )
+	// 安全区里本来打不起来（do_attack 会直接罢手），别让假战斗状态困住妖怪
+	if( me->is_fighting() && !(env && env->query("no_fight")) )
 		return 0;
 	home = query("home_dir");
 	if( !home || !env || !mapp(exits=env->query("exits")) )
@@ -290,8 +291,15 @@ void check_room()
 	object env=environment(me);
 	// 只在禁止战斗/魔法的房间里把妖怪赶走；之前少了括号导致只要活着就无条件随机移动
 	if( env && (env->query("no_fight") || env->query("no_magic")) 
-	 && living(me) && !me->is_fighting() )
+	 && living(me) && (!me->is_fighting() || env->query("no_fight")) )
         	random_move();
+	env = environment(me);
+	// 安全区里没人进出就不会触发 init()，自己定时复查，别赖在安全区不走
+	if( env && (env->query("no_fight") || env->query("no_magic")) )
+	{
+		remove_call_out("check_room");
+		call_out("check_room", 3);
+	}
 }
 
 void init()
