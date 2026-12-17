@@ -18,7 +18,7 @@ LONG);
   "north" : __DIR__"inner2",
   "south" : __DIR__"gate",
 ]));
-  create_door("south", "偏门", "north", DOOR_CLOSED);
+  // 与 gate.c 的偏门保持一致：常开，不再设门
 
   setup();
 }

@@ -15,7 +15,9 @@ LONG);
   __DIR__"npc/kusu" : 1,
 ]));
   set("exits", ([ /* sizeof() == 2 */
-//  "enter" : __DIR__"tower1",
+  // 小门常开：琉璃塔高层(tower2-13)是灭妖妖怪 random_place 可能刷的房间，
+  // 动态小门(knock/open_down)只在玩家敲时存在，妖怪刷进去机器人永远进不去
+  "enter" : __DIR__"tower1",
   "southdown" : __DIR__"inner3",
 ]));
 

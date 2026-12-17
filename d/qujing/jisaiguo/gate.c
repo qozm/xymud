@@ -21,7 +21,8 @@ LONG);
   "west" : __DIR__"south1",
   "east" : __DIR__"south2",
 ]));
-  create_door("north", "偏门", "south", DOOR_CLOSED);
+  // 偏门常开：灭妖妖怪会被 random_move 甩进金府大院/琉璃塔，
+  // 关门时出口不可见，机器人永远搜不到它，所以不再设门
 
   setup();
 }

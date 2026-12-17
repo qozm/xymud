@@ -16,6 +16,9 @@ LONG);
 //]));
   set("exits", ([ /* sizeof() == 2 */
   "up" : __DIR__"tower2",
+  // 小门常开（与 baodian.c 的 enter 对应）：塔层是灭妖妖怪可能刷的房间，
+  // 原来的 knock 动态门会让机器人永远进不去
+  "out" : __DIR__"baodian",
 ]));
 
   setup();
@@ -23,8 +26,6 @@ LONG);
 void init()
 {
   add_action("do_shao", "shao");
-  add_action("do_knock", "knock");
-  add_action("do_knock", "qiao");
 }
 int do_shao(string arg)
 {
@@ -75,53 +76,3 @@ LONG);
         set("clean", 0);
         return 1;
 }
-
-
-int do_knock(string arg)
-{
-        object me;
-
-        me=this_player();
-
-        if( !arg || (arg != "men" && arg != "door" && arg != "门" ) )
-                return notify_fail("你要敲什么？\n");       
-        call_out("open_up", 1);
-        return 1; 
-}
-
-void open_up()
-{
-        object uproom; 
-
-        if( !(uproom = find_object(__DIR__"baodian")) )
-                uproom = load_object(__DIR__"baodian");
-
-        if( uproom = find_object(__DIR__"baodian") ) 
-        {
-                set("exits/out", __DIR__"baodian");
-                uproom->set("exits/enter", __FILE__);
-		message("vision", "小门被人打开了。\n", uproom);
-		message("vision", "小门被人打开了。\n", this_object());
-        }
-
-        call_out("close_up", 100);
-}
-
-void close_up()
-{
-        object uproom;
-
-        if( !query("exits/out") ) return;
-	message("vision", "小门被人关上了。\n", this_object());
-
-
-        if( uproom = find_object(__DIR__"baodian") ) 
-        {
-		message("vision", "小门被人关上了。\n", uproom);
-                uproom->delete("exits/enter");
-        }
-
-        delete("exits/out");
-}
-
-
