@@ -28,7 +28,11 @@ LONG);
 int valid_leave (object who, string dir)
 {
   object jing = present ("shoumen niujing", this_object());
+  // 高等级玩家（>=40 级）直接放行：守门牛精打死会立刻补位（最多 4 只），
+  // 杀它没用；油葫芦只有做过金平府解迷的玩家才有，挂机玩家会被永久堵路。
+  // 低等级玩家仍需给油葫芦或隐身才能过。
   if (! who->query_temp("obstacle/jinping_give_hulu") &&
+      who->query_level() < 40 &&
       jing && !who->is_yinshen() &&
       dir == "east")
     return notify_fail ("守门牛精一晃两只大牛角抵住你：想溜到哪儿去？\n");
