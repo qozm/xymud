@@ -9,7 +9,7 @@ inherit SSERVER;
 
 int perform(object me, object target)
 {
-	string msg;
+	string msg, hit_msg;
 	int i, damage, reduce, kee_max, sen_max, old_kee, old_sen;
 
 	if( !target ) target = offensive_target(me);
@@ -19,7 +19,9 @@ int perform(object me, object target)
 	 || !me->is_fighting(target) )
 		return notify_fail("你要对谁施展「五雷轰顶」？\n");
 
-	msg = HIM"$N双掌一翻，掌心隐隐有紫电游走，沉声喝道："HIW"「五雷轰顶」"HIM"！\n"NOR;
+	// 仿南海普陀「慈光普渡」的展现方式：先念真言，再逐式报幕，每式一色
+	msg = HIG"\n"HIG"$N"HIG"垂眉凝神，掌心"HIM"紫电"HIG"盘绕如印，低诵真言："HIC"「雷部诸神，听我号令」"HIG"！\n"NOR
+		+ HIW"$N"HIW"双掌一翻，漫天雷云倏然压顶，沉声喝道："HIY"「五雷轰顶」"HIM"！\n"NOR;
 	message_vision(msg, me);
 
 	// 作弊用：命中率无视等级压制和闪避（各掌不同，循环里按掌设置）
@@ -36,19 +38,34 @@ int perform(object me, object target)
 		switch(i)
 		{
 		case 0:
-			msg = HIM"$N第一掌"HIY"「雷动九天」"HIM"，挟着滚滚雷音拍向$n的$l！\n"NOR;
+			msg = HIG"\n"HIG"$N"HIG"念道：雷动九天，万邪俯首。\n"NOR
+				+ HIG"------"HIY"雷动九天"HIG"------\n"NOR
+				+ HIG"$N"HIG"第一掌"HIY"「雷动九天」"HIG"，挟着滚滚雷音拍向$n"HIG"的$l！\n"NOR;
+			hit_msg = HIY"雷光炸裂，"HIW"$n"HIY"被雷劲震得气血翻腾，闷哼一声！\n"NOR;
 			break;
 		case 1:
-			msg = HIM"$N第二掌"HIY"「电掣星驰」"HIM"，掌风如电，直取$n的$l！\n"NOR;
+			msg = HIC"\n"HIC"$N"HIC"念道：电掣星驰，逐影追风。\n"NOR
+				+ HIC"------"HIW"电掣星驰"HIC"------\n"NOR
+				+ HIC"$N"HIC"第二掌"HIW"「电掣星驰」"HIC"，掌风如电，直取$n"HIC"的$l！\n"NOR;
+			hit_msg = HIW"雷光炸裂，"HIC"$n"HIW"被雷劲震得气血翻腾，闷哼一声！\n"NOR;
 			break;
 		case 2:
-			msg = HIM"$N第三掌"HIY"「雷惊天地」"HIM"，紫电绕掌，狠狠轰向$n的$l！\n"NOR;
+			msg = HIM"\n"HIM"$N"HIM"念道：雷惊天地，鬼神皆惊。\n"NOR
+				+ HIM"------"HIC"雷惊天地"HIM"------\n"NOR
+				+ HIM"$N"HIM"第三掌"HIC"「雷惊天地」"HIM"，紫电绕掌，狠狠轰向$n"HIM"的$l！\n"NOR;
+			hit_msg = HIC"雷光炸裂，"HIM"$n"HIC"被雷劲震得气血翻腾，闷哼一声！\n"NOR;
 			break;
 		case 3:
-			msg = HIM"$N第四掌"HIY"「紫电穿云」"HIM"，掌劲透体，震向$n的$l！\n"NOR;
+			msg = HIR"\n"HIR"$N"HIR"念道：紫电穿云，裂石开山。\n"NOR
+				+ HIR"------"HIM"紫电穿云"HIR"------\n"NOR
+				+ HIR"$N"HIR"第四掌"HIM"「紫电穿云」"HIR"，掌劲透体，震向$n"HIR"的$l！\n"NOR;
+			hit_msg = HIM"雷光炸裂，"HIR"$n"HIM"被雷劲震得气血翻腾，闷哼一声！\n"NOR;
 			break;
 		default:
-			msg = HIM"$N第五掌"HIY"「五雷灭世」"HIM"，五道雷光齐落，齐齐轰在$n的$l！\n"NOR;
+			msg = HIY"\n"HIY"$N"HIY"念道：五雷灭世，天道无私。\n"NOR
+				+ HIY"------"HIR"五雷灭世"HIY"------\n"NOR
+				+ HIY"$N"HIY"第五掌"HIR"「五雷灭世」"HIY"，五道雷光齐落，齐齐轰在$n"HIY"的$l！\n"NOR;
+			hit_msg = HIR"雷光炸裂，"HIY"$n"HIR"被雷劲震得气血翻腾，闷哼一声！\n"NOR;
 			break;
 		}
 
@@ -57,7 +74,7 @@ int perform(object me, object target)
 
 		damage = COMBAT_D->do_attack(
 			me, target, 0, TYPE_PERFORM, msg,
-			HIR"雷光炸裂，$n被雷劲震得气血翻腾，闷哼一声！\n"NOR,
+			hit_msg,
 			({ "头部", "胸口", "小腹", "后心" })[random(4)],
 			500
 		);
@@ -65,7 +82,7 @@ int perform(object me, object target)
 		if( damage <= 0 )
 		{
 			message_vision(
-				CYN"$n身形急闪，雷光擦着$p的身子掠过，堪堪避开了这一掌！\n"NOR,
+				CYN"$n"CYN"身形急闪，雷光擦着$p"CYN"的身子掠过，堪堪避开了这一掌！\n"NOR,
 				me, target
 			);
 			continue;
@@ -126,6 +143,13 @@ int perform(object me, object target)
 		if( target->query("kee") > 0 )
 			target->start_busy(1);
 	}
+
+	// 收势：仿观音「慈光普渡」的低吟收功
+	if( target && !target->is_corpse() )
+		message_vision(
+			HIW"\n$N"HIW"低吟一声「阿弥陀佛」，掌心紫雷渐息，"HIM"「五雷轰顶」"HIW"五式已毕。\n"NOR,
+			me
+		);
 
 	me->delete_temp("pfm_msg");
 	me->delete_temp("pfm_force_hit");
