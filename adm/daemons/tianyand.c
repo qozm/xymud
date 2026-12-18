@@ -16,7 +16,7 @@ inherit F_SAVE;
 
 #define CACHE_TTL       (86400 * 7)   // 缓存有效期：7 天
 #define NEG_TTL         3600          // 负缓存（加载失败的房间）有效期：1 小时
-#define FILL_BATCH      15            // 后台每拍加载的房间数
+#define FILL_BATCH      30            // 后台每拍加载的房间数
 #define FILL_INTERVAL   0.5           // 后台加载间隔（秒）
 #define FILL_QUEUE_MAX  4000          // 补缓存队列上限，防失控
 #define SAVE_EVERY      300           // 存盘节流（秒）
@@ -121,17 +121,23 @@ mapping query_exits(string room_path)
 
 // 后台补缓存：把 BFS 撞到的冷房间排进队列，分批加载出口入库。
 // 只排没有新鲜缓存的房间；加载失败的记负缓存，避免无限重试。
+// 新一批排在队首：机器人/玩家会反复提问，最新一次 BFS 的前沿是离
+// 目标最近的房间，优先补完它们才能让下一次提问算出步数——不排队首
+// 会被早前远距离查询积压的几百个路由房间挡住，收敛要几十秒。
 void request_fill(string *paths)
 {
     string p;
     mixed ent;
+    string *fresh;
     int i;
 
     if (!arrayp(paths)) return;
+    fresh = ({});
     for (i = 0; i < sizeof(paths); i++) {
         p = norm_path(paths[i]);
         if (!p || p == "") continue;
         if (member_array(p, fill_queue) != -1) continue;
+        if (member_array(p, fresh) != -1) continue;
         if (sizeof(fill_queue) >= FILL_QUEUE_MAX) break;
         ent = cache[p];
         if (arrayp(ent) && sizeof(ent) == 2) {
@@ -139,8 +145,10 @@ void request_fill(string *paths)
             if (mapp(ent[1]) && time() - ent[0] < CACHE_TTL) continue;
             if (!mapp(ent[1]) && time() - ent[0] < NEG_TTL) continue;
         }
-        fill_queue += ({ p });
+        fresh += ({ p });
     }
+    if (sizeof(fresh))
+        fill_queue = fresh + fill_queue;
     if (sizeof(fill_queue) && !filling) {
         filling = 1;
         remove_call_out("process_fill");
