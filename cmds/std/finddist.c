@@ -56,8 +56,7 @@ int main(object me, string target)
 
 	env = environment(me);
 	if( !env ) return 0;
-	if( me->is_busy() || me->is_fighting() )
-		return notify_fail("你现在正忙着呢。\n");
+	// 战斗中/busy 也可用：测距是纯字符串 BFS，不加载房间、不占战斗回合
 	if( env->query("no_fight") || env->query("no_magic") )
 		return notify_fail("安全区内不能用天眼通。\n");
 	if( !target ) return notify_fail("你想测谁的距离？\n");
