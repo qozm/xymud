@@ -610,7 +610,10 @@ mixed add(string prop, mixed data)
 			case "combat_exp" :
 				if( (int)data>0 )
 				{
-					if( last_num(this_object()->query_level())==9 && n>=this_object()->query_max_exp() )
+					// 只有实际存在突破任务的等级（10/20/30/40 → 9/19/29/39）才锁经验；
+					// 49 及以上没有对应的突破任务，经验满直接升级，否则永远卡死
+					lvl = this_object()->query_level();
+					if( (lvl==9||lvl==19||lvl==29||lvl==39) && n>=this_object()->query_max_exp() )
 					{
                                                  if( time()>this_object()->query("channel/last_warr")+600 )
                                                 {
