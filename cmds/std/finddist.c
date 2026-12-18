@@ -1,16 +1,21 @@
 // finddist.c
 // 天眼通测距：用房间出口做 BFS，报告目标距当前位置多少步，方便逐步逼近。
 // 输出刻意不用「千里眼告诉你：...在...。」的句式，免得机器人的 find 解析器误读。
+//
+// 性能：BFS 绝不 load_object 现场编译冷房间（那样千里眼要好几秒才回话，
+// 还会把整个驱动卡住）。出口一律问 tianyand 缓存 daemon：
+// 已加载的房间用实时出口，未加载的用缓存；没缓存的房间记入后台补缓存
+// 队列，千里眼先把「太远了+大致位置」秒回，后台补完后下一次提问就有步数。
 #include <ansi.h>
-#include <skill.h>
 
 inherit F_CLEAN_UP;
 
 // 1000 步/8000 房基本覆盖全服地图：任何角落的目标都能报出步数+方位。
-// 找到目标即 break，全图开销只在「测不到」的兜底场景发生；
-// visited 用 mapping 哈希查找（数组 member_array 在几千房时是 O(n²)）。
+// 纯字符串 BFS（mapping 哈希查找），开销毫秒级，不用再设保守上限。
 #define FD_MAX_DEPTH 1000
 #define FD_MAX_ROOMS 8000
+
+#define TIAN_D "/adm/daemons/tianyand"
 
 string fd_room_path(object ob)
 {
@@ -21,17 +26,29 @@ string fd_room_path(object ob)
 	return name;
 }
 
+// 剥掉克隆号后缀，和缓存 daemon 的键保持一致
+string fd_norm(string p)
+{
+	int idx;
+
+	if( !p || p == "" ) return "";
+	idx = strsrch(p, "#");
+	if( idx > 0 ) p = p[0..idx-1];
+	return p;
+}
+
 int main(object me, string target)
 {
-	object env, ob, where, cur, next;
+	object env, ob, where, td;
 	string troom;
 	string name;
-	string *dir_used, *path_dirs;
+	string cur_path, next_path;
+	string *dir_used;
 	mapping exits;
 	mapping visited;
 	mixed dest;
-	string *dirs;
-	object *queue;
+	string *dirs, *path_dirs, *miss;
+	string *queue;
 	int *depths;
 	int *parents;
 	string d, compass, first_dir, place;
@@ -67,11 +84,17 @@ int main(object me, string target)
 	if( !troom )
 		return notify_fail(HIY"千里眼掐指一算：说不清那人到底在哪。\n"NOR);
 
+	td = find_object(TIAN_D);
+	if( !objectp(td) ) td = load_object(TIAN_D);
+	if( !objectp(td) )
+		return notify_fail(HIY"千里眼掐指一算：天机混乱，算不出来。\n"NOR);
+
 	visited = ([ fd_room_path(env) : 1 ]);
-	queue = ({ env });
+	queue = ({ fd_room_path(env) });
 	depths = ({ 0 });
 	parents = ({ -1 });
 	dir_used = ({ "" });
+	miss = ({});
 	front = 0;
 	steps = -1;
 	first_dir = "";
@@ -79,8 +102,8 @@ int main(object me, string target)
 	while( front<sizeof(queue) && sizeof(queue)<FD_MAX_ROOMS )
 	{
 		reset_eval_cost();
-		cur = queue[front];
-		if( fd_room_path(cur)==troom )
+		cur_path = queue[front];
+		if( cur_path==troom )
 		{
 			steps = depths[front];
 			// 沿 parent 链回溯出这一步步的方向：起始方向给「先往哪走」，
@@ -119,9 +142,11 @@ int main(object me, string target)
 			front++;
 			continue;
 		}
-		exits = cur->query("exits");
+		exits = td->query_exits(cur_path);
 		if( !mapp(exits) )
 		{
+			// 没加载也没缓存：交给后台补缓存，下次提问就能走通
+			miss += ({ cur_path });
 			front++;
 			continue;
 		}
@@ -130,20 +155,15 @@ int main(object me, string target)
 		{
 			dest = exits[dirs[i]];
 			if( objectp(dest) )
-				next = dest;
+				next_path = fd_room_path(dest);
 			else if( stringp(dest) )
-			{
-				// LPC 的 || 返回整数，不能拿 0/1 当房间对象用
-				next = find_object(dest);
-				if( !objectp(next) ) next = load_object(dest);
-			}
+				next_path = dest;
 			else
 				continue;
-			if( !objectp(next) ) continue;
-			name = fd_room_path(next);
-			if( !name || !undefinedp(visited[name]) ) continue;
-			visited[name] = 1;
-			queue += ({ next });
+			next_path = fd_norm(next_path);
+			if( !next_path || !undefinedp(visited[next_path]) ) continue;
+			visited[next_path] = 1;
+			queue += ({ next_path });
 			depths += ({ depths[front]+1 });
 			parents += ({ front });
 			dir_used += ({ dirs[i] });
@@ -151,11 +171,16 @@ int main(object me, string target)
 		front++;
 	}
 
+	// 补缓存任务交给后台分批加载：不阻塞本次回话，也只补 BFS 前沿
+	// 撞到的房间（数量有限），不会满地图乱加载
+	if( sizeof(miss) )
+		td->request_fill(miss);
+
 	name = (string)ob->name() + "(" + geteuid(ob) + ")";
 	place = MISC_D->find_place(where);
 	if( steps<0 )
-		// 超出测距范围（BFS 50步/1600房）也把妖怪所在的大致位置报出来：
-		// 只回「太远了」连在哪里都不说，玩家和机器人只能瞎猜区域干转
+		// 走不通（真太远，或沿途房间还没缓存，后台补完下次就通了）也把
+		// 妖怪所在的大致位置报出来：玩家和机器人不至于瞎猜区域干转
 		tell_object(me, HIY"千里眼掐指一算："+name+HIY"太远了，算不出步数，"
 			HIY"不过大致在"+place+HIY"一带。\n"NOR);
 	else if( !compass )
@@ -175,6 +200,8 @@ int help(object me)
 天眼通测距：告诉你目标距当前位置多少步（按房间出口计算），
 以及大致方位（东南西北）和第一步该往哪个方向走，方便一步步逼近。
 全民开放：不限等级、不耗法力，和 find 共用 6 秒冷却。
+远处的区域千里眼需要先「踩点」记路：第一次问可能只报大致位置，
+稍等几秒再问一次就有精确步数了。
 HELP
 	);
 	return 1;
