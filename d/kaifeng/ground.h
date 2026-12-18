@@ -19,20 +19,9 @@
 #define MODE_TEAM_LT   2
 #define MODE_TEAM_DZ   3
 #define MODE_TEAM_XH   4
-string *modes = ({
-  "个人散打",
-  "个人擂台",
-  "门派擂台",
-  "门派对阵",
-  "门派循环赛",
-});
-string *mode_hints = ({
-  "由任意两名玩家上场较量",
-  "玩家依次上场与擂主较量，赢者为新擂主",
-  "每门派的选手依次上场打擂，该选手赢了为本门派擂主",
-  "每门派的选手按弱强等级分类，各门派间的同级选手较量",
-  "每门派的选手依次与别的门派所有选手较量",
-});
+// 注意：modes/mode_hints/families 三个全局变量定义在 ground0.c（继承链根），
+// 这里只保留宏定义——header 里定义变量会让 ground1/2/3/c 沿继承链重复声明，
+// 触发 FluffOS「Redeclaration of global variable」警告。
 
 #define FAMILY_NONE     0
 #define FAMILY_FANGCUN  1
@@ -46,19 +35,4 @@ string *mode_hints = ({
 #define FAMILY_SHUSHAN  9
 #define FAMILY_PANSI  10
 #define FAMILY_HYD  11
-string *families = ({
-  "混合门派",
-  "方寸山三星洞",
-  "月宫",
-  "南海普陀山",
-  "阎罗地府",
-  "将军府",
-  "东海龙宫",
-  "陷空山无底洞",
-  "大雪山",
-  "蜀山剑派",
-  "盘丝洞",
-  "火云洞",
-
-});
 
