@@ -2,7 +2,9 @@
 // 无等级/门派/内力/冷却限制，连发五掌；
 // 第一掌 100% 命中打掉一半气血/精神上限，第二掌 98% 命中再打掉剩余一半，
 // 第三四掌 95% 命中各打掉「当前」气血/精神上限的一半，第五掌 95% 命中直接打掉 99999 点气血，
-// 每掌命中并 busy 对手 1 秒。
+// 每掌命中并 busy 对手 1 秒；对手气血被打到 0 以下当场击杀——
+// 否则死亡要等下一次心跳，心跳里 wimpy 逃跑先触发，对手会「落荒而逃」
+// 跑出去回血再来，永远杀不死。
 #include <ansi.h>
 #include <combat.h>
 inherit SSERVER;
@@ -11,6 +13,7 @@ int perform(object me, object target)
 {
 	string msg, hit_msg;
 	int i, damage, reduce, kee_max, sen_max, old_kee, old_sen;
+	int killed = 0;
 
 	if( !target ) target = offensive_target(me);
 	if( !target || !target->is_character()
@@ -32,7 +35,7 @@ int perform(object me, object target)
 
 	for( i = 0; i < 5; i++ )
 	{
-		if( !target || target->is_corpse() || target->query("kee") <= 0 )
+		if( !target || target->is_corpse() )
 			break;
 
 		// 每掌前后各空一行，五段在屏幕上分得清清楚楚
@@ -163,10 +166,32 @@ int perform(object me, object target)
 		// 每掌让对手 busy 一秒，无法还手
 		if( target->query("kee") > 0 )
 			target->start_busy(1);
+
+		// 气血被打到 0 及以下：对象本身没有死，真正的死亡判定要等下一次
+		// 心跳（kee<0 才昏迷）；而同一个心跳里 wimpy 逃跑检查更先执行，
+		// 气血比例归零必触发 do_flee「落荒而逃」，逃出去 heal_up 回满血又
+		// 卷土重来——不补刀的话这个对手永远杀不死。这里当场击杀：
+		// NPC 走 die()（奖励按 last_damage_from 正常结算），玩家走昏迷。
+		if( target->query("kee") <= 0 && living(target) )
+		{
+			message_vision(
+				HIR"漫天雷劲贯体而入，$n"HIR"惨吼一声，直挺挺地倒了下去！\n"NOR,
+				me, target
+			);
+			if( userp(target) )
+				target->unconcious();
+			else
+			{
+				target->die();
+				target = 0;
+			}
+			killed = 1;
+			break;
+		}
 	}
 
-	// 收势：仿观音「慈光普渡」的低吟收功
-	if( target && !target->is_corpse() )
+	// 收势：仿观音「慈光普渡」的低吟收功（当场击杀则不再收势）
+	if( !killed )
 	{
 		message_vision("\n", me);
 		message_vision(
