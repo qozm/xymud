@@ -6,10 +6,12 @@
 // 第五掌 99% 命中直接打掉 99999 点气血，
 // 每掌命中并 busy 对手 1 秒；
 // 五掌在同一命令里同步打完，中间不因对手没血而中断——全部五掌都会
-// 发出来，击杀判定在五掌全部打完后统一进行：
-// 对手气血被打到 0 以下当场击杀——
-// 否则死亡要等下一次心跳，心跳里 wimpy 逃跑先触发，对手会「落荒而逃」
-// 跑出去回血再来，永远杀不死。
+// 发出来，打晕判定在五掌全部打完后统一进行：
+// 五掌打完若对手气血归零，一律打晕（昏迷），绝不击杀——
+// 玩家走系统昏迷；NPC 内联打晕（不能调 unconcious()：不少任务妖怪
+// 把它覆写成 unconcious(){die();}，隐雾山的山妖/妖精/妖王都是，
+// 一晕就死），挂 disabled 标记让战斗引擎把对手当「非活物」，
+// 三十到一百多秒后自动醒转。
 #include <ansi.h>
 #include <combat.h>
 inherit SSERVER;
@@ -19,7 +21,6 @@ int perform(object me, object target)
 	string msg, hit_msg;
 	int i, damage, kee_max, sen_max, old_kee, old_sen;
 	int bottom, kee_cut, sen_cut, now_v;
-	int killed = 0;
 
 	if( !target ) target = offensive_target(me);
 	if( !target || !target->is_character()
@@ -165,43 +166,73 @@ int perform(object me, object target)
 		target->start_busy(i + 1);
 	}
 
-	// 气血被打到 0 及以下：对象本身没有死，真正的死亡判定要等下一次
-	// 心跳（kee<0 才昏迷）；而同一个心跳里 wimpy 逃跑检查更先执行，
-	// 气血比例归零必触发 do_flee「落荒而逃」，逃出去 heal_up 回满血又
-	// 卷土重来——不补刀的话这个对手永远杀不死。五掌全部打完后统一
-	// 击杀：五掌在同一个命令里同步执行，中间不会有心跳插进来，对手
-	// 即使中途没血也只能被 busy 锁着看完五掌。NPC 走 die()（奖励按
-	// last_damage_from 正常结算），玩家走昏迷。
+	// 只打晕不打死：五掌打完后对手气血归零，一律打晕（昏迷），绝不击杀。
+	// 玩家直接走系统昏迷（user.c 没有覆写 unconcious）。
+	// NPC 不能直接调 target->unconcious()——不少任务妖怪把它覆写成
+	// unconcious(){die();}（隐雾山的山妖/妖精/妖王都是），一晕就死；
+	// disable_player 又有 euid 保护（只认 ROOT_UID 和对象自己），外部
+	// 调不动。所以对 NPC 内联做一次「打晕」，绕开对象自己的实现：
+	//   - temp 标记 disabled：simul_efun 的 living() 对 disabled 的对象
+	//     返回 0，战斗引擎视其为非活物，它打不了人，别人也打不了它
+	//     （隐雾山的法简正是靠 query_temp("disabled") 判断小妖是否被
+	//     打晕来让它现原形的）；
+	//   - disable_type 挂上「昏迷不醒」，look 出来带昏迷字样；
+	//   - kee/sen 归零：心跳只在 <0 时才触发昏迷/死亡判定，0 不会被
+	//     系统补刀；
+	//   - busy 锁满昏迷时长（三十到一百多秒），到点由 wake_up 解除。
+	// 同时把我这边的敌人列表摘掉，免得普通攻击跟着把晕着的对手打死。
 	if( target && living(target) && target->query("kee") <= 0 )
 	{
+		int con, t;
 		message_vision(
-			HIR"漫天雷劲贯体而入，$n"HIR"惨吼一声，直挺挺地倒了下去！\n"NOR,
+			HIR"漫天雷劲贯体而入，$n"HIR"惨吼一声，双目翻白，一头栽倒昏了过去！\n"NOR,
 			me, target
 		);
 		if( userp(target) )
+		{
 			target->unconcious();
+		}
 		else
 		{
-			target->die();
-			target = 0;
+			me->remove_enemy(target);
+			target->remove_all_enemy();
+			target->set("disable_type", " <昏迷不醒>");
+			target->set_temp("disabled", 1);
+			target->set("kee", 0);
+			target->set("sen", 0);
+			con = 100 - target->query("con");
+			if( con < 1 ) con = 1;
+			t = random(con) + 30;
+			target->start_busy(t);
+			call_out("wake_up", t, target);
 		}
-		killed = 1;
 	}
 
-	// 收势：仿观音「慈光普渡」的低吟收功（当场击杀则不再收势）
-	if( !killed )
-	{
-		message_vision("\n", me);
-		message_vision(
-			HIW"$N"HIW"低吟一声「阿弥陀佛」，掌心紫雷渐息，"HIM"「五雷轰顶」"HIW"五式已毕。\n"NOR,
-			me
-		);
-	}
+	// 收势：仿观音「慈光普渡」的低吟收功
+	message_vision("\n", me);
+	message_vision(
+		HIW"$N"HIW"低吟一声「阿弥陀佛」，掌心紫雷渐息，"HIM"「五雷轰顶」"HIW"五式已毕。\n"NOR,
+		me
+	);
 
 	me->delete_temp("pfm_msg");
 	me->delete_temp("pfm_force_hit");
 	me->delete_temp("pfm_no_re_damage");
 	return 1;
+}
+
+// 打晕醒转：到点解除昏迷标记和 busy。若对象中途被人打死（destruct
+// 掉）或已离开游戏，objectp 检查直接跳过，不做任何事。
+void wake_up(object target)
+{
+	if( !objectp(target) ) return;
+	target->delete_temp("disabled");
+	target->delete("disable_type");
+	target->stop_busy();
+	message_vision(
+		HIY"$N身子动了动，口中呻吟了几声，悠悠醒转，一骨碌爬了起来。\n"NOR,
+		target
+	);
 }
 
 int help(object me)
@@ -218,7 +249,8 @@ int help(object me)
                   第四掌 99% 命中，只打气血：打掉当前气血上限的一半
                   第五掌 99% 命中，直接打掉 99999 点气血
                   每掌命中令对手 busy 1 秒
-                  五掌打完后若对手气血归零：NPC 当场击杀，玩家昏迷
+                  五掌打完后若对手气血归零：一律打晕（昏迷），绝不打死
+                  昏迷的对手约三十到一百多秒后自动醒转
                   施展期间不受对手伤害反弹
         外功条件：
                   无（自用调试外功）
