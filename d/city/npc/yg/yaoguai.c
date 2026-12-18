@@ -220,8 +220,8 @@ void die()
 			QUEST_D->job_reward_player(owner_ob,"daoxing",pot_r,job_type());
 			QUEST_D->job_reward_player(owner_ob,"potential",dx_r,job_type());
 			tell_object(owner_ob,HIY+owner_ob->finish_job(job_type(),({exp_r,dx_r,pot_r}))+NOR);
-                    	owner_ob->money_add(2000);
-                    	tell_object(owner_ob,"你得到了二十两白银的奖励。\n");
+                    	owner_ob->money_add(200000);	// 奖励×100（原 2000 文）
+                    	tell_object(owner_ob,"你得到了二千两白银的奖励。\n");
 		}
 	}
         destruct(this_object());

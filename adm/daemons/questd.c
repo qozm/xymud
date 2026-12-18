@@ -152,6 +152,9 @@ int job_reward_player(object who,string data,int reward,string type)
 		else    tell_object(who,HIG"【系统】你得到了零点道行。\n"NOR);
 		return 1;
 	}
+	// 2026-12-18：李靖/袁天罡/如来/送信 四类任务奖励调整为 100 倍
+	if( type=="李靖任务" || type=="袁天罡任务" || type=="如来任务" || type=="送信任务" )
+		reward = reward*100;
 	type2 = 0;
 	switch(type)
 	{

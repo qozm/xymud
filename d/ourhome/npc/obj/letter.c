@@ -107,9 +107,9 @@ int do_give(string arg)
                 lvl = me->query_job_level("送信任务");
                 if( lvl==10 )
                 {
-                	me->money_add(10000);
+                	me->money_add(1000000);	// 奖励×100（原 10000 文）
                 	tell_object(me,HIY"恭喜！你完成了一轮送信任务。\n"NOR);
-                	tell_object(me,HIY"【送信】你得到了一两黄金的追加奖励。\n"NOR);
+                	tell_object(me,HIY"【送信】你得到了一百两黄金的追加奖励。\n"NOR);
                 }
         }
         me->set("jobs/last_letter",time());

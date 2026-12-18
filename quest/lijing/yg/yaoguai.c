@@ -508,8 +508,8 @@ void die()
 	}        	
         if( exp_r>0 )
         {
-		owner_ob->money_add(8000);
-		tell_object(owner_ob,HIY"【系统】李靖任务：你得到了八十两白银的奖励。"NOR"\n");
+		owner_ob->money_add(800000);	// 奖励×100（原 8000 文）
+		tell_object(owner_ob,HIY"【系统】李靖任务：你得到了八千两白银的奖励。"NOR"\n");
 	}
 	destruct(this_object());
 }

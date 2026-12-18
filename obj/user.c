@@ -882,6 +882,14 @@ mixed finish_job(string type,int *prop)
 		dx = prop[1];
 	}
 	else	exp = prop[0];
+	// 2026-12-18：四类任务奖励 ×100，jobs 面板“上次奖励”与实发数值保持一致
+	if( type=="李靖任务" || type=="袁天罡任务" || type=="如来任务" || type=="送信任务" )
+	{
+		exp = exp*100;
+		dx = dx*100;
+		pot = pot*100;
+		if( gold>0 ) gold = gold*100;
+	}
 	now_j["doing"] = 0;
 	now_j["target_id"] = 0;
 	now_j["target_name"] = 0;

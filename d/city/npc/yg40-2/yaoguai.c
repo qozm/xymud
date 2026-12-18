@@ -257,16 +257,16 @@ void die()
 			QUEST_D->job_reward_player(owner_ob,"daoxing",dx_r,job_type());
 			QUEST_D->job_reward_player(owner_ob,"potential",pot_r,job_type());
 			tell_object(owner_ob,HIY+owner_ob->finish_job(job_type(),({exp_r,dx_r,pot_r}))+NOR);
-                    	owner_ob->money_add(5000);
-                    	tell_object(owner_ob,"你得到了五十两白银的奖励。\n");
+                    	owner_ob->money_add(500000);	// 奖励×100（原 5000 文）
+                    	tell_object(owner_ob,"你得到了五千两白银的奖励。\n");
                     	lvl = owner_ob->query_job_level("袁天罡任务");
 			tell_object(owner_ob,HIY"【噩梦】本轮已经完成 "HIR+lvl+"/10"HIY"个，已完成"HIR+owner_ob->query_temp("mark/evil_yuan")+HIY"轮。\n"NOR);                    		
                     	if( lvl==10 )
                     	{
                     		tell_object(owner_ob,HIY"恭喜！你完成了一轮噩梦级别的官府任务。\n"NOR);
                     		owner_ob->add_temp("mark/evil_yuan",1);
-                    		owner_ob->money_add(20000);
-                    		tell_object(owner_ob,"你得到了二两黄金的追加奖励。\n");
+                    		owner_ob->money_add(2000000);	// 奖励×100（原 20000 文）
+                    		tell_object(owner_ob,"你得到了二百两黄金的追加奖励。\n");
                     	}
 		}
 	}
