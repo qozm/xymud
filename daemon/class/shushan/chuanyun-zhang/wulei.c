@@ -1,7 +1,8 @@
 // 五雷轰顶：蜀山穿云掌的自用外功
 // 无等级/门派/内力/冷却限制，连发五掌；
-// 第一掌 100% 命中打掉一半气血/精神上限，第二掌 98% 命中再打掉剩余一半，
-// 第三四掌 95% 命中各打掉「当前」气血/精神上限的一半，第五掌 95% 命中直接打掉 99999 点气血，
+// 第一到三掌 100%/98%/95% 命中，各打掉「当前」气血/精神的 50%，
+// 与保底 1000/2000/3000 取最大值（当前值和上限一起扣，小妖一掌归零当场击杀），
+// 第四掌 95% 命中打掉「当前」上限的一半，第五掌 95% 命中直接打掉 99999 点气血，
 // 每掌命中并 busy 对手 1 秒；对手气血被打到 0 以下当场击杀——
 // 否则死亡要等下一次心跳，心跳里 wimpy 逃跑先触发，对手会「落荒而逃」
 // 跑出去回血再来，永远杀不死。
@@ -13,6 +14,7 @@ int perform(object me, object target)
 {
 	string msg, hit_msg;
 	int i, damage, reduce, kee_max, sen_max, old_kee, old_sen;
+	int bottom, kee_cut, sen_cut, now_v;
 	int killed = 0;
 
 	if( !target ) target = offensive_target(me);
@@ -94,41 +96,50 @@ int perform(object me, object target)
 			continue;
 		}
 
-		// 第一掌打掉一半气血/精神上限，第二掌再打掉「剩下的一半」上限；
-		// 第三、四掌各打掉「当前」上限的一半，第五掌直接打掉 99999 点气血
+		// 前三掌各打掉「当前」气血/精神的 50%，与保底 1000/2000/3000 取
+		// 最大值——当前值和上限一起扣（小妖一掌归零当场击杀，高血量的
+		// 按 50% 一路砍）；第四掌打掉「当前」上限的一半，第五掌直接打掉
+		// 99999 点气血
 		old_kee = target->query("max_kee");
 		old_sen = target->query("max_sen");
-		if( i < 2 )
+		if( i < 3 )
 		{
-			kee_max = old_kee;
-			sen_max = old_sen;
-			reduce = kee_max / 2;
-			kee_max -= reduce;
-			reduce = sen_max / 2;
-			sen_max -= reduce;
+			bottom = (i + 1) * 1000;
+
+			kee_cut = target->query("kee") / 2;
+			if( kee_cut < bottom ) kee_cut = bottom;
+			now_v = target->query("kee") - kee_cut;
+			if( now_v < 0 ) now_v = 0;
+			kee_max = old_kee - kee_cut;
 			if( kee_max < 1 ) kee_max = 1;
-			if( sen_max < 1 ) sen_max = 1;
+			if( now_v > kee_max ) now_v = kee_max;
+			target->set("kee", now_v);
 			target->set("max_kee", kee_max);
+			if( target->query("eff_kee") > kee_max )
+				target->set("eff_kee", kee_max);
+
+			sen_cut = target->query("sen") / 2;
+			if( sen_cut < bottom ) sen_cut = bottom;
+			now_v = target->query("sen") - sen_cut;
+			if( now_v < 0 ) now_v = 0;
+			sen_max = old_sen - sen_cut;
+			if( sen_max < 1 ) sen_max = 1;
+			if( now_v > sen_max ) now_v = sen_max;
+			target->set("sen", now_v);
 			target->set("max_sen", sen_max);
+			if( target->query("eff_sen") > sen_max )
+				target->set("eff_sen", sen_max);
 
-			if( target->query("kee") > target->query("max_kee") )
-				target->set("kee", target->query("max_kee"));
-			if( target->query("sen") > target->query("max_sen") )
-				target->set("sen", target->query("max_sen"));
-			if( target->query("eff_kee") > target->query("max_kee") )
-				target->set("eff_kee", target->query("max_kee"));
-			if( target->query("eff_sen") > target->query("max_sen") )
-				target->set("eff_sen", target->query("max_sen"));
-
-			// 给施展者结算：直伤多少、上限削了多少、还剩多少
+			// 给施展者结算：保底/五成后实际打掉多少、还剩多少
 			tell_object(me, HIW"【五雷轰顶】第" + chinese_number(i + 1) + "掌命中："
-				+ HIR"直伤 " + damage + " 点气血"
-				+ HIW"，气血上限 -" + (old_kee - kee_max) + "（余 " + kee_max + "）"
-				+ HIW"，精神上限 -" + (old_sen - sen_max) + "（余 " + sen_max + "）\n"NOR);
+				+ HIR"打掉气血 " + kee_cut + "（余 " + target->query("kee")
+				+ " / " + old_kee + "）"
+				+ HIW"，精神 " + sen_cut + "（余 " + target->query("sen")
+				+ " / " + old_sen + "）\n"NOR);
 		}
 		else if( i < 4 )
 		{
-			// 第三、四掌：各打掉当前气血、精神上限的一半（上限跟着砍半，当前值一并封顶）
+			// 第四掌：打掉当前气血、精神上限的一半（上限跟着砍半，当前值一并封顶）
 			kee_max = old_kee;
 			sen_max = old_sen;
 			reduce = kee_max / 2;
