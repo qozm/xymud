@@ -1,5 +1,7 @@
 // 储物袋：南城客栈出售的大容量随身容器。
-// 能装 100 件杂物，且袋里的东西不计入玩家负重（feature/move.c 认 no_weight）。
+// 每人只能随身带一个；能装 100 样物品（同类物品堆叠只算一样，
+// 100 颗还是 9999 颗回血丹在袋里都只是一个对象），且袋里的东西
+// 不计入玩家负重（feature/move.c 认 no_weight）。
 //
 // 存档机制：玩家 save 时（quit/断线自动退出都走 obj/user.c::save），
 // feature/autoload.c::save_autoload 只认 is_save() 为真的物品——防具/武器、
@@ -27,7 +29,8 @@ void create()
                 set_default_object(__FILE__);
         else {
                 set("unit", "个");
-                set("long", "这是相记钱庄特制的储物袋，据说能装下一百件杂物，却不压身。\n");
+                set("long", "这是相记钱庄特制的储物袋，能装下一百样杂物（同类\n"
+                        "物品堆叠只算一样），却不压身。每人只能随身带一个。\n");
                 set("value", 1000);
                 set("max_items", 100);
                 set("no_weight", 1);
@@ -39,6 +42,62 @@ void create()
 }
 
 int is_container() { return 1; }
+
+nosave int _merge_self_destruct;
+
+void self_destruct()
+{
+	if( objectp(this_object()) && environment() )
+		message_vision("$N「噗」地缩成一团，化作一缕青烟散去了。\n", this_object());
+	destruct(this_object());
+}
+
+// 每人只能随身携带一个储物袋：有第二只袋子往角色身上移动时，
+// 自动把袋里的东西逐件倒进原有袋子（同类堆叠物品自动合并数量），
+// 然后销毁第二只——身上永远只有一个袋子。老玩家身上存着多只袋子
+// 的，重登恢复 autoload 时也会在这里无损合并，不会丢东西。
+// （vendor 买下后马上读 ob->name()，所以销毁用 call_out 延后一拍。）
+varargs int move(mixed dest, int silently)
+{
+	object twin, *inv, *contents, ob;
+	int i;
+
+	if( objectp(dest) && dest->is_character() )
+	{
+		inv = all_inventory(dest);
+		for( i = 0; i < sizeof(inv); i++ )
+		{
+			if( inv[i] != this_object()
+			 && base_name(inv[i]) == base_name(this_object()) )
+			{
+				twin = inv[i];
+				break;
+			}
+		}
+	}
+	if( !objectp(twin) )
+		return ::move(dest, silently);
+
+	contents = all_inventory();
+	for( i = 0; i < sizeof(contents); i++ )
+	{
+		ob = contents[i];
+		if( ob->move(twin) )
+			continue;
+		// 原袋装不下了：这只袋子原样保留，让玩家自己取舍
+		if( interactive(dest) && silently != 1 )
+			tell_object(dest, "你原来的储物袋装不下这只袋里的" + ob->name() + "，两只袋子先都留着吧。\n");
+		return 0;
+	}
+	if( interactive(dest) && silently != 1 )
+		tell_object(dest, "你把这只储物袋里的东西都并进原来的储物袋。\n");
+	if( !_merge_self_destruct )
+	{
+		_merge_self_destruct = 1;
+		call_out("self_destruct", 1);
+	}
+	return 1;
+}
 
 // 兼容老版 cmds/std/get.c：那边写的是 old_env->no_get(this_player())，
 // 而 no_get() 这个函数全服没有定义，取袋子里的东西会运行时报错、静默失败。

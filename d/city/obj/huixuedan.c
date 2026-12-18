@@ -1,10 +1,14 @@
 // 回血丹：南城客栈出售，20 文一颗。
 // 入口即化，气血、精神瞬间回满，内力、法力补到「两倍上限 - 100」（系统硬上限就是两倍），
-// 内伤一并治好，食物饮水补到养身丹的水平。不会过期变质，可以装进布袋随身携带。
+// 内伤一并治好，食物饮水补到养身丹的水平。不会过期变质，可以装进储物袋随身携带。
+//
+// 堆叠物品（COMBINED_ITEM）：同类丹药移到同一处会自动合并——100 颗还是
+// 9999 颗都只算一件东西（容器 max_items 只数对象个数），放袋里最省格子；
+// 存档/恢复由储物袋的 bag_content 快照按 query_amount/set_amount 原样保存。
 
 #include <ansi.h>
 
-inherit ITEM;
+inherit COMBINED_ITEM;
 
 void create()
 {
@@ -14,6 +18,8 @@ void create()
 		set_default_object(__FILE__);
 	else {
 		set("unit", "颗");
+		set("base_unit", "颗");
+		set("base_weight", 20);
 		set("long", "一颗暗红色的丹药，捏在手里微微发烫，丹香清冽。\n"
 			"据说入口即化，气血、精神、内力、法力顷刻复原，"
 			"连内伤都能一并治好。\n");
@@ -21,6 +27,7 @@ void create()
 		set("no_sell", 1);
 		set("drug_type", "补品");
 	}
+	set_amount(1);
 	setup();
 }
 
@@ -70,6 +77,8 @@ int do_eat(string arg)
 	me->set("water", me->max_water_capacity() * 3);
 
 	tell_object(me, HIG "一股热流自丹田游走全身，气血、精神尽复，内力法力充盈欲溢！\n" NOR);
-	destruct(this_object());
+	// 堆叠物品：吃一颗只减一个数量；减到 0 时 set_amount 会把丹药
+	// 自动挪去 quitroom 并在一拍后销毁，不需要手动 destruct
+	add_amount(-1);
 	return 1;
 }
