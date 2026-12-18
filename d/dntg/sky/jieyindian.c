@@ -4,10 +4,7 @@
 inherit ROOM;
 
 void init();
-void close_gate();
-int do_knock(string);
-int valid_leave();
-string look_gate();
+int do_shen(string);
 
 void create ()
 {
