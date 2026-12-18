@@ -145,9 +145,12 @@ int perform(object me, object target)
 				+ HIW"（剩余 " + target->query("kee") + " / " + old_kee + "）\n"NOR);
 		}
 
-		// 每掌让对手 busy 一秒，无法还手
-		if( target->query("kee") > 0 )
-			target->start_busy(1);
+		// 每掌让对手 busy 无法还手。注意 start_busy 是覆盖不是累加
+		// （busy = new_busy），五掌又在同一命令里同步打完，每掌都传 1 的
+		// 话最终只锁 1 拍——这里逐掌抬到 1/2/3/4/5 拍，五掌全中锁满五拍，
+		// 期间妖怪心跳走不到 wimpy 逃跑分支（heart_beat 里 is_busy 直接
+		// return），想跑也跑不掉。
+		target->start_busy(i + 1);
 
 		// 气血被打到 0 及以下：对象本身没有死，真正的死亡判定要等下一次
 		// 心跳（kee<0 才昏迷）；而同一个心跳里 wimpy 逃跑检查更先执行，
