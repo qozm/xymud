@@ -6,8 +6,11 @@
 
 inherit F_CLEAN_UP;
 
-#define FD_MAX_DEPTH 50
-#define FD_MAX_ROOMS 1600
+// 1000 步/8000 房基本覆盖全服地图：任何角落的目标都能报出步数+方位。
+// 找到目标即 break，全图开销只在「测不到」的兜底场景发生；
+// visited 用 mapping 哈希查找（数组 member_array 在几千房时是 O(n²)）。
+#define FD_MAX_DEPTH 1000
+#define FD_MAX_ROOMS 8000
 
 string fd_room_path(object ob)
 {
@@ -23,14 +26,14 @@ int main(object me, string target)
 	object env, ob, where, cur, next;
 	string troom;
 	string name;
-	string *visited;
+	string *dir_used, *path_dirs;
+	mapping exits;
+	mapping visited;
+	mixed dest;
+	string *dirs;
 	object *queue;
 	int *depths;
 	int *parents;
-	string *dir_used, *path_dirs;
-	mapping exits;
-	mixed dest;
-	string *dirs;
 	string d, compass, first_dir, place;
 	int front, i, steps, k, sz, dx, dy;
 
@@ -64,7 +67,7 @@ int main(object me, string target)
 	if( !troom )
 		return notify_fail(HIY"千里眼掐指一算：说不清那人到底在哪。\n"NOR);
 
-	visited = ({ fd_room_path(env) });
+	visited = ([ fd_room_path(env) : 1 ]);
 	queue = ({ env });
 	depths = ({ 0 });
 	parents = ({ -1 });
@@ -138,8 +141,8 @@ int main(object me, string target)
 				continue;
 			if( !objectp(next) ) continue;
 			name = fd_room_path(next);
-			if( !name || member_array(name, visited)!=-1 ) continue;
-			visited += ({ name });
+			if( !name || !undefinedp(visited[name]) ) continue;
+			visited[name] = 1;
 			queue += ({ next });
 			depths += ({ depths[front]+1 });
 			parents += ({ front });
