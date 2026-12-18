@@ -1,4 +1,4 @@
-// 经验丹：南城客栈出售，服用后增加 100000 点武学经验
+// 经验丹：南城客栈出售，服用后增加 5000000 点武学经验
 
 #include <ansi.h>
 
@@ -34,7 +34,7 @@ int do_eat(string arg)
 
   message_vision(HIG "$N捏起一颗经验丹送进嘴里吞下。\n" NOR, me);
   tell_object(me, HIG "你觉得浑身真气激荡，武学经验大涨！\n" NOR);
-  me->add("combat_exp", 100000);
+  me->add("combat_exp", 5000000);
   destruct(this_object());
   return 1;
 }
