@@ -646,7 +646,11 @@ mixed add(string prop, mixed data)
 			case "daoxing" :
 				if( (int)data>0 )
 				{
-					max = this_object()->query_max_daoxing();
+					// 奖励进账的道行钳制放宽 100 倍：×100 奖励后单次任务
+					// 动辄几千年的道行，旧上限会把奖励整个吞掉还倒扣回上限。
+					// 注意不能改 query_max_daoxing() 本身——任务妖的道行强度
+					// 也按它生成，全局放宽会把妖变强 100 倍。
+					max = this_object()->query_max_daoxing() * 100;
 					if( this_object()->query("daoxing")>=max )
 					{
 						this_object()->set("daoxing",max);
