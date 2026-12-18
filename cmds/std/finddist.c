@@ -61,11 +61,7 @@ int main(object me, string target)
 	if( env->query("no_fight") || env->query("no_magic") )
 		return notify_fail("安全区内不能用天眼通。\n");
 	if( !target ) return notify_fail("你想测谁的距离？\n");
-	// 全民开放：不设等级门槛、不耗法力，刚注册的新手也能用
-	if( time()<me->query_temp("find_end")+6 )
-		return notify_fail("你不能频繁使用这个命令。\n");
-
-	me->set_temp("find_end", time());
+	// 全民开放：不设等级门槛、不耗法力、无冷却，随时可用
 	message_vision(HIY"$N"HIY"口中念了几句咒文，眼中突然精光一闪，大喝一声“千里眼何在！”\n"NOR, me);
 
 	ob = find_player(target);
@@ -199,7 +195,7 @@ int help(object me)
 
 天眼通测距：告诉你目标距当前位置多少步（按房间出口计算），
 以及大致方位（东南西北）和第一步该往哪个方向走，方便一步步逼近。
-全民开放：不限等级、不耗法力，和 find 共用 6 秒冷却。
+全民开放：不限等级、不耗法力、无冷却，随时可用。
 远处的区域千里眼需要先「踩点」记路：第一次问可能只报大致位置，
 稍等几秒再问一次就有精确步数了。
 HELP
