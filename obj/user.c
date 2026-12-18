@@ -594,13 +594,15 @@ mixed add(string prop, mixed data)
 			case "potential" :
 				if( (int)data>0 )
 				{
-					if( ((int)this_object()->query("potential")-(int)this_object()->query("learned_points")+(int)data)>=this_object()->query_level()*5000 )
+					// 潜能进账钳制同样放宽 100 倍，与道行进账钳制保持一致：
+					// ×100 奖励后单次任务几十万潜能，旧上限会直接吞掉奖励
+					if( ((int)this_object()->query("potential")-(int)this_object()->query("learned_points")+(int)data)>=this_object()->query_level()*5000*100 )
 					{
-						n = this_object()->query_level()*5000+(int)this_object()->query("learned_points");
+						n = this_object()->query_level()*5000*100+(int)this_object()->query("learned_points");
 						this_object()->set("potential",n);
                                                 if( time()>this_object()->query("channel/last_warr")+600 )
                                                 {
-                                                        tell_object(this_object(),HIY"【系统】你的人物等级只支持"HIR+this_object()->query_level()*5000+HIY"潜能，赶紧去完成任务升级吧。\n"NOR);
+                                                        tell_object(this_object(),HIY"【系统】你的人物等级只支持"HIR+this_object()->query_level()*5000*100+HIY"潜能，赶紧去完成任务升级吧。\n"NOR);
                                                         this_object()->set("channel/last_warr",time());
                                                 }
 						return 0;

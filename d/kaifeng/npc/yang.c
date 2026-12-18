@@ -34,6 +34,9 @@ void reset_balance(object me)
   string myid;
   string NPCNAME=this_object()->name();
   if (!me) return;
+  // 30 级及以上的玩家不再收缴存款：巨款大概率是正经任务收入，
+  // 魏大人只查 30 级以下来路不明的巨款
+  if( me->query_level() >= 30 ) return;
   myexp=me->query("combat_exp")/1000;
   myid=me->query("id");
   if(myexp<1) myexp=1;
