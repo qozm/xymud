@@ -1,9 +1,13 @@
 // 五雷轰顶：蜀山穿云掌的自用外功
 // 无等级/门派/内力/冷却限制，连发五掌；
-// 前四掌 100% 命中，各打掉「当前」气血/精神的 50%，与保底 1000/2000/3000/4000
-// 取最大值（当前值和上限一起扣，小妖一掌归零当场击杀），
+// 前两掌 100% 命中，各打掉「当前」气血/精神的 50%，与保底 1000/2000
+// 取最大值（当前值和上限一起扣，小妖一掌归零）；
+// 第三、四掌只打气血不打精神（同样五成/保底 3000/4000）；
 // 第五掌 99% 命中直接打掉 99999 点气血，
-// 每掌命中并 busy 对手 1 秒；对手气血被打到 0 以下当场击杀——
+// 每掌命中并 busy 对手 1 秒；
+// 五掌在同一命令里同步打完，中间不因对手没血而中断——全部五掌都会
+// 发出来，击杀判定在五掌全部打完后统一进行：
+// 对手气血被打到 0 以下当场击杀——
 // 否则死亡要等下一次心跳，心跳里 wimpy 逃跑先触发，对手会「落荒而逃」
 // 跑出去回血再来，永远杀不死。
 #include <ansi.h>
@@ -96,9 +100,9 @@ int perform(object me, object target)
 			continue;
 		}
 
-		// 前四掌各打掉「当前」气血/精神的 50%，与保底 1000/2000/3000/4000
-		// 取最大值——当前值和上限一起扣（小妖一掌归零当场击杀，高血量的
-		// 按 50% 一路砍）；第五掌直接打掉 99999 点气血
+		// 前两掌各打掉「当前」气血/精神的 50%，与保底 1000/2000 取最大值
+		// ——当前值和上限一起扣；第三、四掌只打气血不打精神；第五掌直接
+		// 打掉 99999 点气血
 		old_kee = target->query("max_kee");
 		old_sen = target->query("max_sen");
 		if( i < 4 )
@@ -117,24 +121,32 @@ int perform(object me, object target)
 			if( target->query("eff_kee") > kee_max )
 				target->set("eff_kee", kee_max);
 
-			sen_cut = target->query("sen") / 2;
-			if( sen_cut < bottom ) sen_cut = bottom;
-			now_v = target->query("sen") - sen_cut;
-			if( now_v < 0 ) now_v = 0;
-			sen_max = old_sen - sen_cut;
-			if( sen_max < 1 ) sen_max = 1;
-			if( now_v > sen_max ) now_v = sen_max;
-			target->set("sen", now_v);
-			target->set("max_sen", sen_max);
-			if( target->query("eff_sen") > sen_max )
-				target->set("eff_sen", sen_max);
+			if( i < 2 )
+			{
+				sen_cut = target->query("sen") / 2;
+				if( sen_cut < bottom ) sen_cut = bottom;
+				now_v = target->query("sen") - sen_cut;
+				if( now_v < 0 ) now_v = 0;
+				sen_max = old_sen - sen_cut;
+				if( sen_max < 1 ) sen_max = 1;
+				if( now_v > sen_max ) now_v = sen_max;
+				target->set("sen", now_v);
+				target->set("max_sen", sen_max);
+				if( target->query("eff_sen") > sen_max )
+					target->set("eff_sen", sen_max);
+			}
+			else	sen_cut = 0;
 
 			// 给施展者结算：保底/五成后实际打掉多少、还剩多少
+			// （第三、四掌不打精神，只报气血）
 			tell_object(me, HIW"【五雷轰顶】第" + chinese_number(i + 1) + "掌命中："
 				+ HIR"打掉气血 " + kee_cut + "（余 " + target->query("kee")
 				+ " / " + old_kee + "）"
-				+ HIW"，精神 " + sen_cut + "（余 " + target->query("sen")
-				+ " / " + old_sen + "）\n"NOR);
+				+ (sen_cut > 0
+					? HIW"，精神 " + sen_cut + "（余 " + target->query("sen")
+					  + " / " + old_sen + "）"
+					: "")
+				+ "\n"NOR);
 		}
 		else
 		{
@@ -151,28 +163,29 @@ int perform(object me, object target)
 		// 期间妖怪心跳走不到 wimpy 逃跑分支（heart_beat 里 is_busy 直接
 		// return），想跑也跑不掉。
 		target->start_busy(i + 1);
+	}
 
-		// 气血被打到 0 及以下：对象本身没有死，真正的死亡判定要等下一次
-		// 心跳（kee<0 才昏迷）；而同一个心跳里 wimpy 逃跑检查更先执行，
-		// 气血比例归零必触发 do_flee「落荒而逃」，逃出去 heal_up 回满血又
-		// 卷土重来——不补刀的话这个对手永远杀不死。这里当场击杀：
-		// NPC 走 die()（奖励按 last_damage_from 正常结算），玩家走昏迷。
-		if( target->query("kee") <= 0 && living(target) )
+	// 气血被打到 0 及以下：对象本身没有死，真正的死亡判定要等下一次
+	// 心跳（kee<0 才昏迷）；而同一个心跳里 wimpy 逃跑检查更先执行，
+	// 气血比例归零必触发 do_flee「落荒而逃」，逃出去 heal_up 回满血又
+	// 卷土重来——不补刀的话这个对手永远杀不死。五掌全部打完后统一
+	// 击杀：五掌在同一个命令里同步执行，中间不会有心跳插进来，对手
+	// 即使中途没血也只能被 busy 锁着看完五掌。NPC 走 die()（奖励按
+	// last_damage_from 正常结算），玩家走昏迷。
+	if( target && living(target) && target->query("kee") <= 0 )
+	{
+		message_vision(
+			HIR"漫天雷劲贯体而入，$n"HIR"惨吼一声，直挺挺地倒了下去！\n"NOR,
+			me, target
+		);
+		if( userp(target) )
+			target->unconcious();
+		else
 		{
-			message_vision(
-				HIR"漫天雷劲贯体而入，$n"HIR"惨吼一声，直挺挺地倒了下去！\n"NOR,
-				me, target
-			);
-			if( userp(target) )
-				target->unconcious();
-			else
-			{
-				target->die();
-				target = 0;
-			}
-			killed = 1;
-			break;
+			target->die();
+			target = 0;
 		}
+		killed = 1;
 	}
 
 	// 收势：仿观音「慈光普渡」的低吟收功（当场击杀则不再收势）
@@ -198,15 +211,15 @@ int help(object me)
 	str = @LONG
         外功名称：五雷轰顶
         外功所属：穿云掌
-        外功效果：连发五掌
+        外功效果：连发五掌，五掌必定全部发出，中途不因对手没血而中断
                   第一掌 100% 命中，打掉对手一半气血、精神上限
-                  第二掌 98% 命中，再打掉剩余一半的气血、精神上限
-                  第三掌 95% 命中，打掉当前气血、精神上限的一半
-                  第四掌 95% 命中，打掉当前气血、精神上限的一半
-                  第五掌 95% 命中，直接打掉 99999 点气血
+                  第二掌 100% 命中，再打掉剩余一半的气血、精神上限
+                  第三掌 99% 命中，只打气血：打掉当前气血上限的一半
+                  第四掌 99% 命中，只打气血：打掉当前气血上限的一半
+                  第五掌 99% 命中，直接打掉 99999 点气血
                   每掌命中令对手 busy 1 秒
+                  五掌打完后若对手气血归零：NPC 当场击杀，玩家昏迷
                   施展期间不受对手伤害反弹
-                  只打晕，不补刀
         外功条件：
                   无（自用调试外功）
 LONG;
