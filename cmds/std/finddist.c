@@ -151,7 +151,10 @@ int main(object me, string target)
 	name = (string)ob->name() + "(" + geteuid(ob) + ")";
 	place = MISC_D->find_place(where);
 	if( steps<0 )
-		tell_object(me, HIY"千里眼掐指一算："+name+HIY"太远了，算不出步数。\n"NOR);
+		// 超出测距范围（BFS 50步/1600房）也把妖怪所在的大致位置报出来：
+		// 只回「太远了」连在哪里都不说，玩家和机器人只能瞎猜区域干转
+		tell_object(me, HIY"千里眼掐指一算："+name+HIY"太远了，算不出步数，"
+			HIY"不过大致在"+place+HIY"一带。\n"NOR);
 	else if( !compass )
 		tell_object(me, HIY"千里眼掐指一算："+name+HIY"距你 "+steps+" 步，位于"
 			+place+HIY"，就在身边。\n"NOR);
