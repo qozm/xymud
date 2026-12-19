@@ -23,6 +23,34 @@ int perform(object me, object target)
 	int bottom, kee_cut, sen_cut, now_v;
 
 	if( !target ) target = offensive_target(me);
+	// 2026-12-19：被妖怪偷袭/刚开打的瞬间经常施展失败（报「没有这种功能」）。
+	// 原因：combatd::fight() 里 NPC 掷中 guard 分支时只报
+	// 「XX正盯着你的一举一动，随时准备发动攻势」，此时 NPC 在盯人但
+	// 还没真正出手——victim->fight_ob(me) 没被调用，玩家自己的 enemy
+	// 列表是空的，offensive_target(me) 返回 0，直接走到
+	// 「你要对谁施展」失败分支；perform.c 又往下走普通外功分支，
+	// 最终报出误导性的「你所使用的外功中没有这种功能」。
+	// 作弊技能要求随时可用：自己列表里没目标时，扫一遍房间找
+	// 正在攻击我的活物，主动 fight_ob 应战（对方 kill_ob 过我，
+	// 它的列表里有我，is_fighting(me) 能找到），再继续五掌流程。
+	if( !target )
+	{
+		object ob;
+		if( environment(me) )
+			ob = first_inventory(environment(me));
+		while( ob )
+		{
+			if( ob != me && living(ob) && ob->is_character()
+			 && !ob->is_corpse() && ob->is_fighting(me) )
+			{
+				target = ob;
+				break;
+			}
+			ob = next_inventory(ob);
+		}
+		if( target )
+			me->fight_ob(target);	// 主动应战，把对方挂进自己的 enemy 列表
+	}
 	if( !target || !target->is_character()
 	 || target->is_corpse()
 	 || target == me

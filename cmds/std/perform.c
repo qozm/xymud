@@ -69,12 +69,21 @@ int main(object me, string arg)
 	if( wizardp(me) && me->query("env/test") )
         	write("tmp = "+tmp+" martial = "+martial+"\n");         
 	// 自用：五雷轰顶无视 enable 和兵器限制，直接调用穿云掌的外功文件
-	if( tmp == "wulei" && SKILL_D("chuanyun-zhang")->perform_action(me, arg) )
+	// 2026-12-19：改成 wulei 专属短路——失败时直接 return 0 把真实
+	// 原因（如「你要对谁施展」）报给玩家。原因：原来失败后继续往下走
+	// 普通外功分支，notify_fail 被「你所使用的外功中没有这种功能」
+	// 覆盖，真实失败原因被掩盖（Zssxfc 开打瞬间 guard 期无目标时
+	// 报的正是这个误导信息）。
+	if( tmp == "wulei" )
 	{
-		if( me->query_skill("chuanyun-zhang") > 0
-		 && random(120) < (int)me->query_skill("chuanyun-zhang") )
-			me->improve_skill("chuanyun-zhang", 1, 1);
-		return 1;
+		if( SKILL_D("chuanyun-zhang")->perform_action(me, arg) )
+		{
+			if( me->query_skill("chuanyun-zhang") > 0
+			 && random(120) < (int)me->query_skill("chuanyun-zhang") )
+				me->improve_skill("chuanyun-zhang", 1, 1);
+			return 1;
+		}
+		return 0;
 	}
 	if( me->query("new_pfm/"+tmp) && me->query("new_pfm/"+tmp)==martial 
   	&& ("/cmds/usr/zzperform.c")->check_pfm(me) )
