@@ -57,8 +57,10 @@ int main(object me, string target)
 	env = environment(me);
 	if( !env ) return 0;
 	// 战斗中/busy 也可用：测距是纯字符串 BFS，不加载房间、不占战斗回合
-	if( env->query("no_fight") || env->query("no_magic") )
-		return notify_fail("安全区内不能用天眼通。\n");
+	// 2026-12-19：安全区也不再拒绝。天眼通测距只是读地图算步数，不施法、
+	// 不耗蓝、不产生战斗效果；机器人常驻南城客栈补给，安全区拒绝会让它在
+	// 「走一步→finddist→再走一步」的逼近状态机里每秒重发同一条命令，
+	// 触发卡住检测反复 look/hp 重置。全民开放就彻底取消场景门槛。
 	if( !target ) return notify_fail("你想测谁的距离？\n");
 	// 全民开放：不设等级门槛、不耗法力、无冷却，随时可用
 	message_vision(HIY"$N"HIY"口中念了几句咒文，眼中突然精光一闪，大喝一声“千里眼何在！”\n"NOR, me);
