@@ -58,13 +58,14 @@ int perform(object me, object target)
 		return notify_fail("你要对谁施展「五雷轰顶」？\n");
 
 	// 2026-12-19：白雷主题重做。原因：白色文字的武功看起来最厉害，
-	// 以 HIW 亮白为主，WHT 暗白做描述，掌名用白底徽章(HBWHT)突出，
-	// 第五掌(灭世雷)加闪烁(FLA)，收招/KO 全白
-	msg = HIW"\n"
+	// 以白色为主；13:01 反馈全粗体太满，改为普通白(WHT)做描述文字，
+	// 只有重点用粗体亮白(HIW)：真言/掌名徽章(HBWHT)/命中要点/
+	// 伤害数字/打晕瞬间；第五掌(灭世雷)名号与天雷灭世加闪烁(FLA)
+	msg = WHT"\n"
 		"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"NOR
-		+ HIW"$N"HIW"垂眉凝神，掌心白雷盘绕成轮，低诵真言："HIW"「雷部诸神，听我号令」"HIW"！\n"NOR
-		+ HIW"$N"HIW"双掌一翻，漫天雷云倏然压顶，沉声喝道："HBWHT" 五 雷 轰 顶 "NOR HIW"！\n"NOR
-		+ HIW"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"NOR;
+		+ WHT"$N"WHT"垂眉凝神，掌心白雷盘绕成轮，低诵真言："HIW"「雷部诸神，听我号令」"WHT"！\n"NOR
+		+ WHT"$N"WHT"双掌一翻，漫天雷云倏然压顶，沉声喝道："HBWHT" 五 雷 轰 顶 "NOR WHT"！\n"NOR
+		+ WHT"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"NOR;
 	message_vision(msg, me);
 
 	// 作弊用：命中率无视等级压制和闪避（各掌不同，循环里按掌设置）
@@ -84,34 +85,34 @@ int perform(object me, object target)
 		switch(i)
 		{
 		case 0:
-			msg = HIW"$N"HIW"袍袖一展，朗声念道："HIW"「大威天龙，万邪俯首！」\n"NOR
-				+ HIW"══════════" HBWHT" 第一掌 · 大威天龙 "NOR HIW"══════════\n"NOR
-				+ HIW"$N"HIW"第一掌"WHT"拍出，金光掌影挟着滚滚雷音直取"HIW"$n"WHT"的"HIW"$l"WHT"！\n"NOR;
-			hit_msg = HIW"雷光炸裂，"HIW"$n"HIW"被雷劲震得气血翻腾，闷哼一声！\n"NOR;
+			msg = WHT"$N"WHT"袍袖一展，朗声念道："HIW"「大威天龙，万邪俯首！」\n"NOR
+				+ WHT"══════════" HBWHT" 第一掌 · 大威天龙 "NOR WHT"══════════\n"NOR
+				+ WHT"$N"WHT"第一掌拍出，金光掌影挟着滚滚雷音直取$n的$l！\n"NOR;
+			hit_msg = HIW"雷光炸裂！"NOR WHT"$n被雷劲震得气血翻腾，闷哼一声！\n"NOR;
 			break;
 		case 1:
-			msg = HIW"$N"HIW"掐诀中线，疾喝："HIW"「大雷法咒，逐影追风！」\n"NOR
-				+ HIW"══════════" HBWHT" 第二掌 · 大雷法咒 "NOR HIW"══════════\n"NOR
-				+ HIW"$N"HIW"第二掌"WHT"推出，掌风如电，千百道白雷齐取"HIW"$n"WHT"的"HIW"$l"WHT"！\n"NOR;
-			hit_msg = HIW"电蛇缠体，"HIW"$n"HIW"浑身麻痹，骨节噼啪作响！\n"NOR;
+			msg = WHT"$N"WHT"掐诀中线，疾喝："HIW"「大雷法咒，逐影追风！」\n"NOR
+				+ WHT"══════════" HBWHT" 第二掌 · 大雷法咒 "NOR WHT"══════════\n"NOR
+				+ WHT"$N"WHT"第二掌推出，掌风如电，千百道白雷齐取$n的$l！\n"NOR;
+			hit_msg = HIW"电蛇缠体！"NOR WHT"$n浑身麻痹，骨节噼啪作响！\n"NOR;
 			break;
 		case 2:
-			msg = HIW"$N"HIW"掌心翻转，白雾升腾，诵道："HIW"「般若诸佛，雷音灌顶！」\n"NOR
-				+ HIW"══════════" HBWHT" 第三掌 · 般若诸佛 "NOR HIW"══════════\n"NOR
-				+ HIW"$N"HIW"第三掌"WHT"拍落，一道天雷自云中垂落，狠狠轰向"HIW"$n"WHT"的"HIW"$l"WHT"！\n"NOR;
-			hit_msg = HIW"白雷贯顶，"HIW"$n"HIW"头顶青烟直冒，摇摇欲坠！\n"NOR;
+			msg = WHT"$N"WHT"掌心翻转，白雾升腾，诵道："HIW"「般若诸佛，雷音灌顶！」\n"NOR
+				+ WHT"══════════" HBWHT" 第三掌 · 般若诸佛 "NOR WHT"══════════\n"NOR
+				+ WHT"$N"WHT"第三掌拍落，一道天雷自云中垂落，狠狠轰向$n的$l！\n"NOR;
+			hit_msg = HIW"白雷贯顶！"NOR WHT"$n头顶青烟直冒，摇摇欲坠！\n"NOR;
 			break;
 		case 3:
-			msg = HIW"$N"HIW"双目精光爆射，厉声喝道："HIW"「般若巴嘛空，裂地惊天！」\n"NOR
-				+ HIW"══════════" HBWHT" 第四掌 · 般若巴嘛空 "NOR HIW"══════════\n"NOR
-				+ HIW"$N"HIW"第四掌"WHT"拍出，白雷如柱透体而入，直震"HIW"$n"WHT"的"HIW"$l"WHT"！\n"NOR;
-			hit_msg = HIW"雷劲透体，"HIW"$n"HIW"闷哼着连退数步，嘴角渗血！\n"NOR;
+			msg = WHT"$N"WHT"双目精光爆射，厉声喝道："HIW"「般若巴嘛空，裂地惊天！」\n"NOR
+				+ WHT"══════════" HBWHT" 第四掌 · 般若巴嘛空 "NOR WHT"══════════\n"NOR
+				+ WHT"$N"WHT"第四掌拍出，白雷如柱透体而入，直震$n的$l！\n"NOR;
+			hit_msg = HIW"雷劲透体！"NOR WHT"$n闷哼着连退数步，嘴角渗血！\n"NOR;
 			break;
 		default:
-			msg = HIW"$N"HIW"双手合十，缓缓举过头顶，天地雷云尽数收拢于掌心，大喝一声："HIW"「菠萝菠萝蜜！」\n"NOR
-				+ HIW"══════════" FLA HBWHT" 第五掌 · 菠萝菠萝蜜 "NOR HIW"══════════\n"NOR
-				+ HIW"$N"HIW"第五掌"WHT"拍落，五道天雷齐落，齐齐轰在"HIW"$n"WHT"的"HIW"$l"WHT"！\n"NOR;
-			hit_msg = FLA HIW"天雷灭世！"NOR HIW"$n"HIW"整个人被轰得倒飞出去，重重砸落！\n"NOR;
+			msg = WHT"$N"WHT"双手合十，缓缓举过头顶，天地雷云尽数收拢于掌心，大喝一声："HIW"「菠萝菠萝蜜！」\n"NOR
+				+ WHT"══════════" FLA HBWHT" 第五掌 · 菠萝菠萝蜜 "NOR WHT"══════════\n"NOR
+				+ WHT"$N"WHT"第五掌拍落，五道天雷齐落，齐齐轰在$n的$l！\n"NOR;
+			hit_msg = FLA HIW"天雷灭世！"NOR WHT"$n整个人被轰得倒飞出去，重重砸落！\n"NOR;
 			break;
 		}
 
@@ -172,13 +173,13 @@ int perform(object me, object target)
 			else	sen_cut = 0;
 
 			// 给施展者结算：保底/五成后实际打掉多少、还剩多少
-			// （第三、四掌不打精神，只报气血）；白色结算，数字高亮
-			tell_object(me, HIW"【五雷轰顶】第" + chinese_number(i + 1) + "掌命中："
-				+ HIW"打掉气血 " + kee_cut + "（余 " + target->query("kee")
-				+ " / " + old_kee + "）"
+			// （第三、四掌不打精神，只报气血）；标题与数字粗体，描述普通白
+			tell_object(me, HIW"【五雷轰顶】第" + chinese_number(i + 1) + "掌命中："NOR
+				+ WHT"打掉气血 " + HIW + kee_cut + "（余 " + target->query("kee")
+				+ " / " + old_kee + "）" + NOR
 				+ (sen_cut > 0
-					? HIW"，精神 " + sen_cut + "（余 " + target->query("sen")
-					  + " / " + old_sen + "）"
+					? WHT"，精神 " + HIW + sen_cut + "（余 " + target->query("sen")
+					  + " / " + old_sen + "）" + NOR
 					: "")
 				+ "\n"NOR);
 		}
@@ -187,8 +188,9 @@ int perform(object me, object target)
 			// 第五掌：直接打掉 99999 点气血
 			target->receive_damage("kee", 99999, me);
 			tell_object(me, FLA HIW"【五雷轰顶】第五掌命中："NOR
-				+ HIW"直伤 " + damage + " + " + 99999 + " 点气血"
-				+ HIW"（剩余 " + target->query("kee") + " / " + old_kee + "）\n"NOR);
+				+ WHT"直伤 " + HIW + damage + " + " + 99999 + " 点气血"NOR
+				+ WHT"（剩余 " + HIW + target->query("kee") + " / " + old_kee
+				+ "）\n"NOR);
 		}
 
 		// 每掌让对手 busy 无法还手。注意 start_busy 是覆盖不是累加
@@ -218,7 +220,7 @@ int perform(object me, object target)
 	{
 		int con, t;
 		message_vision(
-			HIW"漫天白雷贯体而入，"FLA"$n"NOR HIW"惨吼一声，双目翻白，一头栽倒昏了过去！"NOR"\n"NOR,
+			HIW"漫天白雷贯体而入，"NOR WHT"$n"WHT"惨吼一声，双目翻白，一头栽倒昏了过去！\n"NOR,
 			me, target
 		);
 		if( userp(target) )
@@ -241,10 +243,10 @@ int perform(object me, object target)
 		}
 	}
 
-	// 收势：白雷渐息，余韵收功
+	// 收势：白雷渐息，余韵收功（描述普通白，掌名徽章粗体）
 	message_vision("\n", me);
 	message_vision(
-		HIW"$N"HIW"低吟一声「阿弥陀佛」，掌心白雷渐息，"HBWHT" 五雷轰顶 "NOR HIW"五式已毕。\n"NOR,
+		WHT"$N"WHT"低吟一声「阿弥陀佛」，掌心白雷渐息，"HBWHT" 五雷轰顶 "NOR WHT"五式已毕。\n"NOR,
 		me
 	);
 
