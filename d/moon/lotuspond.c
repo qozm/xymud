@@ -69,7 +69,11 @@ int do_cai(string arg)
 		return notify_fail("你突然意识到采莲不免有失英雄本色，不禁又把手缩了回来\n");	
 	skills = me->query_skills();
 	if( !skills || !mapp(skills) || undefinedp(skills["moondance"]) )
-		 me->improve_skill("moondance", 40-me->query("str"));
+	{
+		 // 力气大于40时这里是负数，会把 moondance 的熟练潜能扣没，夹到 0
+		 if( 40-(int)me->query("str") > 0 )
+		 	me->improve_skill("moondance", 40-me->query("str"));
+	}
 	else
 	{
 		lvl = skills["moondance"];

@@ -49,8 +49,13 @@ int do_climb(string arg)
   	if( (int)me->query_skill("dodge", 1)<40 && (int)me->query_skill("moondance", 1) < 80)
         {
 		message_vision("$N小心翼翼的往上爬了一点，觉得头晕眼花，就赶紧爬了下来．\n", me);
-          	me->improve_skill("dodge", 40-me->query("str"));
-          	tell_object(me, "你领悟出一些基本轻功方面的窍门。\n");
+          	// 力气大于40时这个领悟值是负的，直接喂给 improve_skill 会把
+          	// dodge 的熟练潜能扣成负数，练级全被吞掉，所以夹到 0
+          	if( (int)(40-me->query("str")) > 0 )
+          	{
+	          	me->improve_skill("dodge", 40-me->query("str"));
+          		tell_object(me, "你领悟出一些基本轻功方面的窍门。\n");
+          	}
         }
       	else
         {
