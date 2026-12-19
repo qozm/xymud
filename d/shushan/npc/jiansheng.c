@@ -29,6 +29,8 @@ void create()
         set_skill("unarmed", 1700);
 	set_skill("yujianshu", 1700);
         set_skill("tianshi-fufa",1700);
+        // 2026-12-19：补上借风神通，和道臻一致，125 级以后换师父也能继续学。
+        set_skill("jiefeng", 1700);
         map_skill("spells", "tianshi-fufa");
         map_skill("dodge", "zuixian-wangyue");
         map_skill("force", "xianfeng-yunti");

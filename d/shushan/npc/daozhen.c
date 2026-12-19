@@ -25,6 +25,10 @@ void create()
         set_skill("unarmed", 1200);
 	set_skill("yujianshu", 1200);
         set_skill("tianshi-fufa",1200);
+        // 2026-12-19：补上借风神通。原来只有常微一辈会教，96 级换师父到道臻后
+        // 就没人能教，机器人 learned 列表里 jiefeng 一直卡在 201 级。
+        // 长老本来就比弟子懂得多，补上不破坏门派设定。
+        set_skill("jiefeng", 1200);
         map_skill("spells", "tianshi-fufa");
         map_skill("dodge", "zuixian-wangyue");
         map_skill("force", "xianfeng-yunti");
