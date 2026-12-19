@@ -594,15 +594,15 @@ mixed add(string prop, mixed data)
 			case "potential" :
 				if( (int)data>0 )
 				{
-					// 潜能上限在原基础上再 ×10（level*5000*100 → *1000）：
+					// 潜能上限累计放宽 100 倍（level*5000*100 → *10000）：
 					// 道行/潜能上限都被等级限制住了，玩家要求放宽十倍
-					if( ((int)this_object()->query("potential")-(int)this_object()->query("learned_points")+(int)data)>=this_object()->query_level()*5000*1000 )
+					if( ((int)this_object()->query("potential")-(int)this_object()->query("learned_points")+(int)data)>=this_object()->query_level()*5000*10000 )
 					{
-						n = this_object()->query_level()*5000*1000+(int)this_object()->query("learned_points");
+						n = this_object()->query_level()*5000*10000+(int)this_object()->query("learned_points");
 						this_object()->set("potential",n);
                                                 if( time()>this_object()->query("channel/last_warr")+600 )
                                                 {
-                                                        tell_object(this_object(),HIY"【系统】你的人物等级只支持"HIR+this_object()->query_level()*5000*1000+HIY"潜能，赶紧去完成任务升级吧。\n"NOR);
+                                                        tell_object(this_object(),HIY"【系统】你的人物等级只支持"HIR+this_object()->query_level()*5000*10000+HIY"潜能，赶紧去完成任务升级吧。\n"NOR);
                                                         this_object()->set("channel/last_warr",time());
                                                 }
 						return 0;
@@ -648,11 +648,10 @@ mixed add(string prop, mixed data)
 			case "daoxing" :
 				if( (int)data>0 )
 				{
-					// 玩家道行进账钳制 = query_max_daoxing() × 1000：
-					// 原 ×100 基础上再 ×10（用户要求上限放宽十倍）。
+					// 玩家道行进账钳制 = query_max_daoxing() × 10000（累计放宽 100 倍）。
 					// 注意不能改 query_max_daoxing() 本身——任务妖的道行强度
 					// 也按它生成，全局放宽会把妖变强。
-					max = this_object()->query_max_daoxing() * 1000;
+					max = this_object()->query_max_daoxing() * 10000;
 					if( this_object()->query("daoxing")>=max )
 					{
 						this_object()->set("daoxing",max);
