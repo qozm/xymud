@@ -71,11 +71,7 @@ string fly_place(object me,string arg)
 		case "putuo"	: return "/d/nanhai/gate";
 		case "changan"	: return "/d/city/center";
 		case "luoyang"	: return "/d/luoyang/center";
-		case "sky"	: 
-			// 天宫对低等级弟子也开放：6 级即可腾云上南天门
-			if( me->query_level()<6 )
-				return "";
-			return "/d/dntg/sky/nantian";
+		case "sky"	: return "/d/dntg/sky/nantian";
 		case "wuzhuang"	: return "/d/qujing/wuzhuang/gate";
 		case "meishan"	: return "/d/meishan/erlangwai";
 		case "baihuagu" : return "/d/baihuagu/huahai";
@@ -147,7 +143,7 @@ string fly_place(object me,string arg)
 int main(object me, string arg)
 {
         string loc;
-        int mana_cost,p;
+        int p;
         object fabao, ridee;
         string ridemsg;
         string family;
@@ -158,25 +154,16 @@ int main(object me, string arg)
                 return notify_fail("你正在战斗，飞不开。\n");
         if( me->is_busy() || me->query_temp("pending/exercising"))
                 return notify_fail("你正忙着呢，没工夫腾云驾雾。\n");
-        if( !wizardp(me) && !environment(me)->query("outdoors") )
-                return notify_fail("周围没有一片云，没办法腾云驾雾。\n");
         if( me->is_ghost() )
                 return notify_fail("做了鬼了，就老实点吧！\n");
         if( environment(me)->query("short") == HIR"CS休息室"NOR )
          return notify_fail("你还是先呆着吧\n");
         if( !arg )
                 return notify_fail("你要飞到哪里去？\n");
-        if( !valid_move(me) ) 
+        if( !valid_move(me) )
             return notify_fail("你被定住了，哪里飞得起来！\n");
-        if( (int)me->query("sen") * 100 / (int)me->query_maxsen() < 50 )
-                return notify_fail("你现在头脑不太清醒，当心掉下来摔死。\n");
-        if( (int)me->query("kee") * 100 / (int)me->query_maxkee() < 50 )
-                return notify_fail("你想飞起来，可是体力似乎有点不支。\n");
-	if( (int)me->query("mana") < 50 )
-        {
-                message_vision(HIY"$N"HIY"奋力望上一跳，似乎想飞起来。结果离地不到三尺就一个倒栽葱摔了下来。\n"NOR, me);
-                return notify_fail("你目前法力不够充盈。\n");
-        }
+        // 西游世界腾云驾雾是基本技能：不看法力/精神/气血，不限境界，
+        // 室内室外都能飞，普通人张口就来，零消耗。
         loc = fly_place(me,arg);
 	if( me->query_temp("shushan_fly") 
 	 && me->query("family/family_name")=="蜀山派" )
@@ -217,22 +204,18 @@ int main(object me, string arg)
         	{
         		write("你在天上转了半天也不知该往那边飞。。。\n");
                 	message_vision("\n"HIC"$N失望地驾驭着"+query_fabao_name(fabao)+HIC"从半空跳了下来！\n"NOR, me);
-                	me->add("mana",-20);
                 	return 1;
 		}
-		if(MISC_D->random_capture(me,0,1)) 
+		if(MISC_D->random_capture(me,0,1))
 			return 1;
 		me->move(loc);
 		if( !stringp(msg=fabao->query("fabao/fly_msg2"))
 		  || strlen(msg)<2 )
 			msg = HIC"\n一道霞光从半空落将下来，待到霞光散去，$N"HIC"从中显出了身影。\n\n"NOR;
-		msg = replace_string(msg,"$n",query_fabao_name(fabao));		
-		message_vision(msg,me);	
-		me->add("mana",-50);
-		return 1;	
+		msg = replace_string(msg,"$n",query_fabao_name(fabao));
+		message_vision(msg,me);
+		return 1;
 	}
-	else if( me->query_level()<6 && !wizardp(me) )	 
-		return notify_fail("你境界不够，还不能肉身飞行，还是依赖法宝吧。\n");
         //end
 	family = me->query("family/family_name");
 	switch( family )
@@ -255,8 +238,7 @@ int main(object me, string arg)
 //        	case "火系魔法教派"     : message_vision(fly_up_msg[15], me);break;
         	default                 : message_vision(fly_up_msg[16], me);break;
         }
-        mana_cost = 50;
-        me->add("mana", -mana_cost);
+        // 腾云驾雾零消耗：西游世界人人会飞，不扣法力
         if( !loc || loc=="" )
         {
         	write("你在天上转了半天也不知该往那边飞。。。\n");
@@ -305,7 +287,7 @@ int help(object me)
         write(@HELP
 指令格式 : fly|fei [目的地]
 
-当你的道行和法力高强时，你可以腾云驾雾。
+腾云驾雾是西游世界人人都会的基本技能，不限境界、不耗法力，张口就来。
 
 目前你可以飞到的地方：
 changan         ->长安城                 kaifeng        ->开封城

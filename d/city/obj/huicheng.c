@@ -43,13 +43,10 @@ if( where->query("no_magic") || where->query("no_huicheng") )
         return notify_fail("这里不能祭回城符。\n");
 if(me->query_temp("in_tiaozhan"))
         return notify_fail("你还在挑战中，怎么能离开呢？\n");
-if( (int)me->query("mana") < 100 )
-        return notify_fail("你的法力不能控制回城符。\n");
-if( (int)me->query("sen") < 100 )
-        return notify_fail("你的精神不足，很难驾驭回城符。\n");
 message_vision(HIC"\n$N大喊一声“走”，手一挥，祭出了一张回城符。。。\n"NOR, me);
 message_vision(HIC"只见风沙乍起，$N化做一阵狂风,呼啸而去。\n"NOR, me);
-me->set("mana",0);
+	// 回城符零消耗：不再抽干法力
+
 me->start_busy(2+random(2));
 me->move("/d/city/kezhan",1);
 message("vision", HIC"一阵飞沙走石过后，"+me->name()+"的身影突然出现在你面前。\n"NOR,environment(me), me);
