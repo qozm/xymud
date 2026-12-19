@@ -71,10 +71,10 @@ void finish(object me, int pot_gain)
     		return;
 	message_vision(HIY "$N缓缓睁开眼睛，长舒一口气站了起来。\n" NOR, me);
 	if( wizardp(me) )
-		tell_object(me,"人物最大支持道行为"+(me->query_max_daoxing()*100)+"\n");
-	// 与 obj/user.c 的进账钳制保持一致（上限放宽 100 倍），不然旧上限以上
+		tell_object(me,"人物最大支持道行为"+(me->query_max_daoxing()*1000)+"\n");
+	// 与 obj/user.c 的进账钳制保持一致（上限在原基础上再 ×10，与 obj/user.c 钳制系数一致），不然旧上限以上
 	// 修炼会一直提示「境界不够」，其实道行照加
-	if( me->query("daoxing")>=me->query_max_daoxing()*100 )
+	if( me->query("daoxing")>=me->query_max_daoxing()*1000 )
 		tell_object(me, HIC "你虽有领悟，怎奈境界不够，无法深刻领会其间的奥妙。\n"NOR);
 	else	tell_object(me, HIC "你的道行增加了" + COMBAT_D->chinese_daoxing(pot_gain) + "。\n" NOR);
 	me->add("daoxing", pot_gain);

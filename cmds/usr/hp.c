@@ -77,7 +77,7 @@ int main(object me, string arg)
         if( p>100 ) p = 100;	
         
 printf(NOR WHT"  〖 经验 〗%s%18-d%3d%%"NOR CYN"┃\n"HIG,HIY,(int)ob->query("combat_exp")>0?(int)ob->query("combat_exp"):1,p);
-printf(NOR CYN"┃"NOR WHT"〖 潜能 〗%s%10-d/%10-d "NOR,HIG,(int)ob->query("potential")-(int)ob->query("learned_points"),ob->query_level()*5000*100);
+printf(NOR CYN"┃"NOR WHT"〖 潜能 〗%s%10-d/%10-d "NOR,HIG,(int)ob->query("potential")-(int)ob->query("learned_points"),ob->query_level()*5000*1000);
 printf(NOR WHT"  〖 杀气 〗%s%20-d "NOR CYN" ┃\n"HIG,HIR,(int)ob->query("bellicosity"));
 printf(NOR CYN"┃"NOR WHT"〖 活力 〗%s%7-d/%8-d%s[%3d%%]"NOR,status_color(my["gin"],ob->query_maxgin()),my["gin"],ob->query_maxgin(),status_color(ob->query_maxgin(),ob->query_maxgin()),ob->query_maxgin()*100/ob->query_maxgin());
 printf(NOR WHT"  〖 境界 〗%s%20-s "NOR CYN" ┃\n"HIG,HIR,ob->level_name(1));
