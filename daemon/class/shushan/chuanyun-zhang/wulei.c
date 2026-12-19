@@ -57,9 +57,14 @@ int perform(object me, object target)
 	 || !me->is_fighting(target) )
 		return notify_fail("你要对谁施展「五雷轰顶」？\n");
 
-	// 仿南海普陀「慈光普渡」的展现方式：先念真言，再逐式报幕，每式一色
-	msg = HIG"\n"HIG"$N"HIG"垂眉凝神，掌心"HIM"紫电"HIG"盘绕如印，低诵真言："HIC"「雷部诸神，听我号令」"HIG"！\n"NOR
-		+ HIW"$N"HIW"双掌一翻，漫天雷云倏然压顶，沉声喝道："HIY"「五雷轰顶」"HIM"！\n"NOR;
+	// 2026-12-19：白雷主题重做。原因：白色文字的武功看起来最厉害，
+	// 以 HIW 亮白为主，WHT 暗白做描述，掌名用白底徽章(HBWHT)突出，
+	// 第五掌(灭世雷)加闪烁(FLA)，收招/KO 全白
+	msg = HIW"\n"
+		"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"NOR
+		+ HIW"$N"HIW"垂眉凝神，掌心白雷盘绕成轮，低诵真言："HIW"「雷部诸神，听我号令」"HIW"！\n"NOR
+		+ HIW"$N"HIW"双掌一翻，漫天雷云倏然压顶，沉声喝道："HBWHT" 五 雷 轰 顶 "NOR HIW"！\n"NOR
+		+ HIW"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"NOR;
 	message_vision(msg, me);
 
 	// 作弊用：命中率无视等级压制和闪避（各掌不同，循环里按掌设置）
@@ -79,34 +84,34 @@ int perform(object me, object target)
 		switch(i)
 		{
 		case 0:
-			msg = HIG"$N"HIG"袍袖一展，朗声念道："HIY"「大威天龙，万邪俯首！」\n"NOR
-				+ HIG"------"HIY"大威天龙"HIG"------\n"NOR
-				+ HIG"$N"HIG"第一掌"HIY"「大威天龙」"HIG"，金光掌影挟着滚滚雷音拍向$n"HIG"的$l！\n"NOR;
-			hit_msg = HIY"雷光炸裂，"HIW"$n"HIY"被雷劲震得气血翻腾，闷哼一声！\n"NOR;
+			msg = HIW"$N"HIW"袍袖一展，朗声念道："HIW"「大威天龙，万邪俯首！」\n"NOR
+				+ HIW"══════════" HBWHT" 第一掌 · 大威天龙 "NOR HIW"══════════\n"NOR
+				+ HIW"$N"HIW"第一掌"WHT"拍出，金光掌影挟着滚滚雷音直取"HIW"$n"WHT"的"HIW"$l"WHT"！\n"NOR;
+			hit_msg = HIW"雷光炸裂，"HIW"$n"HIW"被雷劲震得气血翻腾，闷哼一声！\n"NOR;
 			break;
 		case 1:
-			msg = HIC"$N"HIC"掐诀中线，疾喝："HIW"「大雷法咒，逐影追风！」\n"NOR
-				+ HIC"------"HIW"大雷法咒"HIC"------\n"NOR
-				+ HIC"$N"HIC"第二掌"HIW"「大雷法咒」"HIC"，掌风如电，千百道细雷直取$n"HIC"的$l！\n"NOR;
-			hit_msg = HIW"电蛇缠体，"HIC"$n"HIC"浑身麻痹，骨节噼啪作响！\n"NOR;
+			msg = HIW"$N"HIW"掐诀中线，疾喝："HIW"「大雷法咒，逐影追风！」\n"NOR
+				+ HIW"══════════" HBWHT" 第二掌 · 大雷法咒 "NOR HIW"══════════\n"NOR
+				+ HIW"$N"HIW"第二掌"WHT"推出，掌风如电，千百道白雷齐取"HIW"$n"WHT"的"HIW"$l"WHT"！\n"NOR;
+			hit_msg = HIW"电蛇缠体，"HIW"$n"HIW"浑身麻痹，骨节噼啪作响！\n"NOR;
 			break;
 		case 2:
-			msg = HIM"$N"HIM"掌心翻转，紫雾升腾，诵道："HIC"「般若诸佛，雷音灌顶！」\n"NOR
-				+ HIM"------"HIC"般若诸佛"HIM"------\n"NOR
-				+ HIM"$N"HIM"第三掌"HIC"「般若诸佛」"HIM"，一道紫雷自云中垂落，狠狠轰向$n"HIM"的$l！\n"NOR;
-			hit_msg = HIM"紫雷贯顶，"HIC"$n"HIM"头顶青烟直冒，摇摇欲坠！\n"NOR;
+			msg = HIW"$N"HIW"掌心翻转，白雾升腾，诵道："HIW"「般若诸佛，雷音灌顶！」\n"NOR
+				+ HIW"══════════" HBWHT" 第三掌 · 般若诸佛 "NOR HIW"══════════\n"NOR
+				+ HIW"$N"HIW"第三掌"WHT"拍落，一道天雷自云中垂落，狠狠轰向"HIW"$n"WHT"的"HIW"$l"WHT"！\n"NOR;
+			hit_msg = HIW"白雷贯顶，"HIW"$n"HIW"头顶青烟直冒，摇摇欲坠！\n"NOR;
 			break;
 		case 3:
-			msg = HIR"$N"HIR"双目精光爆射，厉声喝道："HIW"「般若巴嘛空，裂地惊天！」\n"NOR
-				+ HIR"------"HIM"般若巴嘛空"HIR"------\n"NOR
-				+ HIR"$N"HIR"第四掌"HIM"「般若巴嘛空」"HIR"，血色雷柱透体而入，直震$n"HIR"的$l！\n"NOR;
-			hit_msg = HIR"血雷透体，"HIM"$n"HIR"闷哼着连退数步，嘴角渗血！\n"NOR;
+			msg = HIW"$N"HIW"双目精光爆射，厉声喝道："HIW"「般若巴嘛空，裂地惊天！」\n"NOR
+				+ HIW"══════════" HBWHT" 第四掌 · 般若巴嘛空 "NOR HIW"══════════\n"NOR
+				+ HIW"$N"HIW"第四掌"WHT"拍出，白雷如柱透体而入，直震"HIW"$n"WHT"的"HIW"$l"WHT"！\n"NOR;
+			hit_msg = HIW"雷劲透体，"HIW"$n"HIW"闷哼着连退数步，嘴角渗血！\n"NOR;
 			break;
 		default:
-			msg = HIY"$N"HIY"双手合十，缓缓举过头顶，天地雷云尽数收拢于掌心，大喝一声："HIR"「菠萝菠萝蜜！」\n"NOR
-				+ HIY"------"HIR"菠萝菠萝蜜"HIY"------\n"NOR
-				+ HIY"$N"HIY"第五掌"HIR"「菠萝菠萝蜜」"HIY"，五道天雷齐落，齐齐轰在$n"HIY"的$l！\n"NOR;
-			hit_msg = HIR"天雷灭世，"HIY"$n"HIR"整个人被轰得倒飞出去，重重砸落！\n"NOR;
+			msg = HIW"$N"HIW"双手合十，缓缓举过头顶，天地雷云尽数收拢于掌心，大喝一声："HIW"「菠萝菠萝蜜！」\n"NOR
+				+ HIW"══════════" FLA HBWHT" 第五掌 · 菠萝菠萝蜜 "NOR HIW"══════════\n"NOR
+				+ HIW"$N"HIW"第五掌"WHT"拍落，五道天雷齐落，齐齐轰在"HIW"$n"WHT"的"HIW"$l"WHT"！\n"NOR;
+			hit_msg = FLA HIW"天雷灭世！"NOR HIW"$n"HIW"整个人被轰得倒飞出去，重重砸落！\n"NOR;
 			break;
 		}
 
@@ -123,7 +128,7 @@ int perform(object me, object target)
 		if( damage <= 0 )
 		{
 			message_vision(
-				CYN"$n"CYN"身形急闪，雷光擦着$p"CYN"的身子掠过，堪堪避开了这一掌！\n"NOR,
+				WHT"$n"WHT"身形急闪，白雷擦着$p"WHT"的身子掠过，堪堪避开了这一掌！\n"NOR,
 				me, target
 			);
 			continue;
@@ -167,9 +172,9 @@ int perform(object me, object target)
 			else	sen_cut = 0;
 
 			// 给施展者结算：保底/五成后实际打掉多少、还剩多少
-			// （第三、四掌不打精神，只报气血）
+			// （第三、四掌不打精神，只报气血）；白色结算，数字高亮
 			tell_object(me, HIW"【五雷轰顶】第" + chinese_number(i + 1) + "掌命中："
-				+ HIR"打掉气血 " + kee_cut + "（余 " + target->query("kee")
+				+ HIW"打掉气血 " + kee_cut + "（余 " + target->query("kee")
 				+ " / " + old_kee + "）"
 				+ (sen_cut > 0
 					? HIW"，精神 " + sen_cut + "（余 " + target->query("sen")
@@ -181,8 +186,8 @@ int perform(object me, object target)
 		{
 			// 第五掌：直接打掉 99999 点气血
 			target->receive_damage("kee", 99999, me);
-			tell_object(me, HIW"【五雷轰顶】第五掌命中："
-				+ HIR"直伤 " + damage + " + 99999 点气血"
+			tell_object(me, FLA HIW"【五雷轰顶】第五掌命中："NOR
+				+ HIW"直伤 " + damage + " + " + 99999 + " 点气血"
 				+ HIW"（剩余 " + target->query("kee") + " / " + old_kee + "）\n"NOR);
 		}
 
@@ -213,7 +218,7 @@ int perform(object me, object target)
 	{
 		int con, t;
 		message_vision(
-			HIR"漫天雷劲贯体而入，$n"HIR"惨吼一声，双目翻白，一头栽倒昏了过去！\n"NOR,
+			HIW"漫天白雷贯体而入，"FLA"$n"NOR HIW"惨吼一声，双目翻白，一头栽倒昏了过去！"NOR"\n"NOR,
 			me, target
 		);
 		if( userp(target) )
@@ -236,10 +241,10 @@ int perform(object me, object target)
 		}
 	}
 
-	// 收势：仿观音「慈光普渡」的低吟收功
+	// 收势：白雷渐息，余韵收功
 	message_vision("\n", me);
 	message_vision(
-		HIW"$N"HIW"低吟一声「阿弥陀佛」，掌心紫雷渐息，"HIM"「五雷轰顶」"HIW"五式已毕。\n"NOR,
+		HIW"$N"HIW"低吟一声「阿弥陀佛」，掌心白雷渐息，"HBWHT" 五雷轰顶 "NOR HIW"五式已毕。\n"NOR,
 		me
 	);
 
