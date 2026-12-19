@@ -591,8 +591,12 @@ mixed add(string prop, mixed data)
 		}
 		switch(prop)
 		{
-			// potential：潜能上限钳制已彻底取消——学技能消耗多少就有多少，
-			// 不再按等级封顶，面板也不再显示上限值。
+			// 2026-12-19：潜能进账钳制彻底删除。
+			// 原因：潜能上限被等级限制（level*5000*100），玩家觉得涨不动；
+			// 先后放宽 ×10（→*1000）、再 ×10（→*10000）仍嫌不够，
+			// 最终按玩家要求整个取消钳制——学技能消耗多少就有多少，
+			// 潜能随任务奖励自由增长，不再按等级封顶。
+			// hp.c 面板也同步不再显示上限值。21 亿溢出保护保留。
 			case "combat_exp" :
 				if( (int)data>0 )
 				{
@@ -632,9 +636,12 @@ mixed add(string prop, mixed data)
 			case "daoxing" :
 				if( (int)data>0 )
 				{
-					// 玩家道行进账钳制 = query_max_daoxing() × 10000（累计放宽 100 倍）。
+					// 2026-12-19：玩家道行进账钳制 = query_max_daoxing() × 10000。
+					// 原因：道行上限被等级限制（query_max_daoxing 按等级分档），
+					// 玩家要求在原 ×100 基础上放宽，先 ×10（×1000）后觉得不够
+					// 再 ×10（×10000），累计为原始上限的 100 倍。
 					// 注意不能改 query_max_daoxing() 本身——任务妖的道行强度
-					// 也按它生成，全局放宽会把妖变强。
+					// 也按它生成（chard.c/beast.c/monster.c），改了妖会跟着变强。
 					max = this_object()->query_max_daoxing() * 10000;
 					if( this_object()->query("daoxing")>=max )
 					{

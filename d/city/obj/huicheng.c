@@ -45,7 +45,8 @@ if(me->query_temp("in_tiaozhan"))
         return notify_fail("你还在挑战中，怎么能离开呢？\n");
 message_vision(HIC"\n$N大喊一声“走”，手一挥，祭出了一张回城符。。。\n"NOR, me);
 message_vision(HIC"只见风沙乍起，$N化做一阵狂风,呼啸而去。\n"NOR, me);
-	// 回城符零消耗：不再抽干法力
+	// 2026-12-19：取消 mana<100/sen<100 祭符门槛（原「法力不能控制回城符」
+	// 会导致低法力小号被回城符卡住），也不再祭符抽干法力——零门槛零消耗。
 
 me->start_busy(2+random(2));
 me->move("/d/city/kezhan",1);

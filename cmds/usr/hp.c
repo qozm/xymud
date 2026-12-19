@@ -77,6 +77,8 @@ int main(object me, string arg)
         if( p>100 ) p = 100;	
         
 printf(NOR WHT"  〖 经验 〗%s%18-d%3d%%"NOR CYN"┃\n"HIG,HIY,(int)ob->query("combat_exp")>0?(int)ob->query("combat_exp"):1,p);
+// 2026-12-19：潜能钳制已取消（见 obj/user.c add()），面板不再显示上限值，
+// 只显示可用潜能（potential - learned_points）；%8-s 补空位保持与杀气格对齐。
 printf(NOR CYN"┃"NOR WHT"〖 潜能 〗%s%10-d%8-s "NOR,HIG,(int)ob->query("potential")-(int)ob->query("learned_points"),"");
 printf(NOR WHT"  〖 杀气 〗%s%20-d "NOR CYN" ┃\n"HIG,HIR,(int)ob->query("bellicosity"));
 printf(NOR CYN"┃"NOR WHT"〖 活力 〗%s%7-d/%8-d%s[%3d%%]"NOR,status_color(my["gin"],ob->query_maxgin()),my["gin"],ob->query_maxgin(),status_color(ob->query_maxgin(),ob->query_maxgin()),ob->query_maxgin()*100/ob->query_maxgin());

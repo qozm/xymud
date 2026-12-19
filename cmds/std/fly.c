@@ -162,8 +162,12 @@ int main(object me, string arg)
                 return notify_fail("你要飞到哪里去？\n");
         if( !valid_move(me) )
             return notify_fail("你被定住了，哪里飞得起来！\n");
-        // 西游世界腾云驾雾是基本技能：不看法力/精神/气血，不限境界，
-        // 室内室外都能飞，普通人张口就来，零消耗。
+        // 2026-12-19：fly 全面取消门槛与消耗。
+        // 原因：玩家设定西游世界腾云驾雾是人人都会的基本技能——原来的
+        // 法力<50 拒飞、精神/气血<50% 拒飞、等级<6 不能肉身飞行、室内
+        // 不能飞、每次扣 50 法力，全是人为门槛；新角色（如 2 级小号）
+        // 飞不了会卡住机器人导航。
+        // 现在不看法力/精神/气血，不限境界，室内室外都能飞，零消耗。
         loc = fly_place(me,arg);
 	if( me->query_temp("shushan_fly") 
 	 && me->query("family/family_name")=="蜀山派" )
@@ -238,7 +242,7 @@ int main(object me, string arg)
 //        	case "火系魔法教派"     : message_vision(fly_up_msg[15], me);break;
         	default                 : message_vision(fly_up_msg[16], me);break;
         }
-        // 腾云驾雾零消耗：西游世界人人会飞，不扣法力
+        // 2026-12-19：随门槛取消一并去掉 mana_cost=50 扣法力（零消耗）
         if( !loc || loc=="" )
         {
         	write("你在天上转了半天也不知该往那边飞。。。\n");
