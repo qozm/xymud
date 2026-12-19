@@ -591,24 +591,8 @@ mixed add(string prop, mixed data)
 		}
 		switch(prop)
 		{
-			case "potential" :
-				if( (int)data>0 )
-				{
-					// 潜能上限累计放宽 100 倍（level*5000*100 → *10000）：
-					// 道行/潜能上限都被等级限制住了，玩家要求放宽十倍
-					if( ((int)this_object()->query("potential")-(int)this_object()->query("learned_points")+(int)data)>=this_object()->query_level()*5000*10000 )
-					{
-						n = this_object()->query_level()*5000*10000+(int)this_object()->query("learned_points");
-						this_object()->set("potential",n);
-                                                if( time()>this_object()->query("channel/last_warr")+600 )
-                                                {
-                                                        tell_object(this_object(),HIY"【系统】你的人物等级只支持"HIR+this_object()->query_level()*5000*10000+HIY"潜能，赶紧去完成任务升级吧。\n"NOR);
-                                                        this_object()->set("channel/last_warr",time());
-                                                }
-						return 0;
-					}
-				}
-				break;
+			// potential：潜能上限钳制已彻底取消——学技能消耗多少就有多少，
+			// 不再按等级封顶，面板也不再显示上限值。
 			case "combat_exp" :
 				if( (int)data>0 )
 				{
