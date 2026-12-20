@@ -605,12 +605,22 @@ mixed add(string prop, mixed data)
 					lvl = this_object()->query_level();
 					if( (lvl==9||lvl==19||lvl==29||lvl==39) && n>=this_object()->query_max_exp() )
 					{
+						// 2026-12-20：原来是整笔拒绝(return 0)，任何一笔超过剩余容量的
+						// 经验都被全额吞掉——任务一次几十万武学经验永远进不了账，
+						// 瓶颈条只剩战斗经验一点点磨，任务奖励形同虚设。
+						// 改为钳到上限存盘，经验条能正常充满等待突破。
+						max = this_object()->query_max_exp();
+						if( old < max )
+						{
+							this_object()->set("combat_exp", max);
+							this_object()->save();
+						}
                                                  if( time()>this_object()->query("channel/last_warr")+600 )
                                                 {
                                                         tell_object(this_object(),HIY"【系统】你的武学修为已到瓶颈，赶紧去完成"HIY+"〖"HIR+chinese_number(this_object()->query_level()+1)+"级突破任务"HIY"〗吧。\n"NOR);
                                                         this_object()->set("channel/last_warr",time());
                                                 }
-						return 0;
+						return max;
 					}
 					lvl = this_object()->query_level();
 					max = this_object()->query_max_exp();
