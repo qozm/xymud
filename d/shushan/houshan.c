@@ -23,6 +23,27 @@ LONG
         setup();
 }
 
+int yao_in_bamboo(object me)
+{
+	// 任务怪还挂在竹林里就放行，并补发通行条——重登录会把 temp 丢掉，
+	// 不能要求玩家重新接一次任务。finish/cancel 后 target 置 0，自动失效。
+	mapping jobs, now_j;
+	object yao;
+	jobs = me->query_xy_job();
+	if( !mapp(jobs) || undefinedp(jobs["门派任务"]) )
+		return 0;
+	now_j = jobs["门派任务"];
+	if( !mapp(now_j) || !now_j["doing"] )
+		return 0;
+	yao = now_j["target"];
+	if( !objectp(yao) || !environment(yao) )
+		return 0;
+	if( strsrch(file_name(environment(yao)), "/d/shushan/bamboo") != 0 )
+		return 0;
+	me->set_temp("shushan/tower_go", 1);
+	return 1;
+}
+
 int valid_leave(object me, string dir)
 {
 	object guard;
@@ -35,7 +56,7 @@ int valid_leave(object me, string dir)
 	{		
 		if( me->query("family/family_name")!="蜀山派")		
 			return notify_fail(guard->name()+"客气地说：“后山乃本派禁地，还是请回吧！”\n");
-		if( !me->query_temp("shushan/tower_go") )
+		if( !me->query_temp("shushan/tower_go") && !yao_in_bamboo(me) )
 			return notify_fail(guard->name()+"说道：擅闯本派禁地，不怕被重罚吗！？\n");
 	}
 	if( objectp(guard=present("qing qi")) 
@@ -43,7 +64,7 @@ int valid_leave(object me, string dir)
 	{		
 		if( me->query("family/family_name")!="蜀山派")		
 			return notify_fail(guard->name()+"说道：后山乃蜀山剑派禁地，还是请回吧！\n");
-		if( !me->query_temp("shushan/tower_go") )
+		if( !me->query_temp("shushan/tower_go") && !yao_in_bamboo(me) )
 			return notify_fail(guard->name()+"说道：擅闯本派禁地，你不怕重罚吗！？\n");
 	}	
         return ::valid_leave(me, dir);

@@ -22,6 +22,7 @@ string cancel_me(object who)
 		return 0;
 	if( foo=="你真是没用，便再给你一次机会吧！" )
 	{
+		who->delete_temp("shushan/tower_go");
 		if( who->query("faith")>0 )
 		{
 			who->add("faith",-1);	
@@ -100,6 +101,17 @@ string query_yao(object me)
 	where=ghost->invocation(this_player(), lvl);
 	if( !where || !stringp(where) )
 		return "无怪可杀。";
+	// 2026-12-20：怪刷进后山禁地竹林（/d/shushan/bamboo*）时，给蜀山弟子
+	// 发一张通行条（houshan.c 认 shushan/tower_go）。没有这份代码前全服
+	// 无人 set 这个标记，禁地里刷出来的怪是杀不到的死单。
+	// 交差（die）/取消（cancel_me）时收回；重新登录 temp 丢了也能靠
+	// houshan.c 里的"怪还在竹林"实时校验补发。
+	if( me->query("family/family_name")=="蜀山派"
+	 && environment(ghost)
+	 && strsrch(file_name(environment(ghost)), "/d/shushan/bamboo")==0 )
+	{
+		me->set_temp("shushan/tower_go", 1);
+	}
 	me->set_job_level("门派任务",lvl);		
 	title = ghost->query("title");
 	title = COLOR_D->clean_color(title);

@@ -236,6 +236,8 @@ void die()
 		tell_object(owner_ob,HIY"【师门】你得到了"+lvl+"点门派贡献。\n"NOR);
 	}
 	else	message_vision("$N急急忙忙的离开了。\n",this_object());
+	// 交差即收回禁地通行条（shushan/tower_go，见 mieyao.c/houshan.c）
+	if( owner_ob ) owner_ob->delete_temp("shushan/tower_go");
         destruct(this_object());
 }
 
