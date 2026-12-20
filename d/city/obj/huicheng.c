@@ -48,7 +48,8 @@ message_vision(HIC"只见风沙乍起，$N化做一阵狂风,呼啸而去。\n"N
 	// 2026-12-19：取消 mana<100/sen<100 祭符门槛（原「法力不能控制回城符」
 	// 会导致低法力小号被回城符卡住），也不再祭符抽干法力——零门槛零消耗。
 
-me->start_busy(2+random(2));
+	// 2026-12-20：祭符不再 start_busy——落地后的下一步动作（fly/寻路）
+	// 会紧接着发出，2~3 秒忙碌期把机器人卡成「正忙着，改步行」。
 me->move("/d/city/kezhan",1);
 message("vision", HIC"一阵飞沙走石过后，"+me->name()+"的身影突然出现在你面前。\n"NOR,environment(me), me);
 tell_object(me, HIC"狂风过后，你总算是回来了。\n"NOR);

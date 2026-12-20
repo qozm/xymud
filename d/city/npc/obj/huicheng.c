@@ -56,7 +56,7 @@ int do_ji(string arg)
 	// 2026-12-19：取消 mana<100/sen<100 祭符门槛（原「法力不能控制回城符」
 	// 会导致低法力小号被回城符卡住），也不再祭符抽干法力——零门槛零消耗。
 
-        me->start_busy(2+random(2));
+        // 2026-12-20：祭符不再 start_busy，落地即可行动（同 huicheng.c）
         me->move("/d/city/kezhan");
         message("vision", HIC"一阵飞沙走石过后，"+me->name()+"的身影突然出现在你面前。\n"NOR,
 				  environment(me), me);
