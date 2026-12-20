@@ -24,8 +24,21 @@ int main(object me, string arg)
 	if( !objectp(ob = present(arg, me)) )
 		return notify_fail("你身上没有这样东西。\n");
 
-	if( ob->query("equipped") )
-		return notify_fail("你已经装备着了。\n");
+	// 2026-12-20：同 id 兵器会互相遮挡（新手长剑/辟谷剑的 id 都含
+	// "sword"/"jian"）。present() 若先匹配到已装备的那把，本可装备
+	// 背包里另一把同名武器的请求会被误报「你已经装备着了」；若先匹配
+	// 到未装备的，又会顶着手里已握的武器报「必须先放下」。这里在全部
+	// 物品里优先找未装备的匹配目标，只有全部匹配都已装备才算重复。
+	if( ob->query("equipped") ) {
+		inv = all_inventory(me);
+		for( i=0; i<sizeof(inv); i++ )
+			if( !inv[i]->query("equipped") && inv[i]->id(arg) ) {
+				ob = inv[i];
+				break;
+			}
+		if( ob->query("equipped") )
+			return notify_fail("你已经装备着了。\n");
+	}
 
 	return do_wield(me, ob);
 }
