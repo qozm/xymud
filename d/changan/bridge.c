@@ -33,11 +33,17 @@ int do_jump(string arg)
         else
 message_vision("$N叹了口气，眼一闭，往桥下跳去．．．\n",me);
 
-if( me->query("family") && (string)me->query("family/family_name")!="阎罗地府" ) {
-                me->move(__DIR__"inwater");
-		message_vision("只听「噗嗵」一声，$N从桥上掉到水中．\n",
+if( (string)me->query("family/family_name")!="阎罗地府" && !wizardp(me) ) {
+                object dan = present("youming dan", me);
+
+                // 活人进阴曹地府要带长安药铺买的幽冥丹（/d/obj/drug/shaqi），
+                // 同名不同型的厨艺丹药不认；本门弟子不受限。
+                if( !dan || base_name(dan) != "/d/obj/drug/shaqi" ) {
+                        me->move(__DIR__"inwater");
+                        message_vision("只听「噗嗵」一声，$N从桥上掉到水中．\n",
 me);
-                return 1;
+                        return 1;
+                }
                 }
                 me->move("/d/death/gate");
 		message_vision("四处刮起阴风，现出$N的影子．\n", me);

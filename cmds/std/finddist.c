@@ -48,6 +48,9 @@ string fd_dir_label(string d)
 	if( d=="jump" )  return "jump（跳）";
 	if( d=="swim" )  return "swim（游）";
 	if( d=="climb" ) return "climb（攀）";
+	if( d=="knock" ) return "knock（敲）";
+	if( d=="jump bridge" ) return "jump bridge（跳桥）";
+	if( d=="open guancai" ) return "open guancai（开棺）";
 	return d;
 }
 
@@ -213,7 +216,8 @@ int help(object me)
 全民开放：不限等级、不耗法力、无冷却，随时可用。
 远处的区域千里眼需要先「踩点」记路：第一次问可能只报大致位置，
 稍等几秒再问一次就有精确步数了。
-潭里、洞里这类隐藏通路（潜水、跳涧）也算步数，首步会报「先往 dive」之类。
+潭里、洞里、地府这类隐藏通路（潜水、跳涧、敲小庙门、跳泾水桥、开棺）也算步数，
+首步会报「先往 dive」之类。
 HELP
 	);
 	return 1;

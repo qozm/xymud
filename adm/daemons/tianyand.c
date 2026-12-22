@@ -32,11 +32,11 @@ mapping cache = ([]);
 // 这里把已知的动作边并进出口表：测距能穿过隐藏通路，机器人还能拿到
 // 首步方向（先往 dive / 先往 jump）。
 //
-// 方向名用动作原词；具体命令由房间自己决定（jump / jump shi bi / dive），
-// 机器人在 mudbot/map.py 的 SPECIAL_EDGES 里有一份对应的镜像表。
-// ⚠ 这里只收「不带参数、不看条件就能走」的动作边：带参数（如 dive keng）
-//   或有门槛的（盘丝岭跃涧要 40 级 + 黄钱），BFS 照样会算步数，
-//   机器人自己会在寻路阶段按等级/道具门槛拦下来。
+// 方向名用动作原词；具体命令由房间自己决定（jump / jump shi bi / dive /
+// dive dong / jump bridge / open guancai），机器人按当前房间发完整命令，
+// 并在 mudbot/map.py 的 SPECIAL_EDGES / ACTION_HINTS 里有对应的镜像表。
+// 带门槛的边（盘丝岭跃涧要 40 级 + 黄钱、跳泾水桥要幽冥丹）BFS 照样会算
+// 步数，机器人自己会在寻路阶段按等级/道具门槛拦下来并先去补条件。
 // nosave：这是编译期静态表，不能参与 save/restore。
 // FluffOS restore_object(file) 不带 flag 时会先把所有非 nosave 变量清零再读档，
 // 旧存档里没有 special_edges，重载 daemon 后它会变成 0，merge_special 索引即报
@@ -64,6 +64,19 @@ nosave mapping special_edges = ([
     "/d/xueshan/xuejie"           : ([ "jump" : "/d/xueshan/wuchang-s" ]),
     "/d/xueshan/xuejie-2"         : ([ "jump" : "/d/xueshan/shanpo" ]),
     "/d/xueshan/xuejie-3"         : ([ "jump" : "/d/xueshan/no4-enter" ]),
+    // 无底洞：小庙前殿 knock 敲开木门进寝室（再 out 到彩楼直达洞内）；
+    // 山顶 dive dong 跳进洞门（dong.c 的 do_dive 要参数 dong，方向名仍记
+    // dive，机器人按房间发 dive dong）。没有 knock 这条边，洞内/山腹/洞门
+    // 整片从张家村走不进去。
+    "/d/qujing/wudidong/temple-qiandian": ([ "knock" : "/d/qujing/wudidong/bedroom" ]),
+    "/d/qujing/wudidong/dong"           : ([ "dive" : "/d/qujing/wudidong/dong1" ]),
+    // 阴曹地府：带幽冥丹（或阎罗地府弟子）在泾水桥 jump bridge 进阴阳界；
+    // 鬼门关 north 由 do_pass 穿门进招魂司；超生贵道门 out 到黑暗之中，
+    // open guancai 踢开棺材回长安荒坟堆。
+    "/d/changan/bridge"                 : ([ "jump bridge" : "/d/death/gate" ]),
+    "/d/death/new-out6"                 : ([ "north" : "/d/death/new-zhaopo" ]),
+    "/d/death/guidaomen"                : ([ "out" : "/d/death/out" ]),
+    "/d/death/out"                      : ([ "open guancai" : "/d/changan/fendui" ]),
 ]);
 
 nosave string *fill_queue = ({});
