@@ -209,6 +209,12 @@ int job_reward_player(object who,string data,int reward,string type)
 		who->save();
 		return reward;
 	}
+	// 2026-12-22：注意这里是"先播报、后入账"——上面 tell_object 已经把奖励
+	// 文本发给玩家了，add() 若因封顶/溢出 return 0，奖励并不会入账，
+	// 玩家却已经看到「你得到了 X 道行」。道行 21 亿封顶期间反复出现这种
+	// "播报了却没进账"的情况（道行、潜能、武学经验都受影响）。
+	// 现在道行/潜能已取消封顶（见 obj/user.c add() 的背景注释），基本不会再丢；
+	// 但如果以后再加任何上限，务必把播报挪到入账成功之后。
 	who->add(data,reward);
 	who->save();
 	return reward;
@@ -823,6 +829,10 @@ int information(object npc,object who)
 	if( userp(npc) )
         	return 0;
 	npc->set_level(who->query_level()*2/3);
+	// 2026-12-22：任务妖道行跟着玩家道行走（×2/3）。玩家道行已取消封顶
+	// （见 obj/user.c add() 的背景注释），所以这个值会无上限跟着涨，
+	// 而 combatd.c skill_power() 里法术等级 += daoxing/5000（防御 /8000），
+	// 任务妖的法术强度会跟着玩家一起膨胀——调整平衡时先看这两处联动。
 	npc->set("daoxing",who->query("daoxing")/3*2);
 	lvl = maxSkill(who);
 	lvl = lvl*2/3+1;

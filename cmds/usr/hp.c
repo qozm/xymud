@@ -87,6 +87,8 @@ printf(NOR CYN"┃"NOR WHT"〖 活力 〗%s%7-d/%8-d%s[%3d%%]"NOR,status_color(m
 printf(NOR WHT"  〖 境界 〗%s%20-s "NOR CYN" ┃\n"HIG,HIR,ob->level_name(1));
     
 dao=(int)ob->query("daoxing");    
+	// 2026-12-22：道行已取消封顶，可能很长（%52-s 只影响排版，不会报错）。
+	// 年份超过 15 亿时 chinese_daoxing() 自动改用阿拉伯数字显示，避免"无数"。
 if( dao>0 )   
 	printf(NOR CYN"┃"NOR WHT"〖 道行 〗%s%52-s    "NOR CYN"┃\n"NOR,HIM,COMBAT_D->chinese_daoxing(dao));    
 else	printf(NOR CYN"┃"NOR WHT"〖 道行 〗%s%52-s    "NOR CYN"┃\n"NOR,HIM,"未入道途");    	

@@ -74,6 +74,11 @@ void finish(object me, int pot_gain)
 		tell_object(me,"当前道行为"+(me->query("daoxing"))+"\n");
 	// 2026-12-22：obj/user.c 的道行进账钳制（query_max_daoxing()*10000）已删除，
 	// 坐关的「境界不够」判定随之删除——否则会一直提示境界不够、其实道行照加。
+	// 沿革（别改回去）：
+	//   原始    按等级封顶  query_max_daoxing()（×1）
+	//   12-19   ×100 → ×1000 → ×10000 逐级放宽，最后整个取消（潜能、道行一起）
+	//   12-22   连 21 亿的遗留溢出判据也去掉（驱动是 64 位 int，见 obj/user.c）
+	// 现在坐关道行多少都照加，没有上限。
 	tell_object(me, HIC "你的道行增加了" + COMBAT_D->chinese_daoxing(pot_gain) + "。\n" NOR);
 	me->add("daoxing", pot_gain);
 	me->stop_busy();

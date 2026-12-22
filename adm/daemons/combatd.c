@@ -763,6 +763,10 @@ varargs int skill_power(object ob, string skill, int usage)
         	tell_room(environment(ob),msg);
 	if( usage )
 	{
+		// 2026-12-22：法术有效等级直接吃道行（/5000 攻击、/8000 防御）。
+		// 玩家道行已取消封顶（见 obj/user.c add() 的背景注释），且任务妖道行
+		// = 玩家 ×2/3（questd.c information()），所以双方法术强度会同步无上限
+		// 膨胀：21 亿道行 ≈ +42 万法术等级。要调平衡先看这里和 questd.c。
 		if( usage==SKILL_USAGE_SPELL )
 			level+= ob->query("daoxing")/5000;
 		else if( usage==SKILL_USAGE_SPELL_DEFENSE )

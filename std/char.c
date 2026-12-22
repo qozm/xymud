@@ -256,6 +256,12 @@ int command( string str )
     	return efun::command(str);
 }
 
+// 人物/妖怪能承载的道行上限（按等级分档）。
+// ⚠ 这个函数不要当成"玩家道行上限"用：
+//   - 它是任务妖/NPC 的道行强度基准（chard.c / beast.c / monster.c /
+//     questd.c 都按它生成 NPC 强度），改了妖会跟着变强；
+//   - 玩家的道行封顶（曾经是 query_max_daoxing()，后放宽到 ×10000，
+//     2026-12-22 连同 21 亿遗留溢出判据一起取消）见 obj/user.c add() 的背景注释。
 int query_max_daoxing()
 {
 	int lvl,max_dx;

@@ -232,8 +232,10 @@ varargs string chinese_daoxing(int gain,int flag)
     	string str;
 
     	year=gain/1000;
-	// 2026-12-22：道行已取消封顶，年份可能超过 chinese_number() 的 15 亿上限
-	// （超过会返回「无数」）。超大年份改用阿拉伯数字，保证 hp 面板仍能看出增长。
+	// 2026-12-22：道行已取消封顶（见 obj/user.c add() 的背景注释），年份可能超过
+	// chinese_number() 的 15 亿上限（超过会返回「无数」）。超大年份改用阿拉伯数字，
+	// 保证 hp 面板仍能看出增长。单位换算：1000 单位 = 1 年，4 单位 = 1 天。
+	// 15 亿年 ≈ 1.5e12 单位，是当前 21 亿封顶值的约 714 倍，正常玩不会碰到。
 	if( !flag && year>=1500000000 )
 		return ""+year+"年";
     	day=(gain-year*1000)/4;
