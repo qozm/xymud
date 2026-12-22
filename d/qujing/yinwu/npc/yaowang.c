@@ -1,6 +1,8 @@
 // created 11/22/1997 by snowcat
 #include <ansi.h>
 
+#include "/d/qujing/obstacle_award.h"
+
 inherit NPC;
 
 void create()
@@ -36,6 +38,7 @@ void create()
 void die()
 {
   object me = this_object();
+  qujing_award(query_temp("last_damage_from"), "yinwu", "连环洞妖王");
   message_vision ("\n$N瘫痪在地，竟是一只艾叶花皮豹子。\n它朝你瞅了一眼，摇摇尾巴跑走了。\n",me);
   destruct(me);
 }

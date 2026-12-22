@@ -1,5 +1,7 @@
 // created 12/18/1997 by snowcat
 
+#include "/d/qujing/obstacle_award.h"
+
 inherit NPC;
 
 void create()
@@ -34,6 +36,8 @@ void create()
 void die ()
 {
   object me = this_object();
+  qujing_part(query_temp("last_damage_from"), "pingding", "pingding_yinjiao",
+    ({"pingding_jinjiao","pingding_yinjiao"}), "平顶山莲花洞金角银角");
   message_vision ("\n$N无可奈何地现了真身，原来是太上老君的银角童子。\n",me);
   message_vision ("\n银角童子鞠了个躬：时辰已到，去见太上老君也。\n",me);
   message_vision ("银角童子往外奔去",me);

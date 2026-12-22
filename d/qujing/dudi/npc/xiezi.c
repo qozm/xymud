@@ -1,5 +1,7 @@
 // created 12/18/1997 by snowcat
 
+#include "/d/qujing/obstacle_award.h"
+
 inherit NPC;
 
 void create()
@@ -39,6 +41,7 @@ void create()
 void die ()
 {
   object me = this_object();	
+  qujing_award(query_temp("last_damage_from"), "dudi", "蝎子精");
   message_vision ("\n$N浑身酥软趴在地上，原来是一只琵琶大小的毒蝎子。\n",me);
   message_vision ("\n天空闪过昴宿星官的影子，将蝎子拾起驾云而去。\n",me);
   destruct(me);

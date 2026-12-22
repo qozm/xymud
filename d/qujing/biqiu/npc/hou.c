@@ -1,5 +1,7 @@
 // created 11/20/1997 by snowcat
 
+#include "/d/qujing/obstacle_award.h"
+
 inherit NPC;
 
 void create()
@@ -34,4 +36,10 @@ void create()
   carry_object("/d/qujing/biqiu/obj/ring")->wear();
   carry_object("/d/qujing/biqiu/obj/neck")->wear();
   carry_object("/d/qujing/biqiu/obj/wrists")->wear();
+}
+
+void die()
+{
+  qujing_award(query_temp("last_damage_from"), "biqiu", "比丘国美后");
+  ::die();
 }

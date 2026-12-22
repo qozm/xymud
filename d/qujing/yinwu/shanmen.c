@@ -33,10 +33,18 @@ int do_break (string arg)
     return notify_fail ("你要砸什么？\n");
 
   message_vision ("$N憋红了脸大喝一声向门砸去！\n",who);
-  message_vision ("\n一阵乱石轰响，砸在$N的头上！\n",who);
-  who->unconcious();    
-  if (who->query_level() < 40 ||
-      random(4))
+  if (who->query_level() < 40)
+  {
+    message_vision ("\n一阵乱石轰响，砸在$N的头上！\n",who);
+    who->unconcious();
+    return 1;
+  }
+  if (! this_object()->query("exits/southeast"))
+  {
+    message_vision ("\n一阵乱石轰响，石门在$N面前缓缓打开。\n",who);
+    this_object()->set("exits/southeast", __DIR__"pian");
+  }
+  if (random(4))
   {
     return 1;
   }

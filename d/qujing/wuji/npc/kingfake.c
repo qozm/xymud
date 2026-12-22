@@ -1,5 +1,7 @@
 // gao.c
 
+#include "/d/qujing/obstacle_award.h"
+
 inherit NPC;
 
 void create()
@@ -42,6 +44,7 @@ void create()
 void die ()
 {
   object me = this_object ();
+  qujing_award(query_temp("last_damage_from"), "wuji", "乌鸡国假国王");
   message_vision ("$N发出一声长长的哀鸣，在尘土里现了青毛狮子的原身！\n",me);
   message_vision ("\n青毛狮子瞪着琉璃盏红眼，喘着粗气。\n",me);
   destruct (me);   

@@ -1,5 +1,7 @@
 // created 11/20/1997 by snowcat
 
+#include "/d/qujing/obstacle_award.h"
+
 inherit NPC;
 
 void create()
@@ -38,6 +40,7 @@ void create()
 void die ()
 {
   object me = this_object();
+  qujing_award(query_temp("last_damage_from"), "pansi", "黄花观道士");
   message_vision ("\n$N扑倒在尘埃里，现身为一七尺蜈蚣精。\n",me);
   message_vision ("\n蜈蚣精化为一股青烟噌地消散了。\n",me);
   destruct (me); 

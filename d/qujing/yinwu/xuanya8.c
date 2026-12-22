@@ -30,8 +30,7 @@ int do_climb (string arg)
   object who = this_player();
 
   message_vision ("$N手脚并用奋不顾身地向上爬去。\n",who);
-  if (who->query("combat_exp") < 10000 ||
-      random(4))
+  if (who->query("combat_exp") < 10000)
   {
     message_vision ("\n……哗哗一声，$N失手滑了下来。\n",who);
     who->unconcious();    

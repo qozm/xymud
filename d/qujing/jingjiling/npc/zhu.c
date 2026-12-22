@@ -1,3 +1,5 @@
+#include "/d/qujing/obstacle_award.h"
+
 inherit NPC;
 
 #include <allnpc.h>
@@ -28,6 +30,8 @@ void create()
 
 void die()
 {
+	qujing_part(query_temp("last_damage_from"), "jingjiling", "jingji_zhu",
+	  ({"jingji_song","jingji_bo","jingji_hui","jingji_zhu","jingji_xing"}), "木仙庵五仙");
 	message_vision("$N身子一瘫，化作一根枯枝。\n",this_object());
 	destruct(this_object());
 }

@@ -1,5 +1,7 @@
 // created 11/20/1997 by snowcat
 
+#include "/d/qujing/obstacle_award.h"
+
 inherit NPC;
 
 void create()
@@ -41,6 +43,8 @@ void create()
 void die ()
 {
   object me = this_object();
+  qujing_part(query_temp("last_damage_from"), "jinping", "jinping_pishu",
+    ({"jinping_pihan","jinping_pishu","jinping_pichen"}), "青龙山三犀");
   message_vision ("\n$N扑倒在地，还原为一头犀牛。\n",me);
   message_vision ("\n天空四木禽星一闪，犀牛被一道光捉了去！\n",me);
   destruct(me);

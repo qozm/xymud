@@ -1,5 +1,7 @@
 // created 12/18/1997 by snowcat
 
+#include "/d/qujing/obstacle_award.h"
+
 inherit NPC;
 
 void create()
@@ -43,6 +45,7 @@ void create()
 void die ()
 {
   object me = this_object();
+  qujing_award(query_temp("last_damage_from"), "xiaoxitian", "黄眉老佛");
   message_vision ("\n旋风出现，弥勒佛祖走了进来。\n",me);
   message_vision ("\n$N连忙慌着跪了下来，却还身作一黄眉小童。\n",me);
   message_vision ("弥勒佛祖领着黄眉小童走了出去。\n",me);

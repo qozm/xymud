@@ -25,11 +25,11 @@ void init ()
   object who = this_player();
 
   remove_call_out("daogu_appearing");
-  if (who->query_temp("obstacle/pansi_bixi") &&
-      who->query("combat_exp") >= 10000 &&
+  // 原 pansi_bixi 临时标记没有赋值入口，且 600 秒太久；满足经验即可显形赠针。
+  if (who->query("combat_exp") >= 10000 &&
       ! present("xiuhua zhen",who))
   {
-    call_out("daogu_appearing",600,who,this_object());
+    call_out("daogu_appearing",5,who,this_object());
   }
 }
 

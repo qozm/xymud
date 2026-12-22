@@ -1,5 +1,7 @@
 // create by snowcat 11/6/1997
 
+#include "/d/qujing/obstacle_award.h"
+
 inherit NPC;
 
 void create()
@@ -39,6 +41,7 @@ void create()
 void die()
 {
   object where = environment();
+  qujing_award(query_temp("last_damage_from"), "zhuzi", "赛太岁");
   if (where)
   {
     message("sound","\n\n只听得半空厉声高叫：“手下留情，观音来也！”\n",where);
