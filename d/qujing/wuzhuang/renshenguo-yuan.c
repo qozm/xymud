@@ -26,3 +26,27 @@ LONG);
 
 	setup();
 }
+
+void init()
+{
+	add_action("do_zhai", "zhai");
+}
+
+int do_zhai(string arg)
+{
+	object me = this_player();
+	object guo;
+
+	if (!arg || (arg != "guo" && arg != "renshen guo" && arg != "renshenguo"))
+		return notify_fail("你要摘什么？\n");
+	if (present("renshen guo", me))
+		return notify_fail("你身上已经有一枚人参果了。\n");
+	guo = new("/d/obj/drug/renshen-guo");
+	if (!guo->move(me))
+	{
+		destruct(guo);
+		return notify_fail("你拿不动。\n");
+	}
+	message_vision("$N小心地从树上摘下一枚人参果。\n", me);
+	return 1;
+}

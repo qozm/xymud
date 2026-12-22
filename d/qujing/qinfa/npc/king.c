@@ -66,6 +66,15 @@ int accept_object (object who, object ob)
 {
   object me = this_object();
 
+  if (ob->query("id") == "ti dao")
+  {
+    message_vision("$N接过$n，摸了摸光秃秃的脑袋说道：朕愿剃度入佛门。\n", me, ob);
+    who->set_temp("obstacle/qinfa_cut_times", 4);
+    me->set_temp("has_said", 1);
+    me->set_temp("can_believe", 1);
+    destruct(ob);
+    return 1;
+  }
   if (ob->query("id") != "jingang")
   {
     message_vision ("$N说道：什么玩意，朕江山已有，岂缺此烂货！\n",me);

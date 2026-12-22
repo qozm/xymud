@@ -48,7 +48,7 @@ int do_open(string arg)
 //    if( !(key = present("huangtong key", me) && key->query("id")=="huangtong key") ) 
   key=present("huangtong key",me);
   if (!key || key->query("id")!="huangtong key")
-		return notify_fail("你没有开这道门的钥匙。\n");
+    message_vision("$N用力一推，杏木门吱呀一声开了。\n", me);
 
 	//now we are ready to open...
 
@@ -61,7 +61,7 @@ int do_open(string arg)
                 message_vision("$N把黄铜钥匙插在锁孔里拧了半天，终于把锁打开了,杏木门开了。\n", me);
                 nroom->set("exits/south", __DIR__"xiguadi");
 		me->set_temp("used_huangtong_key", 1);
-		destruct(key);
+		if (key) destruct(key);
                 call_out("close_door", 600);
 	}
 	return 1;

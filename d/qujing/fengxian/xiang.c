@@ -1,5 +1,7 @@
 // created by snowcat 12/2/1997
 
+#include "/d/qujing/obstacle_award.h"
+
 inherit ROOM;
 
 string *msgs = ({
@@ -79,9 +81,9 @@ int do_ketou ()
   }  
   else
   {
-    j = i*18+10;
+    j = 2;
     who->start_busy (j,j);
-    call_out ("start_ketou",5,who,i);
+    call_out ("start_ketou",0,who,i);
     call_out ("finish_ketou",j,who,i);
   }
   return 1;
@@ -97,5 +99,6 @@ void finish_ketou (object who, int i)
   who->interrupt_me ();
   message_vision ("\n$N缓缓起身。\n",who); 
   message_vision ("\n"+strs[i]+"\n",who); 
-  //who->set_temp("obstacle/fengxian_ketou",i+1);
+  who->set_temp("obstacle/fengxian_ketou",i+1);
+  qujing_fengxian_check(who);
 }

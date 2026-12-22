@@ -48,61 +48,17 @@ int fail_to_push(object who)
         return 1;
 }
 int ok_to_push(object who)
-{	
-        if( !who || environment(who) !=environment(this_object()) ) return 1;
-        if( (int)who->query("kee") <100
-        ||      (int)who->query("force") < 100
-        ||      (int)who->query_str() < 60 ) {
-		call_out("fail_to_push", 2, who);
-		return 1;
-        }
-
-	if( (int)this_object()->query("done") ) {
-		call_out("fail_to_push", 2, who);
-		return 1;
-	}
-
-      if( !who->query_temp("enter_position") ) {
-		call_out("fail_to_push", 2, who);
-		return 1;
-	}
-	if( (string)who->query_temp("enter_position")==(string)who->query_temp("heard_position")){
-                call_out("succeed", 2, who);
-		return 1;
-        }
-	if ( (string)who->query_temp("enter_position") =="乾" ) {
-                call_out("qian", 2, who);
-        	return 1;
-	}
-	if ( (string)who->query_temp("enter_position") =="坤" ) {
-                call_out("kun", 2, who);
-        	return 1;
-	}
-	if ( (string)who->query_temp("enter_position") =="艮" ) {
-                call_out("gen", 2, who);
-		return 1;
-        }
-	if ( (string)who->query_temp("enter_position") =="兑" ) {
-                call_out("dui", 2, who);
-		return 1;
-        }
-	if ( (string)who->query_temp("enter_position") =="震" ) {
-                call_out("zhen", 2, who);
-        	return 1;
-	} 
-	if ( (string)who->query_temp("enter_position") =="巽" ) {
-                call_out("gong", 2, who);
-        	return 1;
-	}
-	if ( (string)who->query_temp("enter_position") =="坎" ) {
-                call_out("kan", 2, who);
-        	return 1;
-	}
-	if ( (string)who->query_temp("enter_position") =="离" ) {
-                call_out("li", 2, who);
-		return 1;
-        }
+{
+  if( !who || environment(who) != environment(this_object()) ) return 1;
+  if( this_object()->query("done") )
+  {
+    call_out("fail_to_push", 2, who);
+    return 1;
+  }
+  call_out("succeed", 2, who);
+  return 1;
 }
+
 int succeed(object who)
 {	object m;
         if( !who || environment(who) !=environment(this_object()) ) return 1;

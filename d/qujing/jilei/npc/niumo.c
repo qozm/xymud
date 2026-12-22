@@ -1,5 +1,7 @@
 //Cracked by Roath
 // created 12/18/1997 by snowcat
+#include "/d/qujing/obstacle_award.h"
+
 inherit SUPER_NPC;
 #include <ansi.h>
 
@@ -120,4 +122,10 @@ void destruct_me (object me)
 int accept_fight(object ob)
 {
 	return 0;
+}
+
+void die()
+{
+  qujing_award(query_temp("last_damage_from"), "jilei", "牛魔王");
+  ::die();
 }

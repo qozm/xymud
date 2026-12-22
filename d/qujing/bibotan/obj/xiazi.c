@@ -34,13 +34,9 @@ void create()
         set_max_encumbrance(1200);
         if( clonep() ) {
                 object ob;
-		int i;
-		i=random(3);
 		seteuid(getuid());
-		if(i >=2) {
-			ob=new("/d/qujing/bibotan/obj/tooth");
+		ob=new("/d/qujing/bibotan/obj/tooth");
 		ob->move(this_object());
-		} 
 /*
 else if(i>=1) {
                         ob=new("/d/obj/book/baguatu");

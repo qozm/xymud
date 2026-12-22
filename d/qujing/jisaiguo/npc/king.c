@@ -1,3 +1,5 @@
+#include "/d/qujing/obstacle_award.h"
+
 inherit NPC;
 
 void create()
@@ -20,4 +22,14 @@ void create()
 	set_skill("force", 75);
 	setup();
 	carry_object("/d/obj/cloth/longpao")->wear();
+}
+
+int accept_object(object who, object ob)
+{
+  if (!ob || ob->query("id") != "tooth")
+    return 0;
+  message_vision("$N接过$n，大喜道：佛宝失而复得，此乃天佑我祭赛国！\n", this_object(), ob);
+  qujing_award(who, "jisaiguo", "祭赛国盗宝妖邪");
+  destruct(ob);
+  return 1;
 }

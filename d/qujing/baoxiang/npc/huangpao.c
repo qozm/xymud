@@ -1,5 +1,7 @@
 // create by snowcat 10/16/1997
 
+#include "/d/qujing/obstacle_award.h"
+
 inherit NPC;
 
 int give_dan ();
@@ -85,6 +87,7 @@ int give_dan ()
 
 void die()
 {
+  qujing_award(query_temp("last_damage_from"), "baoxiang", "黄袍怪");
   if( environment() )
     message("sound", "\n\n奎木狼星嗖地向天空飞去……\n\n", environment());
   destruct (this_object());

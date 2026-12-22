@@ -4,6 +4,8 @@
 
 #include <ansi.h>
 
+#include "/d/qujing/obstacle_award.h"
+
 inherit ITEM;
 
 int do_eat(string);
@@ -54,7 +56,7 @@ return notify_fail("这里这么危险还吃什么东西啊？\n");
 
         message_vision(HIW "$N把人参果往嘴里一塞，忍不住大叫一声：人参果啊人参果，不愧是人参果！ \n说罢兴奋得都快晕了过去。\n" NOR, me);  
 
-    me->set("obstacle/wuzhuang","done");
+    qujing_award(me, "wuzhuang", "人参果");
 
         //for live forever...
         if( me->query("rsg_eaten") >= 36 )

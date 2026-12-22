@@ -1,5 +1,7 @@
 // yushu.c, 玉鼠精
 #include <ansi.h>
+#include "/d/qujing/obstacle_award.h"
+
 inherit SUPER_NPC;
 
 void create()
@@ -64,6 +66,17 @@ void create()
   	carry_object(0,"kui",1)->wear();
   	carry_object(0,"pifeng",1)->wear();
   	powerup(0,1);
+}
+
+void die()
+{
+  qujing_award(query_temp("last_damage_from"), "wudidong", "玉鼠精");
+  ::die();
+}
+
+void unconcious()
+{
+  die();
 }
 
 int prevent_learn(object me, string skill)

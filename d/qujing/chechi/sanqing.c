@@ -23,6 +23,9 @@ LONG);
         __DIR__"npc/yuanshi" : 1,
         __DIR__"npc/lingbao" : 1,
         __DIR__"npc/taishang" : 1,
+        __DIR__"npc/huli" : 1,
+        __DIR__"npc/luli" : 1,
+        __DIR__"npc/yangli" : 1,
         __DIR__"obj/zhengsu" : 1,
       ]));
   setup();

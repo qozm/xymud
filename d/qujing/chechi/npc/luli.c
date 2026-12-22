@@ -1,5 +1,7 @@
 // create by snowcat 10/16/1997
 
+#include "/d/qujing/obstacle_award.h"
+
 inherit NPC;
 
 void create()
@@ -42,6 +44,8 @@ void die()
   object me = this_object();
   object where = environment(me);
   object ob = new ("/d/qujing/chechi/obj/lutou");
+  qujing_part(query_temp("last_damage_from"), "chechi", "chechi_luli",
+    ({"chechi_huli","chechi_luli","chechi_yangli"}), "车迟国三大仙");
 
   message_vision ("$N软软地倒下，留下一只白色鹿头。\n",me);
   ob->move(where);

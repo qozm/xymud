@@ -20,6 +20,7 @@ LONG);
   set("exits", ([ /* sizeof() == 2 */
   "northeast" : __DIR__"xiaolu1",
   "west" : __DIR__"xiaolu3",
+  "down" : __DIR__"tandi3",
 ]));
 
   setup();

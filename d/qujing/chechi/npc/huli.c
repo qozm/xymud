@@ -1,12 +1,14 @@
 // create by snowcat 10/16/1997
 
+#include "/d/qujing/obstacle_award.h"
+
 inherit NPC;
 
 void create()
 {
   set_name("虎力大仙", ({"huli daxian", "huli", "daxian" }));
   set("title","国师");
-  set_level(750);
+  set_level(75);
   set("long","车迟国的三大道士之一，善于求水祈雨，被尊为国师。\n");
   set("gender", "男性");
   set("rank_info/respect", "国师");
@@ -42,6 +44,8 @@ void die()
   object me = this_object();
   object where = environment(me);
   object ob = new ("/d/qujing/chechi/obj/hupi");
+  qujing_part(query_temp("last_damage_from"), "chechi", "chechi_huli",
+    ({"chechi_huli","chechi_luli","chechi_yangli"}), "车迟国三大仙");
 
   message_vision ("$N软软地倒下，留下一张黄色虎皮。\n",me);
   ob->move(where);

@@ -16,6 +16,16 @@ void qujing_award(object killer, string key, string label)
   killer->save();
 }
 
+// 凤仙郡三处仪式各完成九次后结算。
+void qujing_fengxian_check(object killer)
+{
+  if( !objectp(killer) || !userp(killer) ) return;
+  if( killer->query_temp("obstacle/fengxian_ketou") >= 9 &&
+      killer->query_temp("obstacle/fengxian_zhanbai") >= 9 &&
+      killer->query_temp("obstacle/fengxian_nianxiang") >= 9 )
+    qujing_award(killer, "fengxian", "凤仙郡求雨");
+}
+
 // 多阶段关卡：先记分步标记，全部完成才结算整关。
 void qujing_part(object killer, string key, string flag, string *flags, string label)
 {
