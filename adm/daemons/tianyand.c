@@ -37,7 +37,11 @@ mapping cache = ([]);
 // ⚠ 这里只收「不带参数、不看条件就能走」的动作边：带参数（如 dive keng）
 //   或有门槛的（盘丝岭跃涧要 40 级 + 黄钱），BFS 照样会算步数，
 //   机器人自己会在寻路阶段按等级/道具门槛拦下来。
-mapping special_edges = ([
+// nosave：这是编译期静态表，不能参与 save/restore。
+// FluffOS restore_object(file) 不带 flag 时会先把所有非 nosave 变量清零再读档，
+// 旧存档里没有 special_edges，重载 daemon 后它会变成 0，merge_special 索引即报
+// "*Value being indexed is zero"。
+nosave mapping special_edges = ([
     // 碧波潭：古渡口 dive 潜到潭底小径（身上要有避水咒或龙宫门派）
     "/d/qujing/bibotan/gudu"       : ([ "dive" : "/d/qujing/bibotan/tandi3" ]),
     // 碧波潭后花园八卦阵：任意一卦房 jump 跳进芙蓉亭（暗房）
@@ -133,6 +137,7 @@ mapping merge_special(string room_path, mapping exits)
     int i;
 
     room_path = norm_path(room_path);
+    if (!mapp(special_edges)) return exits;
     sp = special_edges[room_path];
     if (!mapp(sp)) return exits;
     out = ([]);
