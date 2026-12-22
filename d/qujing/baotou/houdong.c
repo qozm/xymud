@@ -40,16 +40,7 @@ int do_climb ()
     message_vision ("$N从岩壁上滑了下来！\n",who);  
     return 1;
   }
-  midong[strlen(midong)-1] = '1'+random(5);
   who->move(midong);
-  who->start_busy(2,2);
-
-if ( wizardp(who) )  return 1;
-	if( random(2) ) {
-  call_out ("sleeping",1,who);
-  return 1;
-	}
-  call_out("fainting",1,who);
   return 1;
 }
 

@@ -15,6 +15,7 @@ LONG);
 
   set("exits", ([
         "northwest"   : __DIR__"hukou",
+        "southeast"   : __DIR__"shanlu1",
       ]));
   set("outdoors", __DIR__);
 

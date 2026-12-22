@@ -1,5 +1,7 @@
 // created 4/5/1997 by snowcat
 #include <ansi.h>
+
+#include "/d/qujing/obstacle_award.h"
 #define NAME "西梁披霜仙后"
 
 inherit NPC;
@@ -27,4 +29,13 @@ void create()
   setup();
   carry_object("/d/obj/cloth/skirt")->wear();
   carry_object("/d/obj/weapon/sword/feijian")->wield();
+}
+
+void announce_success(object who, string msg)
+{
+  qujing_award(who, "nuerguo", "女儿国");
+}
+
+void refuse_player(object who)
+{
 }

@@ -17,6 +17,7 @@ LONG);
         "west"   : __DIR__"bing1",
         "east"   : __DIR__"hedong2",
         "south"   : __DIR__"bing4",
+        "down"   : __DIR__"hedi",
       ]));
   set("objects", ([
         __DIR__"npc/people"  : random(3)+1,

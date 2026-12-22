@@ -1,5 +1,7 @@
 // created 11/20/1997 by snowcat
 
+#include "/d/qujing/obstacle_award.h"
+
 inherit NPC;
 
 void create()
@@ -39,6 +41,7 @@ void create()
 void die ()
 {
   object me = this_object();
+  qujing_award(query_temp("last_damage_from"), "yuhua", "九灵元圣");
   message_vision ("\n$N扑倒在地，现身为一头九头狮座。\n",me);
   message_vision ("\n半空中传来救苦天尊的怒喝：元圣儿，回府！\n",me);
   message_vision ("九头狮随着一阵彩云而去。\n",me);

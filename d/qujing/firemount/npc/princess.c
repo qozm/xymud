@@ -1,6 +1,8 @@
 // created 4/5/1997 by snowcat
 #include <ansi.h>
 #define NAME "铁扇公主"
+#include "/d/qujing/obstacle_award.h"
+
 inherit NPC;
 inherit F_MASTER;
 
@@ -45,6 +47,7 @@ void create()
 
 void die()
 {
+	qujing_award(query_temp("last_damage_from"), "firemount", "铁扇公主");
 	message_vision("$N化作一道红光，冲天而去！\n\n",this_object());
 	destruct(this_object());
 }

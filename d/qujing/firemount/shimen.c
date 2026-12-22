@@ -17,6 +17,7 @@ LONG);
   set("outdoors", "firemount");
   set("exits", ([
         "west" : __DIR__"dongkou",
+        "enter" : __DIR__"dongnei",
       ]));
   set("item_desc", ([
         "stone" : "一堆石头，不妨拿些石头来砸砸门。\n",

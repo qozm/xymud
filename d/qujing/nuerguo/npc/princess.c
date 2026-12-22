@@ -37,6 +37,7 @@ void create()
         "news": "没有听说公主我一直想寻个王子结婚吗？",
         "求情": "唉，也只有她偶尔能说得动我。",
         "冰露珠项链": "是个国宝，我有但不轻易给人，也有人在后宫找到过。",
+        "比武": (: test_player :),
         "郎君": (: test_player_male :),
         "结婚": (: test_player_male :),
         "招亲": (: test_player_male :),

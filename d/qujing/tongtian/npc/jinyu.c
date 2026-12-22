@@ -1,6 +1,8 @@
 //Cracked by Roath
 // created 12/18/1997 by snowcat
 
+#include "/d/qujing/obstacle_award.h"
+
 inherit NPC;
 
 void create()
@@ -39,6 +41,7 @@ void create()
 void die ()
 {
   object me = this_object();
+  qujing_award(query_temp("last_damage_from"), "tongtian", "金鳞怪");
   message_vision ("\n$N一甩尾巴，现出金鱼的原身。\n",me);
   message_vision ("\n天上怒喝一声：金鱼，归我莲花池也！\n",me);
   message_vision ("金鱼闻声，乖乖地一纵身扭着腰摇晃着头游走了。\n",me);

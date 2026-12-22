@@ -1,6 +1,8 @@
 // created 11/22/1997 by snowcat
 #include <ansi.h>
 
+#include "/d/qujing/obstacle_award.h"
+
 inherit NPC;
 
 void create()
@@ -48,7 +50,6 @@ void kill_ob (object ob)
   set_temp("no_return",1);
   set_temp("my_killer",ob);
   ::kill_ob(ob);
-  call_out ("move_to_cave",5+random(10),this_object());
 }
 
 void move_to_cave (object me)
@@ -82,6 +83,9 @@ void unconcious()
   {
     ob->set_temp("obstacle/tianzhu_killed",1);
   }
+  if (! ob)
+    ob = query_temp("last_damage_from");
+  qujing_award(ob, "tianzhu", "玉兔精");
   message_vision ("\n$N现了原形，竟是一只玉兔。\n",me);
   message_vision ("只听远远地传来太阴星君的怒斥：“玉兔儿！”\n",me);
   message_vision ("\n玉兔闻声乖乖地向外跳去。\n",me);

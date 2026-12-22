@@ -43,17 +43,9 @@ int move_player()
     return 1;
   }
 
-  if (! who->query_temp("apply/name") ||
-      who->query_temp("apply/name")[0] != "古怪刁钻")
-  {
-    message_vision ("$N摇摇头：不认得你，不认得你。\n",me);
-    return 1;
-  }
- 
   message_vision ("$N说：$n今天糊涂了也，兄弟我一脚就把你踢进洞里。\n",me,who);
   message_vision ("说着$N飞起一脚，$n顺势往上一跃。\n",me,who);
   who->move("/d/qujing/baotou/dongwai");
   message_vision ("洞口一阵腥风吹来，$N感到一阵突如其来的头晕。\n",who);
-  who->set("mana",0);
   return 1;
 }
