@@ -68,7 +68,7 @@ int main(object me, string target)
 	string *queue;
 	int *depths;
 	int *parents;
-	string d, compass, first_dir, place;
+	string d, compass, first_dir, place, target_id;
 	int front, i, steps, k, sz, dx, dy;
 
 	env = environment(me);
@@ -190,7 +190,12 @@ int main(object me, string target)
 	if( sizeof(miss) )
 		td->request_fill(miss);
 
-	name = (string)ob->name() + "(" + geteuid(ob) + ")";
+	// 显示 finddist 认得的目标 id（如 rizhi jing），而不是克隆对象的 euid
+	// （任务妖 euid 常是召唤者玩家 id qozms，看起来像日雉精(qozms)）。
+	target_id = (string)ob->query("id");
+	if( !target_id || target_id=="" )
+		target_id = geteuid(ob);
+	name = (string)ob->name() + "(" + target_id + ")";
 	place = MISC_D->find_place(where);
 	if( steps<0 )
 		// 走不通（真太远，或沿途房间还没缓存，后台补完下次就通了）也把

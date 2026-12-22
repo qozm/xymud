@@ -174,6 +174,15 @@ int random_place(object me, string* dirs)
 	                          || newob->query("no_mieyao") || !(exit=newob->query("exits")) 
         	                  || sizeof(exit)<1 )
                 	                continue;
+                        // 阴曹地府的死角：鬼门大道 road1/road2 南接缺失的 gateway、
+                        // 北钻进无出口的 road3 永远出不来；荒郊草野 huang / 幽司 roomout
+                        // 没有正常入口（只能单向出来）。任务妖刷在这里玩家根本走不进去搜，
+                        // 会一直「大致在阴曹地府一带」拖到任务超时，别再选这几间。
+                        if( base_name(newob)=="/d/death/road1"
+                        || base_name(newob)=="/d/death/road2"
+                        || base_name(newob)=="/d/death/huang"
+                        || base_name(newob)=="/d/death/roomout" )
+                        continue;
                         	if( me && me->move(newob,1) ) 
 				{
 					me->set("home_dir", dirs[i]);

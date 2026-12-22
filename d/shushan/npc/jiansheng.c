@@ -127,12 +127,10 @@ void _attempt_apprentice(object ob)
 		return;
 	if( ob->query_level()>=125 )
 	{
-		if( ob->query("shilian")!="shushan" )
-		{
-			EMOTE_D->do_emote(this_object(), "hmm",geteuid(ob),CYN,0,0,0);
-			tell_object(ob,CYN+name()+CYN"说道：斩妖除魔之心不可懈，你去于我入那锁妖塔。"NOR"\n");
-			return;
-		}
+		// 2026-12-22：原来这里卡 shilian == "shushan"，但服务端没有任何
+		// 任务/房间会设置 shilian="shushan"（锁妖塔只是个普通房间），
+		// 125 级以后永远拜不了剑圣，内功卡在 1200 级没人教。
+		// 同门长老/掌门直接收 125 级以上弟子（跨门派仍由 apprentice 指令拦住）。
 		EMOTE_D->do_emote(this_object(), "nod",geteuid(ob),CYN,0,0,0);
 		tell_object(ob,CYN+name()+CYN"说道：好，希望" + RANK_D->query_respect(ob) +"多加努力，把我们蜀山剑派发扬光大。\n"NOR);
         	command("recruit " + geteuid(ob) );
