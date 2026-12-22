@@ -232,6 +232,10 @@ varargs string chinese_daoxing(int gain,int flag)
     	string str;
 
     	year=gain/1000;
+	// 2026-12-22：道行已取消封顶，年份可能超过 chinese_number() 的 15 亿上限
+	// （超过会返回「无数」）。超大年份改用阿拉伯数字，保证 hp 面板仍能看出增长。
+	if( !flag && year>=1500000000 )
+		return ""+year+"年";
     	day=(gain-year*1000)/4;
     	hour=(gain-year*1000-day*4)*3;
     	str="";

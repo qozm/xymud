@@ -584,7 +584,14 @@ mixed add(string prop, mixed data)
 	{
 		old = (int)query(prop,1);
 		n = old+(int)data;
-		if( (n<0 || old>=2100000000) && (int)data>0 )
+		// 2026-12-22：取消 21 亿封顶。
+		// 原判据 (n<0 || old>=2100000000) 是 2015 年 32 位 MudOS 时代的遗留
+		// （原版阈值 2109000000，逼近 2^31-1=2147483647），用来防 int 回绕成负数。
+		// 当前驱动 FluffOS v2019.20220507 的 LPC int 恒为 64 位
+		// （±9.22e18），21 亿早已不是"溢出边缘"，只是人为上限：
+		// 道行按每 1000 单位 = 1 年换算，2,100,000,000 = 二百一十万年道行。
+		// 现在只保留真正的 int64 加法溢出保护（n<0 说明加法已回绕）。
+		if( n<0 && (int)data>0 )
 		{
 			tell_object(this_object(),HIR"【系统】你的 "HIY+check[prop]+HIR" 数据濒临溢出边缘，将不再增加。\n"NOR);
 			return 0;
@@ -596,7 +603,7 @@ mixed add(string prop, mixed data)
 			// 先后放宽 ×10（→*1000）、再 ×10（→*10000）仍嫌不够，
 			// 最终按玩家要求整个取消钳制——学技能消耗多少就有多少，
 			// 潜能随任务奖励自由增长，不再按等级封顶。
-			// hp.c 面板也同步不再显示上限值。21 亿溢出保护保留。
+			// hp.c 面板也同步不再显示上限值。int64 加法溢出保护保留。
 			case "combat_exp" :
 				if( (int)data>0 )
 				{
@@ -643,28 +650,10 @@ mixed add(string prop, mixed data)
 					}
 				}
 				break;
-			case "daoxing" :
-				if( (int)data>0 )
-				{
-					// 2026-12-19：玩家道行进账钳制 = query_max_daoxing() × 10000。
-					// 原因：道行上限被等级限制（query_max_daoxing 按等级分档），
-					// 玩家要求在原 ×100 基础上放宽，先 ×10（×1000）后觉得不够
-					// 再 ×10（×10000），累计为原始上限的 100 倍。
-					// 注意不能改 query_max_daoxing() 本身——任务妖的道行强度
-					// 也按它生成（chard.c/beast.c/monster.c），改了妖会跟着变强。
-					max = this_object()->query_max_daoxing() * 10000;
-					if( this_object()->query("daoxing")>=max )
-					{
-						this_object()->set("daoxing",max);
-						if( time()>this_object()->query("channel/last_warr")+600 )
-                                                {
-                                                        tell_object(this_object(),HIG"【系统】你当前的等级只支持"HIG+COMBAT_D->chinese_daoxing(max)+"道行"HIG"。\n"NOR);
-                                                        this_object()->set("channel/last_warr",time());
-                                                }
-						return 0;
-					}
-				}
-				break;
+			// 2026-12-22：道行按等级钳制 (query_max_daoxing()*10000) 也一并删除，
+			// 与潜能一致：任务奖励自由进账，不再按等级封顶。
+			// 保留 query_max_daoxing() 原样——任务妖/NPC 强度仍按它生成
+			// （chard.c/beast.c/monster.c），动它妖会跟着变强。
 		}
 	}
 	return ::add(prop, data);
