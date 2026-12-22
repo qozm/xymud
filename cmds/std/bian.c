@@ -51,11 +51,19 @@ int main(object me, string arg)
         	} 
         	else	return notify_fail("你想变成谁？\n");
 	}
-	else 
+	else
 	{
 		if( who->query_temp("no_bian") )
 			return notify_fail(who->name()+"朝你摇了摇头。\n");
-        	spells = me->query_skill("spells");
+		// 2026-12-22：别让玩家（和机器人）变成昏迷/已死的角色。
+		// 变身成非活物后 feature/command.c 只放行 bian/look/chat/say/tell/reply，
+		// 其余命令（hp/i/走路/打怪）全被「别忘了你现在是一个XX！」拦掉：
+		// 人被怪围着打，连还手和跑路都做不到，只能干等法力耗尽自动现形
+		// （法力满的话要等几十分钟），基本等于任人宰割。
+		// 变石头、变符咒这类（本身不是活物的道具）不受影响。
+		if( who->is_character() && !living(who) )
+			return notify_fail(who->name()+"已经昏过去了，你变不成它。\n");
+		spells = me->query_skill("spells");
 		mana=me->query("mana");
 		if( spells<25 )
 	   		return notify_fail("你的法术不够。\n");
