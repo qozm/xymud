@@ -1,5 +1,7 @@
 // created 12/18/1997 by snowcat
 
+#include <ansi.h>
+
 inherit NPC;
 
 void create()
@@ -42,10 +44,25 @@ void create()
 void die ()
 {
   object me = this_object();
+  object killer = query_temp("last_damage_from");
+  int reward;
+
   message_vision ("\n一阵风吹来，传来天上李老君的声音：牛儿回家也！\n",me);
   message_vision ("\n$N闻声现了原身，果然是一头大青牛。\n",me);
   message_vision ("大青牛沿着李老君声音的方向奔去",me);
-  destruct (me); 
+  // 2026-12-22：原来打死金兜洞大王没有任何结算，取经第 7 关永远不算完成；
+  // 击败后记 obstacle/jindou done（obstacles 指令/score 按此计劫难数）并结算奖励。
+  if( objectp(killer) && userp(killer) && killer->query("obstacle/jindou")!="done" )
+  {
+    reward = 200000 + random(100000);
+    killer->set("obstacle/jindou", "done");
+    killer->add("obstacle/number", 1);
+    killer->add("daoxing", 3000 + random(600));
+    killer->add("combat_exp", reward);
+    tell_object(killer, HIY"【系统】你击败了独角兕大王，顺利闯过西行又一关！\n"NOR);
+    killer->save();
+  }
+  destruct (me);
 }
 
 void unconcious ()
