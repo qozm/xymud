@@ -6,6 +6,8 @@
 // 还会把整个驱动卡住）。出口一律问 tianyand 缓存 daemon：
 // 已加载的房间用实时出口，未加载的用缓存；没缓存的房间记入后台补缓存
 // 队列，千里眼先把「太远了+大致位置」秒回，后台补完后下一次提问就有步数。
+// 隐藏通路（潜水 dive、跳涧 jump 等 add_action 的动作边）由 tianyand 的
+// 动作边表补进出口表，所以潭里/洞里的目标也能算出步数与首步方向。
 #include <ansi.h>
 
 inherit F_CLEAN_UP;
@@ -35,6 +37,18 @@ string fd_norm(string p)
 	idx = strsrch(p, "#");
 	if( idx > 0 ) p = p[0..idx-1];
 	return p;
+}
+
+// 首步方向的中文注解：动作边（dive/jump…）不是普通出口，标一下更直观。
+// 机器人解析的仍是英文原词（先往 dive），注解只给人看。
+string fd_dir_label(string d)
+{
+	if( !d ) return "";
+	if( d=="dive" )  return "dive（潜水）";
+	if( d=="jump" )  return "jump（跳）";
+	if( d=="swim" )  return "swim（游）";
+	if( d=="climb" ) return "climb（攀）";
+	return d;
 }
 
 int main(object me, string target)
@@ -185,7 +199,7 @@ int main(object me, string target)
 			+place+HIY"，就在身边。\n"NOR);
 	else
 		tell_object(me, HIY"千里眼掐指一算："+name+HIY"距你 "+steps+" 步，位于"
-			+place+HIY"，在你"+compass+HIY"方（先往 "+first_dir+HIY"）。\n"NOR);
+			+place+HIY"，在你"+compass+HIY"方（先往 "+fd_dir_label(first_dir)+HIY"）。\n"NOR);
 	return 1;
 }
 
@@ -199,6 +213,7 @@ int help(object me)
 全民开放：不限等级、不耗法力、无冷却，随时可用。
 远处的区域千里眼需要先「踩点」记路：第一次问可能只报大致位置，
 稍等几秒再问一次就有精确步数了。
+潭里、洞里这类隐藏通路（潜水、跳涧）也算步数，首步会报「先往 dive」之类。
 HELP
 	);
 	return 1;

@@ -24,6 +24,44 @@ inherit F_SAVE;
 // room_path -> ({ int 记录时间, mapping 出口表 })，出口表为 0 表示加载失败
 mapping cache = ([]);
 
+// ── 动作边（隐藏通路）────────────────────────────────────────────────────
+// init() 里 add_action 的命令（潜水 dive、跳涧 jump、翻石壁 jump shi bi…）
+// 不在 set("exits") 里，而 finddist 的 BFS 只认 exits，于是潭里、洞里的目标
+// 永远算不出步数，只会回一句「太远了，算不出步数」——机器人因此只知道
+// 「大致在碧波潭一带」，却不知道往哪走、还差几步。
+// 这里把已知的动作边并进出口表：测距能穿过隐藏通路，机器人还能拿到
+// 首步方向（先往 dive / 先往 jump）。
+//
+// 方向名用动作原词；具体命令由房间自己决定（jump / jump shi bi / dive），
+// 机器人在 mudbot/map.py 的 SPECIAL_EDGES 里有一份对应的镜像表。
+// ⚠ 这里只收「不带参数、不看条件就能走」的动作边：带参数（如 dive keng）
+//   或有门槛的（盘丝岭跃涧要 40 级 + 黄钱），BFS 照样会算步数，
+//   机器人自己会在寻路阶段按等级/道具门槛拦下来。
+mapping special_edges = ([
+    // 碧波潭：古渡口 dive 潜到潭底小径（身上要有避水咒或龙宫门派）
+    "/d/qujing/bibotan/gudu"       : ([ "dive" : "/d/qujing/bibotan/tandi3" ]),
+    // 碧波潭后花园八卦阵：任意一卦房 jump 跳进芙蓉亭（暗房）
+    "/d/qujing/bibotan/hua_qian"   : ([ "jump" : "/d/qujing/bibotan/furong" ]),
+    "/d/qujing/bibotan/hua_dui"    : ([ "jump" : "/d/qujing/bibotan/furong" ]),
+    "/d/qujing/bibotan/hua_gong"   : ([ "jump" : "/d/qujing/bibotan/furong" ]),
+    "/d/qujing/bibotan/hua_kan"    : ([ "jump" : "/d/qujing/bibotan/furong" ]),
+    "/d/qujing/bibotan/hua_ken"    : ([ "jump" : "/d/qujing/bibotan/furong" ]),
+    "/d/qujing/bibotan/hua_kun"    : ([ "jump" : "/d/qujing/bibotan/furong" ]),
+    "/d/qujing/bibotan/hua_li"     : ([ "jump" : "/d/qujing/bibotan/furong" ]),
+    "/d/qujing/bibotan/hua_zhen"   : ([ "jump" : "/d/qujing/bibotan/furong" ]),
+    // 龙宫：东海之滨 dive 潜到海底（同样要避水咒）
+    "/d/changan/eastseashore"     : ([ "dive" : "/d/sea/under1" ]),
+    // 鹰涧深涧：lakeside3 dive（要避水咒）
+    "/d/qujing/yingjian/lakeside3": ([ "dive" : "/d/qujing/yingjian/jiandi1" ]),
+    // 盘丝岭涧口跃涧
+    "/d/qujing/pansi/jiankou1"    : ([ "jump" : "/d/qujing/pansi/jiankou2" ]),
+    "/d/qujing/pansi/jiankou2"    : ([ "jump" : "/d/qujing/pansi/jiankou1" ]),
+    // 大雪山雪阶翻石壁（命令是 jump shi bi）
+    "/d/xueshan/xuejie"           : ([ "jump" : "/d/xueshan/wuchang-s" ]),
+    "/d/xueshan/xuejie-2"         : ([ "jump" : "/d/xueshan/shanpo" ]),
+    "/d/xueshan/xuejie-3"         : ([ "jump" : "/d/xueshan/no4-enter" ]),
+]);
+
 nosave string *fill_queue = ({});
 nosave int filling = 0;
 nosave int last_save = 0;
@@ -85,6 +123,29 @@ void note_exits(string room_path, mapping exits)
     }
 }
 
+// 把动作边并进出口表：返回新的 mapping，不动缓存
+// （缓存只存服务端真实出口，动作边是「服务端静态表」的一部分，实时补即可）
+mapping merge_special(string room_path, mapping exits)
+{
+    mapping sp;
+    mapping out;
+    string *dirs;
+    int i;
+
+    room_path = norm_path(room_path);
+    sp = special_edges[room_path];
+    if (!mapp(sp)) return exits;
+    out = ([]);
+    if (mapp(exits))
+    {
+        dirs = keys(exits);
+        for (i = 0; i < sizeof(dirs); i++) out[dirs[i]] = exits[dirs[i]];
+    }
+    dirs = keys(sp);
+    for (i = 0; i < sizeof(dirs); i++) out[dirs[i]] = sp[dirs[i]];
+    return out;
+}
+
 // BFS 查出口：已加载的房间返回实时出口（顺带刷新缓存），未加载的查缓存。
 // 返回 0 表示既没加载也没缓存（或缓存过期），调用方自行记入补缓存队列。
 mapping query_exits(string room_path)
@@ -100,7 +161,7 @@ mapping query_exits(string room_path)
         ex = norm_exits(room->query("exits"));
         if (ex) {
             cache[room_path] = ({ time(), ex });
-            return ex;
+            return merge_special(room_path, ex);
         }
         // 已加载但确实没有出口（死路房间）：记负缓存，
         // 免得每次 BFS 都把它当冷房间反复记入补缓存队列
@@ -116,7 +177,7 @@ mapping query_exits(string room_path)
         return 0;
     }
     if (time() - ent[0] >= CACHE_TTL) return 0;
-    return ent[1];
+    return merge_special(room_path, ent[1]);
 }
 
 // 后台补缓存：把 BFS 撞到的冷房间排进队列，分批加载出口入库。
@@ -194,5 +255,6 @@ void process_fill()
 
 // 运维查看用
 mapping query_cache() { return cache; }
+mapping query_special_edges() { return special_edges; }
 int query_cache_size() { return sizeof(cache); }
 int query_fill_queue() { return sizeof(fill_queue); }
