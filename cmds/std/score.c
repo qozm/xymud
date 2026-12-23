@@ -2,6 +2,7 @@
 #include <ansi.h>
 #include <combat.h>
 #include <mudlib.h>
+#include <obstacle.h>
 
 inherit F_CLEAN_UP;
 
@@ -31,9 +32,10 @@ int main(object me, string arg)
 {
         object ob;
         mapping my,apply;
-        string line, str, skill_type, *marks,str1;
+        string line, str, skill_type, *marks,str1, key;
+        mixed order;
         object weapon;
-        int i, attack_points, dodge_points, parry_points,obstacles,dntg;
+        int i, attack_points, dodge_points, parry_points,obstacle_count,done_count,total,dntg;
 
         seteuid(getuid(me));
         if(!arg)
@@ -162,12 +164,66 @@ int main(object me, string arg)
 	line+= sprintf(" 物理命中率 "HIC"%d%%"NOR" 物理闪避率 "HIC"%d%%"NOR" 物理招架率 "HIC"%d%%"NOR"\n\n",apply["combat_succ"],apply["combat_dodge"],apply["combat_parry"],);
         line+= "〖"HIC"江湖威望"NOR"〗："+HIR""+(int)ob->query("xyscore")+NOR+"\t\t〖"HIC"门派忠诚度"NOR"〗"+HIR""+(int)ob->query("faith")+NOR+"\n\n";
 
-	obstacles = ob->query("obstacle/number");
-        if(obstacles)
-                line += sprintf(RED" 西天取经"NOR"：你已经历了"RED"%s"NOR"道劫难。\n", chinese_number(obstacles));
+	obstacle_count = ob->query("obstacle/number");
+        if(obstacle_count)
+                line += sprintf(RED" 西天取经"NOR"：你已经历了"RED"%s"NOR"道劫难。\n", chinese_number(obstacle_count));
                 else line += RED" 西天取经"NOR"：你还未曾踏上取经之路\n";
-        if(obstacles)
-                line+= sprintf(RED" 西天取经"NOR"：你还剩"RED"%s"NOR"根救命毫毛。\n", chinese_number(check_haomao(ob)));                
+        if(obstacle_count)
+                line+= sprintf(RED" 西天取经"NOR"：你还剩"RED"%s"NOR"根救命毫毛。\n", chinese_number(check_haomao(ob)));
+        total = sizeof(obstacle_keys);
+        done_count = 0;
+        for( i = 0; i < total; i ++ )
+                if( ob->query("obstacle/"+obstacle_keys[i]) == "done" )
+                        done_count ++;
+        line += sprintf("  %s┌─ 取经进度：已过 %s%d%s / %d 关 ──────────────────%s\n",
+                HIC, HIG, done_count, HIC, total, NOR);
+        if( done_count > 0 )
+        {
+                // 已过按实际过关先后顺序展示（obstacle/order）；老存档没有
+                // order 时，再把剩下的已过关卡按关卡顺序补在后面。
+                order = ob->query("obstacle/order");
+                if( !arrayp(order) ) order = ({});
+                // 老存档已有 done 但当时没记 order：这些算更早过的旧进度，
+                // 按关卡顺序排在前面；升级后新过的关卡再按 order 顺序排在后面。
+                for( i = 0; i < total; i ++ )
+                {
+                        key = obstacle_keys[i];
+                        if( ob->query("obstacle/"+key) != "done" )
+                                continue;
+                        if( member_array(key, order) != -1 )
+                                continue;
+                        line += sprintf("  %s│%s %s[已过]%s%s\n",
+                                HIC, NOR, HIG, NOR, obstacles[key]);
+                }
+                for( i = 0; i < sizeof(order); i ++ )
+                {
+                        key = order[i];
+                        if( !stringp(key) || !obstacles[key] )
+                                continue;
+                        if( ob->query("obstacle/"+key) != "done" )
+                                continue;
+                        line += sprintf("  %s│%s %s[已过]%s%s\n",
+                                HIC, NOR, HIG, NOR, obstacles[key]);
+                }
+        }
+        else
+                line += sprintf("  %s│%s %s（尚无已通过的关卡）%s\n",
+                        HIC, NOR, HIY, NOR);
+        line += sprintf("  %s├─ 未过 %d 关 ────────────────────────────────────%s\n",
+                HIC, total - done_count, NOR);
+        if( total - done_count > 0 )
+                for( i = 0; i < total; i ++ )
+                {
+                        key = obstacle_keys[i];
+                        if( ob->query("obstacle/"+key) == "done" )
+                                continue;
+                        line += sprintf("  %s│%s %s[未过]%s%s\n",
+                                HIC, NOR, HIY, NOR, obstacles[key]);
+                }
+        else
+                line += sprintf("  %s│%s %s（全部关卡已通过）%s\n",
+                        HIC, NOR, HIG, NOR);
+        line += sprintf("  %s└────────────────────────────────────────────────%s\n", HIC, NOR);
         //line += sprintf(RED" 钟馗抓鬼"NOR"：你已替钟馗抓拿了"HIR"%d"NOR"只恶鬼。\n", ob->query("新任务/抓鬼总数"));
         dntg = ob->query("dntg/number");
              if (dntg == 0) line += " "RED"大闹天宫"NOR"：你还未曾大闹天宫\n";

@@ -3,12 +3,28 @@
 
 #include <ansi.h>
 
+// 记录过关先后顺序：obstacle/order 是按完成时间追加的关卡 key 数组。
+void qujing_mark_done(object who, string key)
+{
+  mixed order;
+
+  if( !objectp(who) || !stringp(key) || !key ) return;
+  order = who->query("obstacle/order");
+  if( !arrayp(order) ) order = ({});
+  if( member_array(key, order) == -1 )
+    {
+      order += ({ key });
+      who->set("obstacle/order", order);
+    }
+}
+
 // 取经关卡结算：击败关键 NPC 后标记 obstacle/<key> done 并累计劫难数/奖励。
 void qujing_award(object killer, string key, string label)
 {
   if( !objectp(killer) || !userp(killer) ) return;
   if( killer->query("obstacle/"+key) == "done" ) return;
   killer->set("obstacle/"+key, "done");
+  qujing_mark_done(killer, key);
   killer->add("obstacle/number", 1);
   killer->add("daoxing", 3000 + random(600));
   killer->add("combat_exp", 200000 + random(100000));

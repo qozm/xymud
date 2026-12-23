@@ -1,5 +1,6 @@
 // by snowcat 11/6/1997
 
+#include "/d/qujing/obstacle_award.h"
 inherit NPC;
 
 int test_player (object who);
@@ -197,6 +198,7 @@ void announce_success (object who)
     return;
   i = random(600);
   who->add("obstacle/number",1);
+  qujing_mark_done(who, "qinfa");
   who->set("obstacle/qinfa","done");
   who->add("daoxing",i+3000);
   command("chat "+who->query("name")+"灭法国劝朕归依佛门，朕改国号为钦法国！");

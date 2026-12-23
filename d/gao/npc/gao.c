@@ -1,5 +1,6 @@
 // gao.c
 
+#include "/d/qujing/obstacle_award.h"
 inherit NPC;
 int zhuyao();
 
@@ -61,6 +62,7 @@ void announce_success (object who)
 
   i = random(600);
   who->add("obstacle/number",1);
+  qujing_mark_done(who, "gao");
   who->set("obstacle/gao","done");
 //  ob=new("/clone/jian");
 //  ob->move(who);

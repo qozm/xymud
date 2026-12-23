@@ -30,3 +30,12 @@ mapping obstacles = ([
 "gao"        : " 25. 高老庄",
 "jz"         : " 26. 江州／金山寺",
 ]);
+
+// 按 score 展示顺序排列的取经关卡 key（与上面 obstacles 映射一一对应）
+string *obstacle_keys = ({
+  "wuzhuang", "baoxiang", "pingding", "wuji", "chechi", "tongtian",
+  "jindou", "nuerguo", "dudi", "firemount", "jilei", "jisaiguo",
+  "jingjiling", "xiaoxitian", "zhuzi", "pansi", "biqiu", "wudidong",
+  "qinfa", "yinwu", "fengxian", "yuhua", "jinping", "tianzhu",
+  "gao", "jz",
+});

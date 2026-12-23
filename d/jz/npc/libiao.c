@@ -2,6 +2,7 @@
 
 inherit NPC;
 #include <ansi.h>
+#include "/d/qujing/obstacle_award.h"
 void create()
 {
         set_name("李彪", ({"li biao","libiao","li"}));
@@ -41,6 +42,7 @@ void jz_finish (object who)
 
 	i = random(700);
 	who->add("obstacle/number",1);
+	qujing_mark_done(who, "jz");
 	who->set("obstacle/jz","done");
 	who->add("daoxing",i+3000);
 	if (environment(who))

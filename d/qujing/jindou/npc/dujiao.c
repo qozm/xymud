@@ -1,6 +1,7 @@
 // created 12/18/1997 by snowcat
 
 #include <ansi.h>
+#include "/d/qujing/obstacle_award.h"
 
 inherit NPC;
 
@@ -55,6 +56,7 @@ void die ()
   if( objectp(killer) && userp(killer) && killer->query("obstacle/jindou")!="done" )
   {
     reward = 200000 + random(100000);
+    qujing_mark_done(killer, "jindou");
     killer->set("obstacle/jindou", "done");
     killer->add("obstacle/number", 1);
     killer->add("daoxing", 3000 + random(600));

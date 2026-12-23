@@ -2,6 +2,7 @@
 
 inherit NPC;
 #include <ansi.h>
+#include "/d/qujing/obstacle_award.h"
 void create()
 {
 	set_name("观音菩萨", ({ "guanyin pusa", "guanyin", "pusa" }));
@@ -78,6 +79,7 @@ void announce_success (object who)
 
   	i = random(700);
   who->add("obstacle/number",1);
+  qujing_mark_done(who, "jz");
   who->set("obstacle/jz","done");
   who->add("daoxing",i+3000);
   command("chat "+who->query("name")+"杀死刘洪等人，救出光蕊。");
