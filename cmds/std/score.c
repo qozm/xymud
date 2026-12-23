@@ -2,9 +2,9 @@
 #include <ansi.h>
 #include <combat.h>
 #include <mudlib.h>
-#include <obstacle.h>
 
 inherit F_CLEAN_UP;
+#include <obstacle.h>
 
 string display_attr(int gift, int value);
 string status_color(int current, int max);
