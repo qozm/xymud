@@ -27,8 +27,11 @@ int valid_leave (object who, string dir)
   if (dir == "eastdown")
     return ::valid_leave (who,dir);
 
+  // 40 级以上正常通过；只有巫师主动开 env/test 时才继续触发陷阱供测试。
+  // 旧代码对所有巫师都触发，导致被授予 (admin) 的机器人高等级还会在这里
+  // 被迷烟放倒，浪费 60 秒。
   if (who->query_level()>=40 &&
-      ! wizardp(who))
+      !(wizardp(who) && who->query("env/test")))
     return ::valid_leave (who,dir);
 
   switch (random(3))
