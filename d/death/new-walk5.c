@@ -33,7 +33,9 @@ int valid_leave(object me, string dir)
 	if(dir == "north") 
 	{
         	if((string)me->query("family/family_name")!="阎罗地府" 
-        	 && !me->is_yinshen() ) 
+        	 && !me->is_yinshen()
+        	 && !me->query("dntg/hell")
+        	 && !me->query_temp("dntg_hell/next") ) 
         	{
 			if (objectp(present("niutou gui", environment(me))))
         			return notify_fail("牛头鬼暴喝几声：擅闯阎罗殿，这不是找死吗？\n");
