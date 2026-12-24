@@ -22,13 +22,8 @@ setup();
 }
 
 void init() {
-  object* jingubang;
   object shentie;
   if (present("shen tie",this_object())) return;
-  jingubang=children(__DIR__"obj/jingubang");
-//  write((string)sizeof(jingubang)+"\n");
-
-  if (sizeof(jingubang)>1) return;
   shentie=new(__DIR__"obj/shentie");
   shentie->move(this_object());
 }

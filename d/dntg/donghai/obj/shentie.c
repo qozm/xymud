@@ -44,6 +44,10 @@ if (who->query("dntg/donghai")=="done") {
 message_vision("$N大喝一声＂小，小，小！但神铁一点反应也没有发生。\n", who);
 return 1;
   }
+  if (who->query("dntg/donghai")=="hua gan ji") {
+message_vision("$N大喝一声＂小，小，小！但神铁已经缩成金箍棒了，快去找找。\n", who);
+return 1;
+  }
 
   if (who->query("mana") < 500) 
      message_vision("$N大喝一声＂小，小，小！但什么也没有发生。\n", who);
@@ -58,7 +62,6 @@ return 1;
        message_vision("$N大喝一声＂小，小，小！＂\n只见神铁缩成了一根闪闪放光的金箍棒。\n", who);
        ob->move(environment(me));
        who->set("dntg/donghai", "hua gan ji");
-       destruct (me);
        }
     }        
   return 1;

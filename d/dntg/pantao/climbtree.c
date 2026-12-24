@@ -17,7 +17,7 @@ int do_climb(string arg)
 
   bulb=all_inventory();
   for (int i=0;i<sizeof(bulb);i++) 
-     if (living(bulb[i]) && bulb[i]!=me)
+     if (living(bulb[i]) && bulb[i]!=me && !userp(bulb[i]))
         return notify_fail("当着别人的面上树偷桃？不妥不妥。\n");
   dest=__DIR__+(string)this_object()->query("up");
   tell_object(me,"你笨手笨脚地向上爬去。\n");

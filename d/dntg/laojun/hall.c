@@ -43,6 +43,8 @@ void init() {
       if (!present("jindan", this_object())) {
         ob = new(__DIR__"obj/jindan");
         if (ob) ob->move(this_object());
+        ob = new(__DIR__"obj/jindan");
+        if (ob) ob->move(this_object());
       }
     }
   }
