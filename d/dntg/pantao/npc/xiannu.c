@@ -15,7 +15,7 @@ void create()
   set("per", 30);
   set("int", 30);
   set("attitude", "friendly");
-  
+  set("dntg_wang", 1); // 五雷打晕时触发 die() 离场并计数
     set("combat_exp", 500000);
   set("daoxing", 300000);
 
