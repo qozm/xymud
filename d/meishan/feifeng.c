@@ -29,6 +29,12 @@ LONG);
 
 void init()
 {
+        object erlang;
+        ::init();
+        if (!present("erlang zhenjun", this_object())) {
+                erlang = new(__DIR__"npc/erlang");
+                if (erlang) erlang->move(this_object());
+        }
         add_action("do_jump","jump");
 }
 
