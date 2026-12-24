@@ -101,22 +101,8 @@ who->set("dntg/bagualu","done");
 
        }
 
-// check if there is ppl in laojunlu 
-     this_object()->set("laojunlu","none");
-     for (ii=0;ii<8;ii++)
-       {
-       strluzi="/d/dntg/laojunlu/laojunlu"+(string)ii;
-       luzi = load_object(strluzi);
-       if (luzi->query("has_ppl")=="yes")
-        this_object()->set("laojunlu","passing");
-       }   
-     if (this_object()->query("laojunlu") == "passing") 
-       {
-       this_object()->command("hmm");
-       return ;
-       }
-     else 
-       {
+// 允许多个角色各自进入八卦炉历练，不再因炉中已有他人而拒绝
+     {
         message_vision("玉帝怒道："+who->query("name")
            +"！你这"+RANK_D->query_rude(who)
            +"在下界时屡犯天条，朕一再容你，\n"
