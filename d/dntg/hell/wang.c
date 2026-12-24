@@ -10,6 +10,12 @@ mapping name=(["qingguang":"秦广王","songdi":"宋帝王","chujiang":"楚江�
 
 string get_next(object);
 
+void setup()
+{
+	set("dntg_wang", 1);
+	::setup();
+}
+
 void init() 
 {
 	object me=this_object();

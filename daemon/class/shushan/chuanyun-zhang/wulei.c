@@ -227,6 +227,11 @@ int perform(object me, object target)
 		{
 			target->unconcious();
 		}
+		else if( target->query("dntg_wang") )
+		{
+			// 十殿阎王以“投降”代替死亡，五雷打晕即触发其 die() 让出线索
+			target->unconcious();
+		}
 		else
 		{
 			me->remove_enemy(target);
