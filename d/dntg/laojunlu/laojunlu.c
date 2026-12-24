@@ -22,7 +22,15 @@ LONG );
 ]));
 
      set("has_ppl","no");
+     set("is_laojunlu", 1);
 setup();
+}
+
+void respawn_huoshen()
+{
+  object ob;
+  ob = new(__DIR__"npc/huoshen");
+  if (ob) ob->move(this_object());
 }
 
 void init() 

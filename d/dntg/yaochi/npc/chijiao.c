@@ -67,9 +67,6 @@ LONG);
 
         set("chat_msg", ({
             "赤脚大仙叹道：怎么还没到开蟠桃会的日子？老夫都等不及了。\n",
-            (: random_move :),
-            (: random_move :),
-            (: random_move :),
         }) );
         set("chat_chance", 10);
 }
@@ -139,7 +136,6 @@ int do_pian(string arg) {
   letter=new(__DIR__"obj/letter");
   if (letter->move(liar))
     message_vision(HIY"$N走得匆忙，袍袖内不慎落下张纸片，$n眼明手快，一把接住，揣在怀里。\n"NOR,me,liar);
-  destruct(me);
   return 1;
 }
 

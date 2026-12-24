@@ -37,12 +37,7 @@ void create()
 
 void heart_beat() {
    object env,me=this_object();       
-   set("eff_kee", 4000);
-   set("eff_sen", 4000);
-   set("kee",4000);
-   set("sen",4000);
-   set("force",500);
-       
+
    ::heart_beat();
   
   if (!env=environment(me)) return;

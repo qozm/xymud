@@ -14,7 +14,7 @@ LONG );
 
 
 set("exits", ([
-//  "east"    : "/d/dntg/laojun/gate",
+  "east"    : "/d/dntg/laojun/gate",
   "south"   : "/d/dntg/sky/yunlue3",
   "north"   : __DIR__"wmj5",
 ]));

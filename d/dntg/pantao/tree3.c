@@ -16,7 +16,7 @@ void create()
         ]));
 
         set("objects", ([
-               __DIR__"obj/pantao1": 2,
+               __DIR__"obj/pantao1": 5,
               ]));
 
         setup();

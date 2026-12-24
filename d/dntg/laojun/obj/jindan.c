@@ -52,6 +52,7 @@ int do_eat(string arg)
   if (r<30) r=30;
 
   message_vision(HIG "$N捏起金丹送进嘴里，如嚼炒豆般吃了。\n" NOR, me);
+  if (me->query("dntg/laojun") != "done") me->add("dntg/number",1);
   me->set("dntg/laojun","done");
   if (time()-me->query("jindan_last_eaten")<ONEDAY) return 1;
   if (random(r)>28) {

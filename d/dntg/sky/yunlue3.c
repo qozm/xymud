@@ -17,7 +17,7 @@ set("exits", ([
   "west"   : __DIR__"yunlue2",
   "east"   : __DIR__"yunlue4",
   "north"   : "/d/dntg/yaochi/wmj4",
-  "northeast" :"/d/dntg/laojun/laojunmaze0.c",
+  "northeast" :"/d/dntg/laojun/laojunmaze0",
   "south"   : "/d/dntg/yaochi/wmj3",
 ]));
 

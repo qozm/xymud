@@ -2,6 +2,8 @@
 
 inherit NPC;
 
+string give_fu();
+
 void create()
 {
 	set_name("云童",({"yun tong","yun shen","tong"}));
@@ -24,13 +26,25 @@ void create()
 	map_skill("dodge", "jindouyun");
 	map_skill("unarmed", "puti-zhi");
 	set("inquiry", ([
-  		"起云"   : "有张灵符可以起云，但我不能给你。",
-  		"cloud"   : "有张灵符可以起云，但我不能给你。",
+		"起云"   : (: give_fu :),
+		"云灵符" : (: give_fu :),
+		"cloud"   : (: give_fu :),
   		"name"   : "我是云神。",
   		"here"   : "这里就是天宫。",
 	]));
 	setup();
 	carry_object("/d/obj/cloth/xianpao")->wear();
 	carry_object("/d/dntg/sky/obj/yunlingfu");
+}
+
+string give_fu()
+{
+  object who = this_player();
+  object fu;
+  if (present("yun ling fu", who)) return "你已经有云灵符了。\n";
+  fu = new("/d/dntg/sky/obj/yunlingfu");
+  if (fu && fu->move(who)) return "云童交给你一张云灵符。\n";
+  if (fu) destruct(fu);
+  return "你身上拿不下了。\n";
 }
 

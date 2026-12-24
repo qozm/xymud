@@ -58,13 +58,14 @@ int accept_object(object me, object ob)
 {
 
    if ((string)ob->query("id")!="invitation letter") return 0;
+   me->set_temp("yaochi_invited",1);
    call_out("verify",1,me);  
    return 1;
 }      
 
 void verify(object me) {
 
-  if (me->name()!="赤脚大仙") {
+  if (me->name()!="赤脚大仙" && !me->query_temp("yaochi_invited")) {
     tell_object(me,"你一抬头，发现金甲卫士正把一道锐利的目光向你投来。\n");
     command("hmm");
     command("say 这张请柬明明是给赤脚大仙的，怎么到了你的手里？！");

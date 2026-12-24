@@ -16,6 +16,7 @@ LONG );
 
 set("exits", ([
   "north"   : __DIR__"maze1",
+  "up"      : "/d/dntg/hgs/tiebanqiao",
 ]));
 
 

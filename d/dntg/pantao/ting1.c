@@ -26,3 +26,15 @@ LONG);
   setup();
 }
 
+
+void init()
+{
+  object who = this_player();
+  object fairy;
+  if (!objectp(who) || !userp(who)) return;
+  if (who->query("dntg/pantao") == "done") return;
+  if (present("xian", this_object())) return;
+  if (who->query_temp("pantao/黄衣仙女")) return;
+  fairy = new(__DIR__"npc/xiannu1");
+  if (fairy) fairy->move(this_object());
+}

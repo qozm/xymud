@@ -136,6 +136,7 @@ void announce(object ob) {
    me->set("id","xi wangmu");
    command("chat "+ob->query("name")+"这"+RANK_D->query_rude(ob)+
             "胆大包天，监守自盗，偷吃蟠桃，气杀老身了！");
+   ob->add("dntg/number",1);
    ob->set("dntg/pantao","done");
 log_file("dntg",sprintf("%s(%s) passed pantao-yuan on %s\n",ob->name(1), geteuid(ob), ctime(time()) ) );
 }

@@ -42,8 +42,9 @@ int do_complain(string arg)
   	}
   	if( name[complainee]!=me->name()) 
   	{
-    		message_vision("\n$N皱了皱眉头，对$n说道：“此事非我经手，"+"冤有头，债有主，哪个遣人勾你，你去找哪个吧。”\n\n",me,ob);
-    		ob->set_temp("dntg_hell/next",get_next(me));
+		string nxt=get_next(me);
+		ob->set_temp("dntg_hell/next",nxt);
+		message_vision("\n$N皱了皱眉头，对$n说道：“此事非我经手，"+"冤有头，债有主，此事乃"+name[nxt]+"传文至此，你去找他吧。”\n\n",me,ob);
     		return 1;
   	}
   	ob->delete_temp("dntg_hell/ready");  
@@ -119,6 +120,7 @@ int do_kill(string arg)
    	message_vision("$N从案上拿出生死簿，提起朱笔，饱蘸浓墨，将$n的名字划去。\n\n",me,ob);
 
    	ob->set("dntg/hell","done");
+	ob->add("dntg/number",1);
    	me->command("chat "+ob->name()+"这"+RANK_D->query_rude(ob)+"逞强行凶，不服拘唤，大闹罗森，强销名号，待我上天禀明玉帝，再来拿你！");
    	me->delete_temp("target");
   	ob->set("life/no_death_decrease",1);

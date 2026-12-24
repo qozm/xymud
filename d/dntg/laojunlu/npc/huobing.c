@@ -68,7 +68,7 @@ void die ()
 
   object me = this_object();
   object ob = query_temp("my_killer");
-  ob->add_temp("dntg/laojunlu_day",1);
+  if (ob) ob->add_temp("dntg/laojunlu_day",1);
   message_vision ("$N消失在火光之中。\n",me);
   destruct (this_object());
   return ;

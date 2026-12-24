@@ -30,8 +30,22 @@ LONG );
 }
 
 void init() {
+  object who=this_player();
+  object ob;
   add_action("do_get",({"get","eat"}));
-  if (userp(this_player()))   call_out("force_leave",300,this_player());
+  if (userp(who)) {
+    call_out("force_leave",300,who);
+    if (who->query("dntg/laojun") != "done") {
+      if (!present("dao shi", this_object())) {
+        ob = new(__DIR__"npc/daoshi");
+        if (ob) ob->move(this_object());
+      }
+      if (!present("jindan", this_object())) {
+        ob = new(__DIR__"obj/jindan");
+        if (ob) ob->move(this_object());
+      }
+    }
+  }
 }
 
 void force_leave(object me) {

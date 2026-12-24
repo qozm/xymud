@@ -59,6 +59,7 @@ void announce(object me) {
      me->query("name")+"溜进瑶池，偷喝了王母娘娘的仙酒。\n"NOR,users());
 //  me->add("gift_modify/con",2);
 
+  me->add("dntg/number",1);
   me->set("dntg/yaochi","done");
 }
 

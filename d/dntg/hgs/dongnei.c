@@ -19,7 +19,6 @@ LONG );
 
 
 	set("objects", ([
-//              __DIR__"npc/mowang" : 1,
 	]));
 
 
@@ -29,6 +28,26 @@ LONG );
 
 void init()
 {
+        object room, wang, me = this_player();
+        if (userp(me) && me->query("dntg/huaguo") == "allow") {
+                if (clonep(this_object())) {
+                        if (!present("hunshi mowang", this_object())) {
+                                wang = new(__DIR__"npc/mowang");
+                                if (wang) {
+                                        wang->move(this_object());
+                                        wang->kill_ob(me);
+                                        me->kill_ob(wang);
+                                }
+                        }
+                } else {
+                        room = clone_object(__FILE__);
+                        if (room) {
+                                me->move(room);
+                                REMOVE_D->add_room(room, 1800);
+                                return;
+                        }
+                }
+        }
         add_action("do_bed", "gosleep");
         add_action("do_bed", "gobed" );
         add_action("do_bed", "bed");

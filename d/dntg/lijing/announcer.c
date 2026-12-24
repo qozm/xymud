@@ -21,6 +21,7 @@ void announce1(object winner,object env) {
     winner->add("cor",2);
     tell_object(winner,HIC"你得到了两点胆识！\n"NOR);
     winner->set_temp("apply/title",({HIR"齐天大圣"NOR}));
+   winner->add("dntg/number",1);
    winner->set("dntg/lijing","done");
   env->set("host",winner);
   }

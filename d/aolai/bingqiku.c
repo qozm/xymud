@@ -49,7 +49,7 @@ int do_kun(string arg)
   if ( !arg || ( arg != "bingqi" ) ) 
       return notify_fail("你要捆什么？\n");
 
-  if(objectp(present("pian jiang", environment(me)))) 
+  if(objectp(present("pian jiang", environment(me))) && living(present("pian jiang", environment(me))))
      {
      return notify_fail("偏将大喝道：敢动我国兵器库里的东西，反了不成？\n",me);
      }

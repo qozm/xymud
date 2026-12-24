@@ -91,6 +91,7 @@ void die()
 	    && query_temp("current_player"))
 	{
 	   who=query_temp("current_player");
+	   if (who->query("dntg/erlang") != "done") who->add("dntg/number",1);
 	   who->set("dntg/erlang","done");
 	   who->add("cor",2);
 	   tell_object(who,HIW"你觉得自已的胆识一下子增加了不少！\n"NOR);
@@ -172,8 +173,6 @@ return 1;
 	me->set("sen",4000);
 	me->set("force",4000);
 	me->set("mana",4000);
-	me->kill_ob(who);
-	who->kill_ob(me);
 	me->set_temp("current_player",who);
 	me->set_temp("chasing_status",0);
 	me->set_temp("no_damage",1);
@@ -257,6 +256,8 @@ void check_status()
 	   		{
 	   		 me->delete_temp("no_damage");
 	   		 me->set_temp("chasing_status",5);
+					me->kill_ob(who);
+					who->kill_ob(me);
 	   		}
 	   }
 	 

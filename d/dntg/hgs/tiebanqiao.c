@@ -2,6 +2,7 @@
 
 
 #include <room.h>
+#include <ansi.h>
 inherit ROOM;
 inherit "/d/dntg/hell/hell_sleep.c";
 //the starting point of passing dntg_hell
@@ -35,6 +36,7 @@ set("item_desc",(["shi jie":"
 
 set("exits", ([
 "east"   : __DIR__"shifang",
+"out"    : __DIR__"pubu",
 ]));
 
 
@@ -61,7 +63,19 @@ int do_jump(string arg)
         object me;
 
         me = this_player();
-        if ( !arg || ( arg != "bridge" ) ) return  notify_fail("你往哪儿跳？\n");
+        if ( !arg ) return notify_fail("你往哪儿跳？\n");
+        if ( arg == "down" ) {
+                if ( me->query("dntg/huaguo") != "done" )
+                        return notify_fail("桥下波涛汹涌，此刻下去只怕凶多吉少。\n");
+                if ( me->query("dntg/donghai") == "done" )
+                        return notify_fail("东海龙宫的金箍棒已经取过了。\n");
+                if ( me->query("dntg/donghai") != "begin" )
+                        return notify_fail("桥下波涛汹涌，还是先问问崩将军吧。\n");
+                message_vision(HIY "$N纵身跃入铁板桥下的碧波之中，向东海龙宫潜去。\n" NOR, me);
+                me->move("/d/dntg/donghai/haidimigong");
+                return 1;
+        }
+        if ( arg != "bridge" ) return notify_fail("你往哪儿跳？\n");
 
 //        else if ( (random(10)+me->query("kar")+me->query("donation/1000000")) < 40 )
         else if ( random(30)+me->query("kar") < 30 )

@@ -76,7 +76,7 @@ int accept_object(object who, object ob)
           return 1;
           }
 */
-        else if (random(10) != 1)
+        else if (random(3) != 0)
 	  {
           message_vision ("\n$N兴奋的叫道：太好了！要是再多一点儿就更好了。\n",me);
           return 1;

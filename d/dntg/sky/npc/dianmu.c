@@ -2,6 +2,8 @@
 
 inherit NPC;
 
+string give_fu();
+
 void create()
 {
 	set_name("电母",({"dian mu","dian shen","mu"}));
@@ -26,7 +28,8 @@ void create()
 	map_skill("dodge", "jindouyun");
 	map_skill("unarmed", "puti-zhi");
 	set("inquiry", ([
-  		"闪电"   : "没到时候。",
+		"闪电"   : (: give_fu :),
+		"电灵符" : (: give_fu :),
 	]));
    	set_temp("armor_level",50);
    	set_temp("weapon_level",50);
@@ -34,5 +37,16 @@ void create()
 	carry_object(0,"cloth",random(5))->wear();
 	carry_object(0,"shoes",random(5))->wear();
 	add_money("silver", 10);
+}
+
+string give_fu()
+{
+  object who = this_player();
+  object fu;
+  if (present("dian ling fu", who)) return "你已经有电灵符了。\n";
+  fu = new("/d/dntg/sky/obj/dianlingfu");
+  if (fu && fu->move(who)) return "电母交给你一张电灵符。\n";
+  if (fu) destruct(fu);
+  return "你身上拿不下了。\n";
 }
 

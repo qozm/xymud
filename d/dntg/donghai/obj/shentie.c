@@ -57,6 +57,7 @@ return 1;
        ob=new("/d/dntg/donghai/obj/jingubang");
        message_vision("$N大喝一声＂小，小，小！＂\n只见神铁缩成了一根闪闪放光的金箍棒。\n", who);
        ob->move(environment(me));
+       who->set("dntg/donghai", "hua gan ji");
        destruct (me);
        }
     }        

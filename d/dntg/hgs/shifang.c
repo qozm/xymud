@@ -121,7 +121,7 @@ int valid_leave(object me, string dir)
      {
 
         {
-        if(me->query("dntg/huaguo")!="allow")
+        if(me->query("dntg/huaguo")!="allow" && me->query("dntg/huaguo")!="done")
         return notify_fail("几只小猴子跑过来冲你喊到：＂我们正在选猴王，没事别来捣乱。＂\n小猴子又急匆匆的走了。\n");
         }
 

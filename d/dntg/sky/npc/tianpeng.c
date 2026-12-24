@@ -88,15 +88,15 @@ void leave()
 
 void unconcious()
 {
-  object me = this_object(); 
-  /*
-  if (ob && ob->query("dntg/bmw")=="fight")
+  object me = this_object();
+  object ob = me->query_temp("my_killer");
+  object temp_man;
+  if (ob && userp(ob) && ob->query("dntg/bmw")=="fight")
   {
-    ob->set("dntg/bmw","done");
     temp_man = new ("/d/dntg/sky/npc/announcer");
     temp_man->announce_success (ob);
+    destruct(temp_man);
   }
-  */
   message_vision ("\n$N冷哼一声化作一股狂风不见了。\n",me);
   load_object("/obj/empty");
   me->move("/obj/empty");

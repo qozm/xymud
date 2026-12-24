@@ -4,7 +4,7 @@ void falldown(object,object);
 
 void init() {
     object me=this_player();
-    call_out("falldown",5+random(10),me,this_object());
+    call_out("falldown",20+random(20),me,this_object());
 }
 
 void falldown(object me,object env) {

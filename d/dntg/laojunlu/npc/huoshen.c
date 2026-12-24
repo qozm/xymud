@@ -6,7 +6,7 @@ inherit NPC;
 
 void create()
 {
-        set_name("火部神兵", ({"huo bing", "bing"}));
+        set_name("火部神兵", ({"huo shen", "huo bing", "bing"}));
         set("gender", "男性" );
         set("age", 33);
         set("long", "天宫火部大将，久精沙场，手下猛将如云。\n");
@@ -88,8 +88,19 @@ void die ()
 {
   object me = this_object();
   object ob = query_temp("my_killer");
-  ob->add_temp("dntg/laojunlu_day",2);
+  object room = environment(me);
+  object *obs;
+  int i;
+  if (ob) ob->add_temp("dntg/laojunlu_day",2);
   message_vision (HIY"$N消失在火海之中。\n"NOR,me);
+  if (room) {
+    obs = all_inventory(room);
+    for (i = 0; i < sizeof(obs); i++) {
+      if (objectp(obs[i]) && base_name(obs[i]) == __DIR__"huobing")
+        destruct(obs[i]);
+    }
+    if (room->query("is_laojunlu")) room->respawn_huoshen();
+  }
   destruct (this_object());
   return ;
 }

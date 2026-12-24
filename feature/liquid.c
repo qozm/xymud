@@ -52,7 +52,8 @@ int do_drink(string arg)
 		write( name() + (query("liquid/name") ? "已经被喝得一滴也不剩了。\n":"是空的。\n"));
 		return 1;
 	}
-	if( (int)this_player()->query("water") >= (int)this_player()->max_water_capacity() ) 
+	if( query("liquid/type") != "alcohol"
+	&&  (int)this_player()->query("water") >= (int)this_player()->max_water_capacity() )
 	{
 		write("你已经喝太多了，再也灌不下一滴水了。\n");
 		return 1;

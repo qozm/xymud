@@ -52,7 +52,6 @@ int do_sleep (string arg)
   if (!is_drunk(me)) {tell_object(me,"你精神十足，不需要睡觉。\n");return 1;}
   if (me->query("dntg/hell")=="done") return 0;
 //  if(!me->query("HellZhenPass")) return 0
-  if (me->query_temp("dntg_hell/next")) return 0;
 
   message_vision ("$N喝得酩酊大醉，倚在在铁板桥边松阴之下，霎时间睡着了。\n",me);
   remove_call_out ("go_hell");
@@ -73,6 +72,7 @@ void go_hell(object me) {
     "lunzhuan":"轮转王","biancheng":"卞城王","yanluo":"阎罗王" ]);
 
   string wang1=wang[random(10)];
+  me->delete_temp("dntg_hell/ready");
   me->set_temp("dntg_hell/next",wang1);
 
   tell_object(me,HIB"\n睡梦中忽见两人走了过来，大声喝道：“"+me->query("name")+
@@ -90,11 +90,11 @@ void go_hell(object me) {
   }
 
   piwen=new("/d/dntg/hell/piwen");
-  if (random(2)) piwen->move(hei);
-   else piwen->move(bai);
+  piwen->move(me);
   piwen->set("long","    查"+me->query("name")+
              "阳寿已尽，着令黑白无常将其魂魄勾拿归案。\n\n"+
              "                            "+name[wang1]+"  谕\n\n\n");
 
   piwen->set("target",me->query("name"));
+  tell_object(me, "你身上多了一张批文(piwen)。\n");
 }

@@ -29,3 +29,13 @@ set("outdoors", 1);
 
 setup();
 }
+
+void init()
+{
+  object daxian;
+  if (!present("chijiao daxian", this_object()))
+  {
+    daxian = new(__DIR__"npc/chijiao");
+    if (daxian) daxian->move(this_object());
+  }
+}

@@ -48,41 +48,43 @@ void create()
 
 void init()
 {
-	have_fu=1;
 	add_action("do_yao", "yao");
 }
 
 string give_fu(object who)
 {
 	who=this_player();
-	if ( who->query_level()<40 )
+	if ( who->query_level()<10 )
     		return "看来你还不懂怎么呼风唤雨，再好好修炼修炼吧。\n";
+	else if (present("feng ling fu", who))
+		return "你已经有风灵符了。\n";
 	else    
 	{
-        	who->set_temp("need_fengfu", 1);
-        	return "我有张灵符，用它可以起风，你想要吗(yao)？\n";
+		who->set_temp("need_fengfu", 1);
+		return "我有张灵符，用它可以起风，你想要吗(yao)？\n";
         }
 }
 
 int do_yao(string arg)
 {
-	object me=this_object();
-	object who=this_player();
-	object fu;
-	if ( who->query_temp("need_fengfu") ) 
+        object me=this_object();
+        object who=this_player();
+        object fu;
+        if ( who->query_temp("need_fengfu") )
         {
-        	message_vision("$N答道：想要！\n", who);
-        	if (have_fu==1)    
+                who->delete_temp("need_fengfu");
+                message_vision("$N答道：想要！\n", who);
+                message_vision("风婆说道：好吧！你来试试看这玩意灵不灵。\n", who);
+                fu = new ("/d/dntg/sky/obj/fenglingfu");
+                if ( fu && fu->move(who) )
                 {
-                	message_vision("风婆说道：好吧！你来试试看这玩意灵不灵。\n", who);
-                	fu = new ("/d/dntg/sky/obj/fenglingfu");
-                	if ( fu && fu ->move(who) )
-                        {
-                        	message_vision ("$N交给$n一张风灵符。\n",me,who);
-                        	have_fu=0;
-                        }
+                        message_vision ("$N交给$n一张风灵符。\n",me,who);
                 }
-        	else    message_vision("风婆说道：哎呀，实在不好意思，我刚把它给别人了，你等会儿在来要吧。\n", who);
-        	return 1;
+                else
+                {
+                        if (fu) destruct(fu);
+                        message_vision("风婆说道：哎呀，你身上拿不下了。\n", who);
+                }
+                return 1;
         }
 }

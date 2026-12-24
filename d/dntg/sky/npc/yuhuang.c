@@ -29,12 +29,10 @@ void create()
 
   "here"   : "这里就是我的灵霄宝殿",
   "name"   : "哪里来的妖仙，真不懂规矩！",
-/*  
   "官职": (:promote_me :),
   "position": (:promote_me :),
-    "pantao": (: ask_pantao :),
-    "蟠桃园":(:ask_pantao:),
-*/    
+  "pantao": (: ask_pantao :),
+  "蟠桃园":(:ask_pantao:),
  ]));
  setup();
  carry_object("/d/obj/cloth/mangpao")->wear();
@@ -252,18 +250,11 @@ int ask_pantao() {
      call_out ("throws1",1,who);
      return 1;
   }
-  if (who->query_temp("dntg/pantao")=="denied") {
-    command("heng");
-     command("say 说不行就不行，再问也没用！");
-     message_vision("玉皇大帝喝道：来人哪！将他给我乱棍打出！\n",who);
-     call_out ("throws1",1,who);
-     return 1;
-  }
    command("hmm");
    command("consider");
-   if (random(3)) {
+   if (random(3) == 0) {
      command("say 你这人不可靠，我可不放心把蟠桃园交给你管。");
-     who->set_temp("dntg/pantao","denied");
+     who->delete_temp("dntg/pantao");
      return 1;
    }
   this_player()->set_temp("dntg/pantao","doing");

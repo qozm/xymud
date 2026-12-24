@@ -42,6 +42,8 @@ int do_eat(string arg)
   
   if (food_allowed<0) {
      message_vision(HIM"$N连皮带核吞下一枚蟠桃，觉得肚子胀的难受。\n"NOR,me);
+     taohe=new (__DIR__"taohe");
+     taohe->move(me);
      destruct(this_object());
      return 1;
   }
