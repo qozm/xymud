@@ -37,12 +37,13 @@ setup();
 void unconcious ()
 {
   object me = this_object();
+  object env = environment(me);
 
   message_vision ("\n$N喊到：＂快来人哪！有人劫兵器库啦！＂说罢撒腿跑了出去。\n",me);
-  message_vision ("\n另一个$N急急忙忙的赶来。\n",me);
-  powerup(0,1);
+  if (env) message_vision ("\n另一个$N急急忙忙的赶来。\n",me);
   remove_all_killer();
-  all_inventory(environment())->remove_killer(me);
+  if (env) all_inventory(env)->remove_killer(me);
+  destruct(me);
 }
 
 void die ()

@@ -106,13 +106,13 @@ int do_ji(string arg)
 void away(object who)
 {
   object where = this_object();
-  object who1 = present ("pian jiang 1",where);
-  object who2 = present ("pian jiang 2",where);
-  
-  if(!who1) return;
+  object *obs;
+  int i;
 
-  destruct(who1);
-  destruct(who2);
+  obs = all_inventory(where);
+  for (i = 0; i < sizeof(obs); i++)
+    if (objectp(obs[i]) && obs[i]->id("pian jiang"))
+      destruct(obs[i]);
   tell_object(where,
 	  "只见一股狂风刮过，吹得人们都挣不开眼，几个偏将哭嚎着跑了出去。\n");
 }
