@@ -67,16 +67,18 @@ int do_feed(string arg)
 
 
 
-                if ( random(20) != 0 )
+                if ( random(4) != 0 )
                 message_vision("$N给小马崽喂了一些青草，小马崽津津有味的吃了起来。\n", me);
 
                 else
                   {
                   object smallhorse;
                   message_vision("小马崽吃了小草，前蹄一扬，站了起来。\n" , me,);
-                  smallhorse = new (__DIR__"smallhorse");
-                  smallhorse->move(environment());
-                  destruct(hb);
+                  if (!present("ma ju", environment())) {
+                      smallhorse = new (__DIR__"smallhorse");
+                      smallhorse->move(environment());
+                  }
+                  // 保留小马崽，允许多个玩家各自喂出小马驹
                   }
                 }
         return 1;

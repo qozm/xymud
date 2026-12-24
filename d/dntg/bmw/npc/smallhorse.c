@@ -71,10 +71,15 @@ int do_qian(string arg)
                return 1;
                }
 
+            if ( me->query("kee") >= 200)
+                {
+                message_vision("$N一声嘶鸣，奋蹄疾奔。\n", me);
+                return 1;
+                }
             if ( me->query("kee") == 100)
                 {
 
-                if ( random(20) != 0 )
+                if ( random(4) != 0 )
                 message_vision("$N牵着小马驹溜了一圈。\n", who);
 
                 else
