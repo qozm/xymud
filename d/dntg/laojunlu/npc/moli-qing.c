@@ -5,6 +5,7 @@ void create()
         object ob;
 
         set_name("魔礼青", ({ "tian wang", "zengzhang tianwang", "qing", "tianwang" }) );
+		set("dntg_wang",1);
         set("gender", "男性" );
         set("long",
                 "增长天王为四大天王之首, 身高二丈四尺, 善用一杆长枪, \n"
@@ -75,3 +76,5 @@ void die ()
   destruct (this_object());
   return ;
 }
+
+void unconcious() { die(); }

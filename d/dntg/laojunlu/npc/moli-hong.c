@@ -3,6 +3,7 @@ inherit NPC;
 void create()
 {
         set_name("魔礼红", ({ "tian wang", "guangmu tianwang", "hong", "tianwang" }) );
+		set("dntg_wang",1);
         set("gender", "男性" );
         set("long",
                 "魔家四将之一，使一杆方天画戟，秘授一把伞。名曰：「混元伞。」\n"
@@ -105,3 +106,5 @@ void die ()
   destruct (this_object());
   return ;
 }
+
+void unconcious() { die(); }

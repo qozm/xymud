@@ -3,6 +3,7 @@ inherit NPC;
 void create()
 {
         set_name("魔礼海", ({ "tian wang", "duowen tianwang", "hai", "tianwang" }) );
+		set("dntg_wang",1);
         set("gender", "男性" );
         set("long",
                 "魔家四将之一，使一根盘龙棍，背上一面琵琶，上有四条弦；也按\n"
@@ -102,3 +103,5 @@ void die ()
   destruct (this_object());
   return ;
 }
+
+void unconcious() { die(); }
