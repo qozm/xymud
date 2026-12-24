@@ -48,7 +48,6 @@ int do_sleep (string arg)
   int phase = get_current_day_phase();
 
   if (me->query("combat_exp")<50000) return 0;
-  if (phase > 0 && phase < 5) {tell_object(me,"大白天的睡什么觉？\n");return 1;}
   if (!is_drunk(me)) {tell_object(me,"你精神十足，不需要睡觉。\n");return 1;}
   if (me->query("dntg/hell")=="done") return 0;
 //  if(!me->query("HellZhenPass")) return 0
