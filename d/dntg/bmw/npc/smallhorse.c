@@ -26,6 +26,14 @@ void create()
 
 
   setup();
+  // setup() 会按野兽种族重算并回满气血，必须在其后固定初始气血为 100，
+  // 否则 do_qian 里 kee == 100 的判定永远不成立，小马驹无法训练。
+  set("max_kee", 100);
+  set("eff_kee", 100);
+  set("kee", 100);
+  set("max_sen", 100);
+  set("eff_sen", 100);
+  set("sen", 100);
 }
 
 void init()
