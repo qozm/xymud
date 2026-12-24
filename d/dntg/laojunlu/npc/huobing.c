@@ -11,6 +11,7 @@ string *names = ({
 void create()
 {
         set_name(names[random(sizeof(names))], ({"huo bing", "bing"}));
+        set("dntg_wang",1);
         set("gender", "男性" );
         set("age", 33);
         set("long", "天宫火部战将，久精沙场。\n");
@@ -73,3 +74,5 @@ void die ()
   destruct (this_object());
   return ;
 }
+
+void unconcious() { die(); }

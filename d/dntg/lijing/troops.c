@@ -1,6 +1,12 @@
 
 inherit NPC;
 
+void setup()
+{
+   set("dntg_wang", 1);
+   ::setup();
+}
+
 void heart_beat() {
        
    if (!query("on_job")) {

@@ -7,6 +7,7 @@ int begin_chasing();
 void create()
 {
         set_name("二郎真君", ({"erlang zhenjun", "erlang", "zhenjun"}));
+        set("dntg_wang",1);
         set("long", "他是赤城昭惠英灵圣，显化无边号二郎。
 力伏八怪声名远，义结梅山七圣行。\n");
 	set("looking", "仪容清俊貌堂堂，两耳垂肩目有光。");
@@ -77,6 +78,8 @@ void init()
 }
 			
 		     
+void unconcious() { die(); }
+
 void die()
 {
 	object who;

@@ -5,6 +5,7 @@ inherit NPC;
 void create()
 {
   set_name("佑圣真君",({"yousheng zhenjun","zhenjun","jun"}));
+  set("dntg_wang",1);
   set("gender", "男性");
   set("age", 45);
   set("long", "    \n负责保护玉皇大帝的天神，手下几个灵官骁勇无比。\n");
@@ -39,3 +40,5 @@ carry_object("/d/obj/cloth/jinpao")->wear();
 add_money("silver", 40);
 
 }
+
+void unconcious() { die(); }

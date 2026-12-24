@@ -7,6 +7,7 @@ inherit NPC;
 void create()
 {
         set_name("火部神兵", ({"huo shen", "huo bing", "bing"}));
+        set("dntg_wang",1);
         set("gender", "男性" );
         set("age", 33);
         set("long", "天宫火部大将，久精沙场，手下猛将如云。\n");
@@ -104,3 +105,5 @@ void die ()
   destruct (this_object());
   return ;
 }
+
+void unconcious() { die(); }

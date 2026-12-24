@@ -2,6 +2,7 @@ inherit NPC;
 void create()
 {
   set_name("翊圣真君",({"yisheng zhenjun","zhenjun","jun"}));
+  set("dntg_wang",1);
   set("gender", "男性");
   set("age", 45);
   set("long", "    \n玉帝的贴身侍卫，在灵霄宝殿前守卫着。\n");
@@ -35,3 +36,5 @@ carry_object("/d/obj/cloth/jinpao")->wear();
 add_money("silver", 80);
 
 }
+
+void unconcious() { die(); }

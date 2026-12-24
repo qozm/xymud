@@ -5,6 +5,7 @@ inherit NPC;
 void create()
 {
   set_name("道士",({"dao shi","dao","shi"}));
+  set("dntg_wang",1);
   set("gender", "男性");
   set("age", 55);
   set("long", "    \n兜率宫里看守八卦炉的道士。\n");
@@ -40,5 +41,6 @@ void create()
 setup();
 
 carry_object("/d/lingtai/obj/cloth")->wear();
-
 }
+
+void unconcious() { die(); }

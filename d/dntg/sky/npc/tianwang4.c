@@ -7,6 +7,7 @@ inherit NPC;
 void create()
 {
         set_name("魔礼寿", ({ "moli shou", "chiguo tianwang", "shou", "tianwang", "wang" }) );
+	set("dntg_wang",1);
         set("gender", "男性" );
         set("long","
 四大天王之一，身担着保护后宫安全的重担，非同小可。他

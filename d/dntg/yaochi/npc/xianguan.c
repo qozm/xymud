@@ -9,6 +9,7 @@ void create()
 
   set_name("造酒仙官",({ "zaojiu xianguan","xianguan","xian" }) );
   set("can_sleep",1);
+  set("dntg_wang",1);
   set("gender", "男性" );
   set("long", "一位紫绶金章芙蓉冠的仙长，正在酒缸前忙碌着。\n");
   set("age", 100+random(100));
@@ -34,6 +35,8 @@ void create()
   setup();
   carry_object("/d/obj/cloth/xianpao")->wear();
 }
+
+void unconcious() { die(); }
 
 void heart_beat() {
    object env,me=this_object();       

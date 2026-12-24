@@ -3,6 +3,7 @@ inherit NPC;
 void create()
 {
   set_name("灵官",({"ling guan","guan"}));
+  set("dntg_wang",1);
   set("gender", "男性");
   set("age", 25);
   set("long", "佑圣真君手下灵官，忠心赤胆，骁勇无比。\n");
@@ -40,3 +41,5 @@ setup();
 carry_object("/d/obj/armor/tongjia")->wear();
 carry_object("/d/obj/weapon/whip/pibian")->wield();
 }
+
+void unconcious() { die(); }
