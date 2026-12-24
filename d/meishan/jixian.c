@@ -31,7 +31,9 @@ LONG);
 
 int valid_leave(object me, string dir)
 {
-        if (dir == "northup" && !me->is_yinshen() ) {
+        if (dir == "northup" && !me->is_yinshen()
+            && me->query("dntg/erlang") != "done"
+            && me->query("dntg/laojun") != "done" ) {
         if (objectp(present("guo shen", environment(me))))
         return notify_fail("郭申一横手中青锋剑，喝道：此为我梅山要地，闲杂人等闪开！\n");
         if (objectp(present("zhi jian", environment(me))))
