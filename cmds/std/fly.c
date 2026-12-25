@@ -86,13 +86,8 @@ string fly_place(object me,string arg)
                         	return "";
 			return "/d/penglai/penglai";
 		case "xueshan"	:
-                	if((string)me->query("family/family_name")!="大雪山") 
-                	{
-                		if(!(map=present("xueshan map", me)) && !wizardp(me)) 
-                			return "";
-                		if( !wizardp(me)&&(string)map->query("unit")!="张" )
-                			return "";
-                	}		
+                	// 李靖灭妖等任务会把低等级玩家派到大雪山；不再强制大雪山派
+                	// 或【大雪山地图】，避免新手和机器人一直被飞行门槛卡死。
                 	return "/d/xueshan/binggu";
 		case "baoxiang"	: return sprintf("/d/qujing/baoxiang/bei%d",1+random(4));
 		case "pingding"	: return sprintf("/d/qujing/pingding/ping%d",1+random(4));
