@@ -78,13 +78,17 @@ int enter_maze(object me, string arg)
         object *member, ob;
         object *inv, obj;
         string id,fid;
-        int pblk=0;
+        int pblk=0, cooldown;
         
         if( me->query_condition("killer") )
                 return notify_fails("杀人通缉犯是不能进入副本的。\n");
         if( !valid_move(me) )
                 return notify_fails("你目前动弹不得，不能进入该地图。\n");
-        if( !wizardp(me) && time() - me->query("maze/"+arg)<1800 )
+        // 19 级突破副本失败/离开后的重试冷却缩短到 2 分钟，避免一次失败锁半小时
+        cooldown = 1800;
+        if( arg == "tupo20-1" || arg == "tupo20-2" )
+                cooldown = 120;
+        if( !wizardp(me) && time() - me->query("maze/"+arg)<cooldown )
                 return notify_fails("同一个副本半小时内不能反复创建。\n");
         inv = deep_inventory(me);
         if( inv && sizeof(inv) > 0 )
