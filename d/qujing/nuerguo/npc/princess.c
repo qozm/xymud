@@ -181,6 +181,11 @@ int test_player(object who)
 {
   object queen;
   string msg;
+  // inquiry 里的函数指针由 NPC query() evaluate 调用时传入的是 NPC 自身，
+  // 不是当前玩家；必须取 this_player()，否则 ask_condition 把
+  // princess_answer 设到公主身上，玩家随后 answer 永远得到「什么？」。
+  who = this_player();
+  if (!who) return 0;
   msg = NAME+"说道：这位"+RANK_D->query_respect(who);
 
   if (who->query_level()<40)
