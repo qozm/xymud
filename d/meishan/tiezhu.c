@@ -27,7 +27,9 @@ int valid_leave(object me, string dir)
 
 	if (dir == "east") {
 
-        if (!me->query_temp("erlangpass") && !me->is_yinshen() ){
+        if (!me->query_temp("erlangpass") && !me->is_yinshen()
+            && me->query("dntg/erlang") != "done"
+            && me->query("dntg/laojun") != "done" ){
 return notify_fail("好象身后有个人纠住你，你动也动不了！\n");
                 }
         return ::valid_leave(me, dir);

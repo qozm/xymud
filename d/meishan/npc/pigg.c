@@ -36,7 +36,9 @@ int heal_up()
 void leave()
 {
 	this_object()->add("time", 1);
-	if ( (int)this_object()->query("time") > 3 ) {
+	// 草屋→二郎庙步行要数秒，原来 >3 秒就消失，猪根本牵不到庙里；
+	// 给足跟随时间（跟随时每秒 heal_up 仍会计时）。
+	if ( (int)this_object()->query("time") > 180 ) {
         message("vision",
                name() + "哼哼叽叽地叫了几声，扭着屁股跑了。\n", environment(),
                 this_object() );

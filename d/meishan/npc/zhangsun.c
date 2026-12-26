@@ -32,6 +32,8 @@ int accept_money(object who,int v)
 		m=new("/d/meishan/npc/pigg");
 		seteuid(getuid());
 		m->move(environment(who));
+		// 玩家付钱买下的老母猪要跟着走，才能牵去二郎庙供奉换 erlangpass。
+		m->set_follow(who);
 		call_out("leave", 1);
 	        return 1;
 
