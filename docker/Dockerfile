@@ -5,7 +5,9 @@
 # 依赖修复：fork 的 ffi 包需 pkg-config+libffi-dev，pcre 包实际找的是 PCRE2
 # （原 Dockerfile 的 libpcre3-dev 是错的，即便 clone 成功 cmake 也会失败）。
 ARG FLUFFOS_DRIVER_IMAGE=harness.cloudops.eu.org/esxi-project/docker-esxi-harness/ci-images/fluffos-driver:v2019.20220507
-ARG BASE_IMAGE=dockerproxy.net/library/ubuntu:22.04
+# 运行环境已预装驱动所需系统库（Ubuntu 22.04 + libicu70/libmariadb3 等），
+# 避免每次 CI 访问 Docker Hub / apt 源受外网超时影响。
+ARG BASE_IMAGE=harness.cloudops.eu.org/esxi-project/docker-esxi-harness/mud/xymud-base:ubuntu22
 FROM ${FLUFFOS_DRIVER_IMAGE} AS builder
 
 FROM ${BASE_IMAGE}
@@ -14,13 +16,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8 \
     LC_ALL=C.UTF-8
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
-        ca-certificates tzdata \
-        libstdc++6 libicu70 libssl3 libjemalloc2 zlib1g libmariadb3 \
-        libpcre2-8-0 libffi8 \
-    && rm -rf /var/lib/apt/lists/* \
-    && ln -snf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
+RUN ln -snf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
 
 COPY --from=builder /usr/local/bin/driver /usr/local/bin/driver
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
