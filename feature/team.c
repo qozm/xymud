@@ -182,12 +182,12 @@ object query_follow() { return follow; }
 
 int follow_path(string dir)
 {
-	if( (origin()==ORIGIN_LOCAL) || (origin()==ORIGIN_CALL_OUT) ) 
-	{
-		this_object()->remove_all_enemy();
-		reset_eval_cost();
-		return GO_CMD->main(this_object(), dir);
-	}
+	// 原来这里限制 origin 必须是 LOCAL/CALL_OUT，但 go.c 通过
+	// all_inventory(env)->follow_me() 调用进来时 origin 不是这两个值，
+	// 导致老母猪几乎永远不跟随；去掉这个不必要的限制。
+	this_object()->remove_all_enemy();
+	reset_eval_cost();
+	return GO_CMD->main(this_object(), dir);
 }
 
 int follow_me(object ob, string dir)
