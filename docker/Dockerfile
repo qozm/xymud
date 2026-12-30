@@ -5,9 +5,10 @@
 # 依赖修复：fork 的 ffi 包需 pkg-config+libffi-dev，pcre 包实际找的是 PCRE2
 # （原 Dockerfile 的 libpcre3-dev 是错的，即便 clone 成功 cmake 也会失败）。
 ARG FLUFFOS_DRIVER_IMAGE=harness.cloudops.eu.org/esxi-project/docker-esxi-harness/ci-images/fluffos-driver:v2019.20220507
+ARG BASE_IMAGE=dockerproxy.net/library/ubuntu:22.04
 FROM ${FLUFFOS_DRIVER_IMAGE} AS builder
 
-FROM ubuntu:22.04
+FROM ${BASE_IMAGE}
 
 ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8 \
