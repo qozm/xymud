@@ -1,5 +1,6 @@
 
 inherit NPC;
+int accept_object(object who, object ob);
 void create()
 {
        set_name("庙祝", ({"miao zhu", "keeper"}));
