@@ -26,9 +26,34 @@ void init()
         object ob=this_player();
 
         ::init();
+        add_action("do_accept_give", "give");
 
                         remove_call_out("greeting");
                         call_out("greeting", 1, ob);
+}
+
+// 老母猪是跟着玩家走进二郎庙的 NPC，不在玩家背包里；全局 give.c 只查
+// present(item, me)，直接 give old pig to miao zhu 会提示「你身上没有这样东西」。
+// 在庙祝这里优先截获这条 give，把房间里的老母猪收下供奉。
+int do_accept_give(string arg)
+{
+        object who = this_player();
+        object pig;
+        string item, target;
+
+        if( !who || !arg || sscanf(arg, "%s to %s", item, target) != 2 )
+                return 0;
+        if( target != "miao zhu" && target != "keeper" && target != "zhu" )
+                return 0;
+        if( item != "old pig" && item != "pig" )
+                return 0;
+        pig = present("old pig", environment());
+        if( !pig )
+                return 0;
+        if( !accept_object(who, pig) )
+                return 0;
+        message_vision("$N把老母猪牵到$n面前供奉。\n", who, this_object());
+        return 1;
 }
 void greeting(object ob)
 {
