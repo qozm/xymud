@@ -1,4 +1,4 @@
-// 经验丹：南城客栈出售，服用后增加 5000000 点武学经验
+// 经验丹：南城客栈出售，服用后增加 1000 点武学经验
 
 #include <ansi.h>
 
@@ -12,8 +12,8 @@ void create()
     set_default_object(__FILE__);
   else {
     set("unit", "颗");
-    set("long", "一颗金灿灿的丹药，据说服下之后可以大幅增长武学经验。\n");
-    set("value", 20);
+    set("long", "一颗金灿灿的丹药，服下之后可以增长 1000 点武学经验。\n");
+    set("value", 100000);
     set("no_sell", 1);
     set("drug_type", "补品");
   }
@@ -34,7 +34,7 @@ int do_eat(string arg)
 
   message_vision(HIG "$N捏起一颗经验丹送进嘴里吞下。\n" NOR, me);
   tell_object(me, HIG "你觉得浑身真气激荡，武学经验大涨！\n" NOR);
-  me->add("combat_exp", 5000000);
+  me->add("combat_exp", 1000);
   destruct(this_object());
   return 1;
 }
